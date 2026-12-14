@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Battery Shop Live Turn Over</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; padding: 14px; padding-bottom: 95px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    .header { background: #1e293b; color: #fff; padding: 16px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .header h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
+    .live-badge { background: #16a34a; color: #fff; font-size: 10px; padding: 3px 8px; border-radius: 99px; font-weight: 800; letter-spacing: 0.5px; }
+    .live-badge.offline { background: #dc2626; }
+    .header p { font-size: 12px; color: #94a3b8; margin-top: 3px; }
+    .btn-clear { background: #334155; color: #f8fafc; border: 1px solid #475569; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+    .section-title { font-size: 12px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .date-row { display: flex; gap: 8px; }
+    .date-input { flex: 1; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; font-weight: 700; color: #0f172a; }
+    .btn-today { background: #e2e8f0; border: none; padding: 0 14px; border-radius: 10px; font-weight: 700; font-size: 13px; color: #1e293b; cursor: pointer; }
+    .shifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .shift-btn { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; }
+    .shift-btn .name { font-size: 13px; font-weight: 800; color: #1e293b; display: block; }
+    .shift-btn .time { font-size: 11px; color: #64748b; margin-top: 2px; display: block; }
+    .shift-btn.active { background: #fef3c7; border-color: #d97706; }
+    .shift-btn.active .name { color: #b45309; }
+    .station-row { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-bottom: 10px; background: #f8fafc; }
+    .station-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .station-badge { background: #0f172a; color: #fff; font-weight: 800; font-size: 13px; padding: 6px 10px; border-radius: 8px; min-width: 44px; text-align: center; }
+    .station-input { flex: 1; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+    .pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .pill { border: 1px solid #cbd5e1; background: #fff; padding: 6px 4px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; color: #334155; }
+    .pill.active-charging { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+    .pill.active-ready { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+    .pill.active-empty { background: #f1f5f9; border-color: #64748b; color: #334155; }
+    .pill.active-hold { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+    textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; font-size: 14px; min-height: 75px; resize: vertical; }
+    .preview-box { background: #dcf8c6; border: 1px solid #bbf7d0; border-radius: 12px; padding: 12px; font-family: monospace; font-size: 13px; white-space: pre-wrap; color: #111827; line-height: 1.45; }
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 12px 14px; border-top: 1px solid #e2e8f0; display: flex; gap: 10px; justify-content: center; z-index: 10; }
+    .bottom-inner { max-width: 680px; width: 100%; display: flex; gap: 10px; }
+    .btn-copy { flex: 1; background: #1e293b; color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-wa { flex: 2; background: #25D366; color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>BATTERY SHOP <span id="syncBadge" class="live-badge">CONNECTING...</span></h1>
+      <p>Instant Workshop Shift Handover (S1–S10)</p>
+    </div>
+    <button class="btn-clear" onclick="clearAll()">Clear All</button>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>Date (DD/MM/YYYY)</span></div>
+    <div class="date-row">
+      <input type="text" id="dateInput" class="date-input" oninput="updatePreview()" />
+      <button class="btn-today" onclick="setToday()">Today</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>Active Shift</span></div>
+    <div class="shifts">
+      <button type="button" class="shift-btn" id="shift-MORNING" onclick="selectShift('MORNING')">
+        <span class="name">MORNING</span>
+        <span class="time">06:00 - 14:00</span>
+      </button>
+      <button type="button" class="shift-btn active" id="shift-TWILIGHT" onclick="selectShift('TWILIGHT')">
+        <span class="name">TWILIGHT</span>
+        <span class="time">14:00 - 22:00</span>
+      </button>
+      <button type="button" class="shift-btn" id="shift-GRAVE" onclick="selectShift('GRAVE')">
+        <span class="name">GRAVE</span>
+        <span class="time">22:00 - 06:00</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <span>Charging &amp; Test Stations (S1 – S10)</span>
+      <span style="font-size:10px;color:#64748b;">Instant Live Sync</span>
+    </div>
+
+    <div class="station-row"><div class="station-top"><span class="station-badge">S1</span><input type="text" class="station-input" id="txt-1" placeholder="Battery P/N or note..." oninput="onStationText(1)" /></div><div class="pills"><button type="button" class="pill" id="p-1-charging" onclick="toggleStatus(1,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-1-ready" onclick="toggleStatus(1,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-1-empty" onclick="toggleStatus(1,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-1-hold" onclick="toggleStatus(1,'Hold ⚠️')">Hold ⚠️</button></div></div>
+    <div class="station-row"><div class="station-top"><span class="station-badge">S2</span><input type="text" class="station-input" id="txt-2" placeholder="Battery P/N or note..." oninput="onStationText(2)" /></div><div class="pills"><button type="button" class="pill" id="p-2-charging" onclick="toggleStatus(2,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-2-ready" onclick="toggleStatus(2,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-2-empty" onclick="toggleStatus(2,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-2-hold" onclick="toggleStatus(2,'Hold ⚠️')">Hold ⚠️</button></div></div>
+    <div class="station-row"><div class="station-top"><span class="station-badge">S3</span><input type="text" class="station-input" id="txt-3" placeholder="Battery P/N or note..." oninput="onStationText(3)" /></div><div class="pills"><button type="button" class="pill" id="p-3-charging" onclick="toggleStatus(3,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-3-ready" onclick="toggleStatus(3,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-3-empty" onclick="toggleStatus(3,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-3-hold" onclick="toggleStatus(3,'Hold ⚠️')">Hold ⚠️</button></div></div>
+    <div class="station-row"><div class="station-top"><span class="station-badge">S4</span><input type="text" class="station-input" id="txt-4" placeholder="Battery P/N or note..." oninput="onStationText(4)" /></div><div class="pills"><button type="button" class="pill" id="p-4-charging" onclick="toggleStatus(4,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-4-ready" onclick="toggleStatus(4,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-4-empty" onclick="toggleStatus(4,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-4-hold" onclick="toggleStatus(4,'Hold ⚠️')">Hold ⚠️</button></div></div>
+    <div class="station-row"><div class="station-top"><span class="station-badge">S5</span><input type="text" class="station-input" id="txt-5" placeholder="Battery P/N or note..." oninput="onStationText(5)" /></div><div class="pills"><button type="button" class="pill" id="p-5-charging" onclick="toggleStatus(5,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-5-ready" onclick="toggleStatus(5,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-5-empty" onclick="toggleStatus(5,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-5-hold" onclick="toggleStatus(5,'Hold ⚠️')">Hold ⚠️</button></div></div>
+    <div class="station-row"><div class="station-top"><span class="station-badge">S6</span><input type="text" class="station-input" id="txt-6" placeholder="Battery P/N or note..." oninput="onStationText(6)" /></div><div class="pills"><button type="button" class="pill" id="p-6-charging" onclick="toggleStatus(6,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-6-ready" onclick="toggleStatus(6,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-6-empty" onclick="toggleStatus(6,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-6-hold" onclick="toggleStatus(6,'Hold ⚠️')">Hold ⚠️</button></div></div>
+    <div class="station-row"><div class="station-top"><span class="station-badge">S7</span><input type="text" class="station-input" id="txt-7" placeholder="Battery P/N or note..." oninput="onStationText(7)" /></div><div class="pills"><button type="button" class="pill" id="p-7-charging" onclick="toggleStatus(7,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-7-ready" onclick="toggleStatus(7,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-7-empty" onclick="toggleStatus(7,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-7-hold" onclick="toggleStatus(7,'Hold ⚠️')">Hold ⚠️</button></div></div>
+    <div class="station-row"><div class="station-top"><span class="station-badge">S8</span><input type="text" class="station-input" id="txt-8" placeholder="Battery P/N or note..." oninput="onStationText(8)" /></div><div class="pills"><button type="button" class="pill" id="p-8-charging" onclick="toggleStatus(8,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-8-ready" onclick="toggleStatus(8,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-8-empty" onclick="toggleStatus(8,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-8-hold" onclick="toggleStatus(8,'Hold ⚠️')">Hold ⚠️</button></div></div>
+    <div class="station-row"><div class="station-top"><span class="station-badge">S9</span><input type="text" class="station-input" id="txt-9" placeholder="Battery P/N or note..." oninput="onStationText(9)" /></div><div class="pills"><button type="button" class="pill" id="p-9-charging" onclick="toggleStatus(9,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-9-ready" onclick="toggleStatus(9,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-9-empty" onclick="toggleStatus(9,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-9-hold" onclick="toggleStatus(9,'Hold ⚠️')">Hold ⚠️</button></div></div>
+    <div class="station-row" style="margin-bottom:0;"><div class="station-top"><span class="station-badge">S10</span><input type="text" class="station-input" id="txt-10" placeholder="Battery P/N or note..." oninput="onStationText(10)" /></div><div class="pills"><button type="button" class="pill" id="p-10-charging" onclick="toggleStatus(10,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-10-ready" onclick="toggleStatus(10,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-10-empty" onclick="toggleStatus(10,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-10-hold" onclick="toggleStatus(10,'Hold ⚠️')">Hold ⚠️</button></div></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>Another Request / Notes</span></div>
+    <textarea id="notesInput" placeholder="Enter any special requests, pending parts, or handover notes..." oninput="onNotesText()"></textarea>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>WhatsApp Message Preview</span></div>
+    <div class="preview-box" id="previewBox"></div>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button type="button" class="btn-copy" onclick="copyText()">Copy</button>
+    <button type="button" class="btn-wa" onclick="sendWhatsApp()">Send to WhatsApp</button>
+  </div>
+</div>
+
+<script>
+  var FIREBASE_URL = "https://battery-shop-111-default-rtdb.europe-west1.firebasedatabase.app";
+
+  var currentShift = 'TWILIGHT';
+  var statuses = {1:'',2:'',3:'',4:'',5:'',6:'',7:'',8:'',9:'',10:''};
+  var timers = {};
+  var localState = { notes: '', stations: {} };
+  for (var k = 1; k <= 10; k++) localState.stations[k] = { txt: '', st: '' };
+
+  function baseUrl() {
+    return FIREBASE_URL.replace(/\/+$/, '');
+  }
+
+  function setToday() {
+    var d = new Date();
+    var dd = String(d.getDate()).padStart(2, '0');
+    var mm = String(d.getMonth() + 1).padStart(2, '0');
+    var yyyy = d.getFullYear();
+    document.getElementById('dateInput').value = dd + '/' + mm + '/' + yyyy;
+    updatePreview();
+  }
+
+  function autoDetectShift() {
+    var h = new Date().getHours();
+    if (h >= 6 && h < 14) selectShift('MORNING');
+    else if (h >= 14 && h < 22) selectShift('TWILIGHT');
+    else selectShift('GRAVE');
+  }
+
+  function selectShift(s) {
+    currentShift = s;
+    ['MORNING','TWILIGHT','GRAVE'].forEach(function(id) {
+      document.getElementById('shift-' + id).classList.remove('active');
+    });
+    document.getElementById('shift-' + s).classList.add('active');
+    updatePreview();
+  }
+
+  function applyStatusUI(num, label) {
+    var map = {'Charging ⚡':'charging','Ready ✅':'ready','Empty ⚪':'empty','Hold ⚠️':'hold'};
+    ['charging','ready','empty','hold'].forEach(function(k) {
+      document.getElementById('p-' + num + '-' + k).className = 'pill';
+    });
+    statuses[num] = label || '';
+    if (label && map[label]) {
+      document.getElementById('p-' + num + '-' + map[label]).classList.add('active-' + map[label]);
+    }
+  }
+
+  function patchCloud(path, dataObj) {
+    fetch(baseUrl() + path + '.json', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dataObj)
+    });
+  }
+
+  function toggleStatus(num, label) {
+    var next = (statuses[num] === label) ? '' : label;
+    applyStatusUI(num, next);
+    localState.stations[num].st = next;
+    updatePreview();
+    patchCloud('/turnover/stations/' + num, { st: next });
+  }
+
+  function onStationText(num) {
+    var val = document.getElementById('txt-' + num).value;
+    localState.stations[num].txt = val;
+    updatePreview();
+    clearTimeout(timers['s' + num]);
+    timers['s' + num] = setTimeout(function() {
+      patchCloud('/turnover/stations/' + num, { txt: val });
+    }, 200);
+  }
+
+  function onNotesText() {
+    var val = document.getElementById('notesInput').value;
+    localState.notes = val;
+    updatePreview();
+    clearTimeout(timers['notes']);
+    timers['notes'] = setTimeout(function() {
+      patchCloud('/turnover', { notes: val });
+    }, 200);
+  }
+
+  function buildMessage() {
+    var dateVal = document.getElementById('dateInput').value.trim();
+    var lines = [];
+    lines.push('*📋 TURN OVER | ' + dateVal + '*');
+    lines.push('*Shift:* ' + currentShift);
+    lines.push('━━━━━━━━━━━━━━━');
+    for (var i = 1; i <= 10; i++) {
+      var txt = document.getElementById('txt-' + i).value.trim();
+      var st = statuses[i];
+      var val = '';
+      if (txt && st) val = txt + ' (' + st + ')';
+      else if (txt) val = txt;
+      else if (st) val = st;
+      lines.push('*S' + i + ':* ' + val);
+    }
+    lines.push('━━━━━━━━━━━━━━━');
+    lines.push('*📌 ANOTHER REQUEST:*');
+    var notes = document.getElementById('notesInput').value.trim();
+    lines.push(notes ? notes : '- ');
+    return lines.join('\n');
+  }
+
+  function updatePreview() {
+    document.getElementById('previewBox').textContent = buildMessage();
+  }
+
+  function applyIncomingData(data) {
+    if (!data) return;
+    if (data.notes !== undefined && document.activeElement.id !== 'notesInput') {
+      document.getElementById('notesInput').value = data.notes;
+      localState.notes = data.notes;
+    }
+    if (data.stations) {
+      for (var i = 1; i <= 10; i++) {
+        var s = data.stations[i];
+        if (!s) continue;
+        var inp = document.getElementById('txt-' + i);
+        if (s.txt !== undefined && document.activeElement !== inp) {
+          inp.value = s.txt;
+          localState.stations[i].txt = s.txt;
+        }
+        if (s.st !== undefined) {
+          applyStatusUI(i, s.st);
+          localState.stations[i].st = s.st;
+        }
+      }
+    }
+    updatePreview();
+  }
+
+  function startRealtimeStream() {
+    var badge = document.getElementById('syncBadge');
+    var es = new EventSource(baseUrl() + '/turnover.json');
+    es.onopen = function() {
+      badge.textContent = '● LIVE';
+      badge.className = 'live-badge';
+    };
+    es.addEventListener('put', function(e) {
+      var msg = JSON.parse(e.data);
+      if (msg.path === '/') {
+        applyIncomingData(msg.data);
+      } else if (msg.path === '/notes') {
+        if (document.activeElement.id !== 'notesInput') {
+          document.getElementById('notesInput').value = msg.data || '';
+        }
+        updatePreview();
+      } else if (msg.path.startsWith('/stations/')) {
+        var parts = msg.path.split('/');
+        var num = parseInt(parts[2], 10);
+        if (num >= 1 && num <= 10 && msg.data) {
+          if (typeof msg.data === 'object') {
+            if (msg.data.txt !== undefined && document.activeElement.id !== 'txt-' + num) {
+              document.getElementById('txt-' + num).value = msg.data.txt;
+            }
+            if (msg.data.st !== undefined) applyStatusUI(num, msg.data.st);
+          } else if (parts[3] === 'txt' && document.activeElement.id !== 'txt-' + num) {
+            document.getElementById('txt-' + num).value = msg.data || '';
+          } else if (parts[3] === 'st') {
+            applyStatusUI(num, msg.data || '');
+          }
+          updatePreview();
+        }
+      }
+    });
+    es.addEventListener('patch', function(e) {
+      var msg = JSON.parse(e.data);
+      if (msg.path === '/' && msg.data) {
+        applyIncomingData(msg.data);
+      } else if (msg.path.startsWith('/stations/') && msg.data) {
+        var num = parseInt(msg.path.split('/')[2], 10);
+        if (num >= 1 && num <= 10) {
+          if (msg.data.txt !== undefined && document.activeElement.id !== 'txt-' + num) {
+            document.getElementById('txt-' + num).value = msg.data.txt;
+          }
+          if (msg.data.st !== undefined) applyStatusUI(num, msg.data.st);
+          updatePreview();
+        }
+      }
+    });
+    es.onerror = function() {
+      badge.textContent = 'RECONNECTING...';
+      badge.className = 'live-badge offline';
+    };
+  }
+
+  function copyText() {
+    navigator.clipboard.writeText(buildMessage()).then(function() {
+      alert('Copied to clipboard!');
+    });
+  }
+
+  function sendWhatsApp() {
+    window.open('https://wa.me/?text=' + encodeURIComponent(buildMessage()), '_blank');
+  }
+
+  function clearAll() {
+    if (!confirm('Clear all stations for everyone?')) return;
+    var emptyStations = {};
+    for (var i = 1; i <= 10; i++) {
+      document.getElementById('txt-' + i).value = '';
+      applyStatusUI(i, '');
+      emptyStations[i] = { txt: '', st: '' };
+    }
+    document.getElementById('notesInput').value = '';
+    setToday();
+    fetch(baseUrl() + '/turnover.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ notes: '', stations: emptyStations })
+    });
+  }
+
+  setToday();
+  autoDetectShift();
+  updatePreview();
+  startRealtimeStream();
+</script>
+</body>
+</html>
