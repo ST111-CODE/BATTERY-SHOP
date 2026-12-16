@@ -945,7 +945,7 @@
             </div>
             <div class="admin-form-row">
               <input type="text" id="newUserPrnInput" class="admin-mini-input" placeholder="PRN (e.g. 11111)" style="max-width:130px;text-transform:uppercase;" />
-              <input type="text" id="newUserNameInput" class="admin-mini-input" placeholder="Display Name (e.g. أحمد / Ahmed)" />
+              <input type="text" id="newUserNameInput" class="admin-mini-input" placeholder="Display Name (e.g. Ahmed)" />
               <button type="button" class="btn-mini-add" onclick="superAddOrUpdateUser()">+ Link PRN to Name</button>
             </div>
             <div class="user-chip-list" id="registeredUsersList"></div>
@@ -1288,7 +1288,7 @@
         var html = '';
         entries.forEach(function(v) {
           var isGuest = !v.prn || v.prn === 'GUEST';
-          var displayWho = isGuest ? 'Guest (لم يسجل رقمه)' : (getUserDisplayName(v.prn) + (getUserDisplayName(v.prn) !== v.prn ? ' (' + v.prn + ')' : ''));
+          var displayWho = isGuest ? 'Guest (Unregistered)' : (getUserDisplayName(v.prn) + (getUserDisplayName(v.prn) !== v.prn ? ' (' + v.prn + ')' : ''));
           var badgeCls = isGuest ? 'visitor-badge-guest' : 'visitor-badge-user';
           html += '<div class="visitor-row">';
           html += '  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">';
@@ -1314,14 +1314,14 @@
       .catch(function() {});
   }
 
-  /* QUICK PROMPT TO LINK ANY PRN (e.g., 11111 -> أحمد) DIRECTLY FROM ANY CARD */
+  /* QUICK PROMPT TO LINK ANY PRN (e.g., 11111 -> Ahmed) DIRECTLY FROM ANY CARD */
   function quickLinkPrnToName(prnCode) {
     if (!isSuperAdmin()) return;
     var code = (prnCode || '').trim().toUpperCase();
     if (!code || code === SUPER_ADMIN_PRN.toUpperCase()) return;
 
     var currentName = (state.users && state.users[code] && state.users[code].name) ? state.users[code].name : '';
-    var newName = prompt('تغيير الرقم الوظيفي (' + code + ') إلى اسم الموظف:\nEnter Display Name for PRN ' + code + ':', currentName);
+    var newName = prompt('Link PRN (' + code + ') to Employee Display Name:\nEnter Display Name for PRN ' + code + ':', currentName);
     if (newName === null) return;
     newName = newName.trim();
     if (!newName) return;
