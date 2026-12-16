@@ -3,222 +3,1898 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Battery Shop Live Turn Over</title>
+  <title>SAUDIA TECHNIC | BATTERY SHOP DASHBOARD</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #f1f5f9; color: #0f172a; padding: 14px; padding-bottom: 95px; }
-    .container { max-width: 680px; margin: 0 auto; }
-    .header { background: #1e293b; color: #fff; padding: 16px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .header h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
-    .live-badge { background: #16a34a; color: #fff; font-size: 10px; padding: 3px 8px; border-radius: 99px; font-weight: 800; letter-spacing: 0.5px; }
+    body { background: #090d16; color: #f8fafc; padding-top: 56px; padding-left: 14px; padding-right: 14px; padding-bottom: 95px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    /* Fixed Top Brand Bar (SAUDIA TECHNIC) */
+    .brand-top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: linear-gradient(90deg, #062119 0%, #0a3628 50%, #062119 100%);
+      border-bottom: 1.5px solid #10b981;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.45);
+    }
+    .brand-logo-text {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-accent-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    /* Live Connection Blocking Overlay */
+    .conn-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 17, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .conn-card {
+      position: relative;
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      border: 1.5px solid #334155;
+      border-radius: 20px;
+      padding: 28px 22px 22px 22px;
+      max-width: 410px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+    }
+    .btn-conn-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #334155;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .spinner-ring {
+      width: 46px;
+      height: 46px;
+      border: 4px solid rgba(56, 189, 248, 0.2);
+      border-top-color: #10b981;
+      border-radius: 50%;
+      margin: 0 auto 14px auto;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .conn-title { font-size: 17px; font-weight: 900; color: #fff; margin-bottom: 8px; letter-spacing: 0.3px; }
+    .conn-sub { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 14px; }
+    .conn-status-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+    .btn-work-offline {
+      display: block;
+      width: 100%;
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-work-offline:active { transform: scale(0.97); }
+
+    /* Header */
+    .header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155; padding: 16px 18px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); flex-wrap: wrap; }
+    .header h1 { font-size: 18px; font-weight: 900; letter-spacing: 0.5px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; color: #fff; }
+    .live-badge { background: #16a34a; color: #fff; font-size: 10px; padding: 3px 10px; border-radius: 99px; font-weight: 800; letter-spacing: 0.5px; }
     .live-badge.offline { background: #dc2626; }
-    .header p { font-size: 12px; color: #94a3b8; margin-top: 3px; }
-    .btn-clear { background: #334155; color: #f8fafc; border: 1px solid #475569; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-    .section-title { font-size: 12px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .date-row { display: flex; gap: 8px; }
-    .date-input { flex: 1; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; font-weight: 700; color: #0f172a; }
-    .btn-today { background: #e2e8f0; border: none; padding: 0 14px; border-radius: 10px; font-weight: 700; font-size: 13px; color: #1e293b; cursor: pointer; }
+    .live-badge.warn { background: #d97706; }
+    .header p { font-size: 12px; color: #94a3b8; margin-top: 4px; font-weight: 500; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-prn { background: #0f172a; color: #38bdf8; border: 1px solid #0284c7; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: monospace; }
+    .btn-prn:active { transform: scale(0.96); }
+    .btn-admin { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1px solid #3b82f6; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(37,99,235,0.35); }
+    .btn-admin.unlocked { background: linear-gradient(135deg, #059669 0%, #047857 100%); border-color: #10b981; }
+    .btn-admin:active { transform: scale(0.96); }
+    .btn-clear { background: #334155; color: #f8fafc; border: 1px solid #475569; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-clear:active { transform: scale(0.96); }
+
+    /* Live KPI Summary Bar */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .kpi-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 10px; text-align: center; }
+    .kpi-val { font-size: 19px; font-weight: 900; display: block; }
+    .kpi-lbl { font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px; display: block; }
+    .kpi-charging .kpi-val { color: #fbbf24; }
+    .kpi-ready .kpi-val { color: #4ade80; }
+    .kpi-hold .kpi-val { color: #f87171; }
+    .kpi-main .kpi-val { color: #38bdf8; }
+
+    /* Navigation Tabs */
+    .nav-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; background: #1e293b; padding: 6px; border-radius: 14px; border: 1px solid #334155; }
+    .nav-tab { border: none; background: transparent; color: #94a3b8; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .nav-tab.active { background: #2563eb; color: #fff; box-shadow: 0 2px 8px rgba(37,99,235,0.4); }
+    .tab-pill { background: rgba(0,0,0,0.28); padding: 2px 8px; border-radius: 99px; font-size: 11px; }
+
+    /* Responsive Top Controls Grid */
+    .top-controls-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (min-width: 768px) {
+      .top-controls-grid { grid-template-columns: 1fr 1.6fr; }
+    }
+
+    /* Cards */
+    .card { background: #1e293b; border-radius: 16px; padding: 15px; margin-bottom: 14px; border: 1px solid #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.22); }
+    .top-controls-grid .card { margin-bottom: 0; }
+    .section-title { font-size: 12px; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 11px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    /* Auto-Locked Date & Shift */
+    .auto-lock-badge { font-size: 10px; background: rgba(56,189,248,0.12); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+    .date-display-box { background: #0f172a; border: 1.5px solid #334155; border-radius: 11px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .date-display-val { font-size: 16px; font-weight: 900; color: #fff; font-family: monospace; letter-spacing: 0.5px; }
+    .date-display-sub { font-size: 11px; color: #64748b; font-weight: 700; }
+
     .shifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .shift-btn { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; }
-    .shift-btn .name { font-size: 13px; font-weight: 800; color: #1e293b; display: block; }
-    .shift-btn .time { font-size: 11px; color: #64748b; margin-top: 2px; display: block; }
-    .shift-btn.active { background: #fef3c7; border-color: #d97706; }
-    .shift-btn.active .name { color: #b45309; }
-    .station-row { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-bottom: 10px; background: #f8fafc; }
-    .station-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .station-badge { background: #0f172a; color: #fff; font-weight: 800; font-size: 13px; padding: 6px 10px; border-radius: 8px; min-width: 44px; text-align: center; }
-    .station-input { flex: 1; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
-    .pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .pill { border: 1px solid #cbd5e1; background: #fff; padding: 6px 4px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; color: #334155; }
-    .pill.active-charging { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
-    .pill.active-ready { background: #dcfce7; border-color: #22c55e; color: #15803d; }
-    .pill.active-empty { background: #f1f5f9; border-color: #64748b; color: #334155; }
-    .pill.active-hold { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
-    textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; font-size: 14px; min-height: 75px; resize: vertical; }
-    .preview-box { background: #dcf8c6; border: 1px solid #bbf7d0; border-radius: 12px; padding: 12px; font-family: monospace; font-size: 13px; white-space: pre-wrap; color: #111827; line-height: 1.45; }
-    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 12px 14px; border-top: 1px solid #e2e8f0; display: flex; gap: 10px; justify-content: center; z-index: 10; }
-    .bottom-inner { max-width: 680px; width: 100%; display: flex; gap: 10px; }
-    .btn-copy { flex: 1; background: #1e293b; color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .btn-wa { flex: 2; background: #25D366; color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .shift-box { background: #0f172a; border: 1.5px solid #334155; border-radius: 12px; padding: 10px 6px; text-align: center; opacity: 0.5; select: none; user-select: none; }
+    .shift-box .name { font-size: 13px; font-weight: 800; color: #cbd5e1; display: block; }
+    .shift-box .time { font-size: 10px; color: #64748b; margin-top: 2px; display: block; font-weight: 600; }
+    .shift-box.active { opacity: 1; background: rgba(245, 158, 11, 0.16); border-color: #f59e0b; box-shadow: 0 0 12px rgba(245,158,11,0.18); }
+    .shift-box.active .name { color: #fbbf24; }
+    .shift-box.active .time { color: #fcd34d; }
+
+    /* Responsive Stations Grid */
+    .stations-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 820px) {
+      .stations-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+
+    /* Station Rows & AOG Highlight */
+    .station-row { border: 1px solid #334155; border-radius: 12px; padding: 11px; background: #0f172a; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s, box-shadow 0.2s; }
+    .station-row.is-aog { border: 1.5px solid #ef4444; background: linear-gradient(145deg, rgba(220, 38, 38, 0.14) 0%, #0f172a 100%); box-shadow: 0 0 14px rgba(239, 68, 68, 0.22); }
+    .station-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+    .station-left-tags { display: flex; align-items: center; gap: 6px; }
+    .station-badge { background: #2563eb; color: #fff; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 7px; }
+    .btn-aog { background: #1e293b; color: #94a3b8; border: 1px solid #475569; font-size: 10.5px; font-weight: 900; padding: 4px 8px; border-radius: 7px; cursor: pointer; letter-spacing: 0.4px; }
+    .btn-aog.active { background: #dc2626; color: #fff; border-color: #f87171; box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
+    .timestamp-tag { font-size: 10px; color: #94a3b8; background: #1e293b; border: 1px solid #334155; padding: 3px 8px; border-radius: 6px; font-family: monospace; white-space: nowrap; }
+    .timestamp-tag.fresh { color: #4ade80; border-color: rgba(74,222,128,0.35); }
+
+    /* 3-Column Input Grid: P/N Dropdown | S/N | Note */
+    .inputs-grid-3 { display: grid; grid-template-columns: 1.05fr 0.95fr 1.1fr; gap: 6px; margin-bottom: 8px; }
+    @media (max-width: 440px) {
+      .inputs-grid-3 { grid-template-columns: 1fr 1fr; }
+      .inputs-grid-3 .note-col { grid-column: 1 / -1; }
+    }
+    .station-input { width: 100%; padding: 8px 9px; border: 1px solid #334155; border-radius: 8px; font-size: 12.5px; background: #1e293b; color: #fff; font-weight: 600; }
+    .station-input::placeholder { color: #64748b; font-weight: 400; }
+    .station-input.note-field { border-color: #3b485e; background: #172033; font-weight: 500; }
+
+    /* 4 Status Pills */
+    .pills-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .pill { border: 1px solid #334155; background: #1e293b; padding: 7px 3px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; color: #cbd5e1; white-space: nowrap; }
+    .pill.active-charging { background: rgba(245,158,11,0.22); border-color: #f59e0b; color: #fcd34d; }
+    .pill.active-serviceable { background: rgba(34,197,94,0.22); border-color: #22c55e; color: #86efac; }
+    .pill.active-empty { background: rgba(100,116,139,0.28); border-color: #94a3b8; color: #e2e8f0; }
+    .pill.active-hold { background: rgba(239,68,68,0.22); border-color: #ef4444; color: #fca5a5; }
+
+    /* MAIN Section */
+    .btn-add-main { background: #0284c7; color: #fff; border: none; padding: 7px 13px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-add-main:active { transform: scale(0.96); }
+
+    .main-card { border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 12px; padding: 11px; background: #0f172a; transition: border-color 0.2s, box-shadow 0.2s; }
+    .main-card.is-aog { border: 1.5px solid #ef4444; border-left: 4px solid #ef4444; background: linear-gradient(145deg, rgba(220, 38, 38, 0.14) 0%, #0f172a 100%); box-shadow: 0 0 14px rgba(239, 68, 68, 0.22); }
+    .main-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .main-item-badge { background: #0284c7; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 7px; font-family: monospace; }
+    .btn-del-main { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .empty-main-msg { text-align: center; padding: 18px; color: #64748b; font-size: 13px; border: 1px dashed #334155; border-radius: 12px; grid-column: 1 / -1; }
+
+    /* Weekly Demand Section (SAUDIA vs CUSTOMERS) */
+    .progress-card { background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); border: 1px solid #059669; border-radius: 14px; padding: 15px; margin-bottom: 14px; }
+    .progress-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
+    .progress-title { font-size: 12px; font-weight: 800; color: #6ee7b7; text-transform: uppercase; letter-spacing: 0.5px; }
+    .progress-stats { font-size: 22px; font-weight: 900; color: #fff; }
+    .progress-sub { font-size: 12px; color: #a7f3d0; }
+    .progress-track { width: 100%; height: 12px; background: rgba(0,0,0,0.4); border-radius: 99px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); width: 0%; transition: width 0.35s ease; border-radius: 99px; }
+
+    .demand-role-banner { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: #cbd5e1; }
+    .btn-unlock-inline { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+
+    .demand-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 820px) {
+      .demand-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+
+    .demand-item { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+    .demand-item.completed { border-color: #16a34a; background: rgba(22, 163, 74, 0.09); }
+    .demand-item.not-demanded { opacity: 0.72; }
+    .demand-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .demand-pn-wrap { display: flex; align-items: center; gap: 8px; }
+    .demand-sq { background: #1e293b; color: #94a3b8; font-size: 11px; font-weight: 800; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; border: 1px solid #334155; }
+    .demand-pn { font-size: 15px; font-weight: 800; color: #fff; font-family: monospace; }
+    .demand-rem-badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+    .demand-rem-badge.done { background: rgba(34,197,94,0.2); color: #4ade80; border-color: rgba(34,197,94,0.4); }
+    .demand-rem-badge.none { background: rgba(100,116,139,0.2); color: #94a3b8; border-color: #334155; }
+
+    /* Sub-rows for SAUDIA BATTERIES & CUSTOMERS BATTERIES */
+    .demand-cat-row {
+      background: #172033;
+      border: 1px solid #2a3954;
+      border-radius: 9px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .demand-cat-row.saudia-row { border-left: 3px solid #10b981; }
+    .demand-cat-row.cust-row { border-left: 3px solid #38bdf8; }
+    .cat-tag {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      min-width: 86px;
+      text-transform: uppercase;
+    }
+    .cat-tag.saudia { color: #34d399; }
+    .cat-tag.cust { color: #38bdf8; }
+
+    .stepper-group { display: flex; align-items: center; gap: 4px; background: #0f172a; padding: 3px 6px; border-radius: 7px; border: 1px solid #334155; }
+    .stepper-label { font-size: 9.5px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+    .btn-step { background: #334155; color: #fff; border: none; width: 23px; height: 23px; border-radius: 5px; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .btn-step:disabled { opacity: 0.3; cursor: not-allowed; }
+    .step-val { font-size: 12.5px; font-weight: 800; min-width: 18px; text-align: center; color: #fff; }
+    .btn-complete-one { background: #059669; color: #fff; border: none; padding: 5px 9px; border-radius: 7px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .btn-complete-one.cust-btn { background: #0284c7; }
+    .btn-complete-one:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
+
+    textarea { width: 100%; border: 1px solid #334155; border-radius: 10px; padding: 10px; font-size: 13px; min-height: 95px; resize: vertical; background: #0f172a; color: #fff; line-height: 1.5; font-family: monospace; }
+    .preview-box { background: #064e3b; border: 1px solid #059669; border-radius: 12px; padding: 13px; font-family: monospace; font-size: 12px; white-space: pre-wrap; color: #ecfdf5; line-height: 1.5; max-height: 320px; overflow-y: auto; }
+
+    /* Modal Overlay */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(6px); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal-box { background: #1e293b; border: 1px solid #475569; border-radius: 18px; width: 100%; max-width: 680px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.65); }
+    .modal-head { padding: 15px 18px; background: #0f172a; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h2 { font-size: 16px; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .btn-close-modal { background: #334155; color: #fff; border: none; width: 30px; height: 30px; border-radius: 8px; font-weight: 900; cursor: pointer; }
+    .modal-body { padding: 16px; overflow-y: auto; flex: 1; }
+
+    /* Password & PRN Gate Boxes */
+    .auth-box { text-align: center; padding: 18px 10px; }
+    .auth-icon { font-size: 36px; margin-bottom: 10px; display: block; }
+    .auth-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; color: #fff; }
+    .auth-sub { font-size: 12px; color: #94a3b8; margin-bottom: 14px; line-height: 1.45; }
+    .auth-input { width: 100%; max-width: 240px; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #475569; background: #0f172a; color: #fff; font-size: 16px; font-weight: 800; text-align: center; letter-spacing: 2px; margin-bottom: 12px; text-transform: uppercase; }
+    .auth-err { color: #f87171; font-size: 12px; font-weight: 700; margin-bottom: 10px; display: none; }
+    .btn-unlock { background: #2563eb; color: #fff; border: none; padding: 10px 24px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
+
+    /* Archive Weeks Cards */
+    .archive-actions-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #0f172a; border: 1px solid #334155; padding: 12px; border-radius: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .btn-archive-now { background: #16a34a; color: #fff; border: none; padding: 9px 13px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-export-csv { background: #0284c7; color: #fff; border: none; padding: 9px 13px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-wipe-clean { background: #dc2626; color: #fff; border: none; padding: 9px 12px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-lock-session { background: #475569; color: #fff; border: none; padding: 9px 12px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .week-record { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 13px; margin-bottom: 10px; }
+    .week-record.full-done { border-left: 4px solid #22c55e; }
+    .week-record.partial-done { border-left: 4px solid #f59e0b; }
+    .week-rec-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+    .week-rec-title { font-size: 13px; font-weight: 900; color: #fff; }
+    .week-status-pill { font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 99px; }
+    .week-status-pill.ok { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+    .week-status-pill.warn { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
+    .week-pn-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .week-pn-tag { font-size: 11px; font-family: monospace; background: #1e293b; border: 1px solid #334155; padding: 4px 8px; border-radius: 6px; color: #e2e8f0; }
+
+    /* Bottom Bar */
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; padding: 12px 14px; border-top: 1px solid #334155; display: flex; gap: 10px; justify-content: center; z-index: 20; }
+    .bottom-inner { max-width: 1180px; width: 100%; display: flex; gap: 10px; }
+    .btn-copy { flex: 1; background: #334155; color: #fff; border: 1px solid #475569; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-wa { flex: 2; background: #22c55e; color: #052e16; border: none; padding: 13px; border-radius: 12px; font-size: 15px; font-weight: 900; cursor: pointer; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
+
+<!-- LIVE CONNECTION BLOCKING POPUP WITH OFFLINE CLOSE OPTION -->
+<div id="connectionOverlay" class="conn-overlay">
+  <div class="conn-card">
+    <button type="button" class="btn-conn-x" onclick="enableOfflineMode()" title="Close & Work Offline">✕</button>
+    <div class="spinner-ring"></div>
+    <div class="conn-title">Establishing Live Connection</div>
+    <div class="conn-sub" id="connOverlaySub">
+      Please wait until you see the green <strong>● LIVE</strong> status before entering data, or close this window to work offline locally.
+    </div>
+    <span class="conn-status-pill" id="connOverlayPill">CONNECTING TO DATABASE...</span>
+    <button type="button" class="btn-work-offline" onclick="enableOfflineMode()">
+      Close &amp; Work Offline (Local Mode)
+    </button>
+  </div>
+</div>
+
+<!-- FIXED TOP CENTER LOGO -->
+<div class="brand-top-bar">
+  <div class="brand-logo-text">
+    <span class="brand-accent-dot"></span>
+    SAUDIA TECHNIC
+    <span class="brand-accent-dot"></span>
+  </div>
+</div>
+
 <div class="container">
+  <!-- HEADER -->
   <div class="header">
     <div>
-      <h1>BATTERY SHOP <span id="syncBadge" class="live-badge">CONNECTING...</span></h1>
-      <p>Instant Workshop Shift Handover (S1–S10)</p>
+      <h1>BATTERY SHOP DASHBOARD <span id="syncBadge" class="live-badge warn">CONNECTING...</span></h1>
+      <p id="jeddahClock">Jeddah Time (AST): Loading...</p>
     </div>
-    <button class="btn-clear" onclick="clearAll()">Clear All</button>
-  </div>
-
-  <div class="card">
-    <div class="section-title"><span>Date (DD/MM/YYYY)</span></div>
-    <div class="date-row">
-      <input type="text" id="dateInput" class="date-input" oninput="updatePreview()" />
-      <button class="btn-today" onclick="setToday()">Today</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="section-title"><span>Active Shift</span></div>
-    <div class="shifts">
-      <button type="button" class="shift-btn" id="shift-MORNING" onclick="selectShift('MORNING')">
-        <span class="name">MORNING</span>
-        <span class="time">06:00 - 14:00</span>
+    <div class="header-actions">
+      <button type="button" id="prnHeaderBtn" class="btn-prn" onclick="openPrnModal()" title="Set or Change Technician PRN">
+        🆔 Enter PRN
       </button>
-      <button type="button" class="shift-btn active" id="shift-TWILIGHT" onclick="selectShift('TWILIGHT')">
-        <span class="name">TWILIGHT</span>
-        <span class="time">14:00 - 22:00</span>
+      <button type="button" id="adminHeaderBtn" class="btn-admin" onclick="openArchiveModal()" title="Supervisor / Lead Access">
+        👤 Supervisor / Lead
       </button>
-      <button type="button" class="shift-btn" id="shift-GRAVE" onclick="selectShift('GRAVE')">
-        <span class="name">GRAVE</span>
-        <span class="time">22:00 - 06:00</span>
-      </button>
+      <button type="button" class="btn-clear" onclick="clearAll()">Reset Shift</button>
     </div>
   </div>
 
-  <div class="card">
-    <div class="section-title">
-      <span>Charging &amp; Test Stations (S1 – S10)</span>
-      <span style="font-size:10px;color:#64748b;">Instant Live Sync</span>
+  <!-- LIVE KPI SUMMARY -->
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-charging">
+      <span class="kpi-val" id="kpiCharging">0</span>
+      <span class="kpi-lbl">Charging ⚡</span>
+    </div>
+    <div class="kpi-card kpi-ready">
+      <span class="kpi-val" id="kpiReady">0</span>
+      <span class="kpi-lbl">Serviceable ✅</span>
+    </div>
+    <div class="kpi-card kpi-hold">
+      <span class="kpi-val" id="kpiHold">0</span>
+      <span class="kpi-lbl">On Hold ⚠️</span>
+    </div>
+    <div class="kpi-card kpi-main">
+      <span class="kpi-val" id="kpiMain">0</span>
+      <span class="kpi-lbl">Main List</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <div class="nav-tabs">
+    <button type="button" class="nav-tab active" id="tabBtn-stations" onclick="switchTab('stations')">
+      🔋 SHOP FLOW
+    </button>
+    <button type="button" class="nav-tab" id="tabBtn-demand" onclick="switchTab('demand')">
+      📊 Weekly Demand <span class="tab-pill" id="tabDemandPill">0%</span>
+    </button>
+  </div>
+
+  <!-- TAB 1: SHOP FLOW -->
+  <div id="view-stations">
+    <div class="top-controls-grid">
+      <!-- AUTO DATE (LOCKED) -->
+      <div class="card">
+        <div class="section-title">
+          <span>Date (Jeddah AST)</span>
+          <span class="auto-lock-badge">🔒 Auto-Locked</span>
+        </div>
+        <div class="date-display-box">
+          <span class="date-display-val" id="autoDateDisplay">--/--/----</span>
+          <span class="date-display-sub" id="workWeekIndicator">Sun – Thu Cycle</span>
+        </div>
+      </div>
+
+      <!-- AUTO SHIFT (LOCKED) -->
+      <div class="card">
+        <div class="section-title">
+          <span>Active Shift (Jeddah AST)</span>
+          <span class="auto-lock-badge">🔒 Auto-Switched</span>
+        </div>
+        <div class="shifts">
+          <div class="shift-box" id="shift-MORNING">
+            <span class="name">MORNING</span>
+            <span class="time">06:00 - 14:00</span>
+          </div>
+          <div class="shift-box" id="shift-TWILIGHT">
+            <span class="name">TWILIGHT</span>
+            <span class="time">14:00 - 22:00</span>
+          </div>
+          <div class="shift-box" id="shift-NIGHT">
+            <span class="name">NIGHT</span>
+            <span class="time">22:00 - 06:00</span>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="station-row"><div class="station-top"><span class="station-badge">S1</span><input type="text" class="station-input" id="txt-1" placeholder="Battery P/N or note..." oninput="onStationText(1)" /></div><div class="pills"><button type="button" class="pill" id="p-1-charging" onclick="toggleStatus(1,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-1-ready" onclick="toggleStatus(1,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-1-empty" onclick="toggleStatus(1,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-1-hold" onclick="toggleStatus(1,'Hold ⚠️')">Hold ⚠️</button></div></div>
-    <div class="station-row"><div class="station-top"><span class="station-badge">S2</span><input type="text" class="station-input" id="txt-2" placeholder="Battery P/N or note..." oninput="onStationText(2)" /></div><div class="pills"><button type="button" class="pill" id="p-2-charging" onclick="toggleStatus(2,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-2-ready" onclick="toggleStatus(2,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-2-empty" onclick="toggleStatus(2,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-2-hold" onclick="toggleStatus(2,'Hold ⚠️')">Hold ⚠️</button></div></div>
-    <div class="station-row"><div class="station-top"><span class="station-badge">S3</span><input type="text" class="station-input" id="txt-3" placeholder="Battery P/N or note..." oninput="onStationText(3)" /></div><div class="pills"><button type="button" class="pill" id="p-3-charging" onclick="toggleStatus(3,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-3-ready" onclick="toggleStatus(3,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-3-empty" onclick="toggleStatus(3,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-3-hold" onclick="toggleStatus(3,'Hold ⚠️')">Hold ⚠️</button></div></div>
-    <div class="station-row"><div class="station-top"><span class="station-badge">S4</span><input type="text" class="station-input" id="txt-4" placeholder="Battery P/N or note..." oninput="onStationText(4)" /></div><div class="pills"><button type="button" class="pill" id="p-4-charging" onclick="toggleStatus(4,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-4-ready" onclick="toggleStatus(4,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-4-empty" onclick="toggleStatus(4,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-4-hold" onclick="toggleStatus(4,'Hold ⚠️')">Hold ⚠️</button></div></div>
-    <div class="station-row"><div class="station-top"><span class="station-badge">S5</span><input type="text" class="station-input" id="txt-5" placeholder="Battery P/N or note..." oninput="onStationText(5)" /></div><div class="pills"><button type="button" class="pill" id="p-5-charging" onclick="toggleStatus(5,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-5-ready" onclick="toggleStatus(5,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-5-empty" onclick="toggleStatus(5,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-5-hold" onclick="toggleStatus(5,'Hold ⚠️')">Hold ⚠️</button></div></div>
-    <div class="station-row"><div class="station-top"><span class="station-badge">S6</span><input type="text" class="station-input" id="txt-6" placeholder="Battery P/N or note..." oninput="onStationText(6)" /></div><div class="pills"><button type="button" class="pill" id="p-6-charging" onclick="toggleStatus(6,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-6-ready" onclick="toggleStatus(6,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-6-empty" onclick="toggleStatus(6,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-6-hold" onclick="toggleStatus(6,'Hold ⚠️')">Hold ⚠️</button></div></div>
-    <div class="station-row"><div class="station-top"><span class="station-badge">S7</span><input type="text" class="station-input" id="txt-7" placeholder="Battery P/N or note..." oninput="onStationText(7)" /></div><div class="pills"><button type="button" class="pill" id="p-7-charging" onclick="toggleStatus(7,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-7-ready" onclick="toggleStatus(7,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-7-empty" onclick="toggleStatus(7,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-7-hold" onclick="toggleStatus(7,'Hold ⚠️')">Hold ⚠️</button></div></div>
-    <div class="station-row"><div class="station-top"><span class="station-badge">S8</span><input type="text" class="station-input" id="txt-8" placeholder="Battery P/N or note..." oninput="onStationText(8)" /></div><div class="pills"><button type="button" class="pill" id="p-8-charging" onclick="toggleStatus(8,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-8-ready" onclick="toggleStatus(8,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-8-empty" onclick="toggleStatus(8,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-8-hold" onclick="toggleStatus(8,'Hold ⚠️')">Hold ⚠️</button></div></div>
-    <div class="station-row"><div class="station-top"><span class="station-badge">S9</span><input type="text" class="station-input" id="txt-9" placeholder="Battery P/N or note..." oninput="onStationText(9)" /></div><div class="pills"><button type="button" class="pill" id="p-9-charging" onclick="toggleStatus(9,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-9-ready" onclick="toggleStatus(9,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-9-empty" onclick="toggleStatus(9,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-9-hold" onclick="toggleStatus(9,'Hold ⚠️')">Hold ⚠️</button></div></div>
-    <div class="station-row" style="margin-bottom:0;"><div class="station-top"><span class="station-badge">S10</span><input type="text" class="station-input" id="txt-10" placeholder="Battery P/N or note..." oninput="onStationText(10)" /></div><div class="pills"><button type="button" class="pill" id="p-10-charging" onclick="toggleStatus(10,'Charging ⚡')">Charging ⚡</button><button type="button" class="pill" id="p-10-ready" onclick="toggleStatus(10,'Ready ✅')">Ready ✅</button><button type="button" class="pill" id="p-10-empty" onclick="toggleStatus(10,'Empty ⚪')">Empty ⚪</button><button type="button" class="pill" id="p-10-hold" onclick="toggleStatus(10,'Hold ⚠️')">Hold ⚠️</button></div></div>
+    <!-- Note Quick Suggestions (e.g. 2-STEPS) -->
+    <datalist id="noteQuickList">
+      <option value="2-STEPS"></option>
+      <option value="CAP CHECK"></option>
+      <option value="WATER ADJ"></option>
+      <option value="TOP CHARGE"></option>
+      <option value="LEAK CHECK"></option>
+    </datalist>
+
+    <!-- 10 CHARGING STATIONS -->
+    <div class="card">
+      <div class="section-title">
+        <span>Charging Stations (S1 – S10)</span>
+        <span style="font-size:10px;color:#38bdf8;">🚨 AOG Flag • Select P/N • S/N • Note</span>
+      </div>
+      <div class="stations-grid" id="stationsContainer"></div>
+    </div>
+
+    <!-- MAIN SECTION BELOW S1-S10 -->
+    <div class="card">
+      <div class="section-title">
+        <span>MAIN — AIRCRAFT &amp; EMERGENCY BATTERIES</span>
+        <button type="button" class="btn-add-main" onclick="addMainEntry()">+ Add Battery</button>
+      </div>
+      <div class="stations-grid" id="mainContainer"></div>
+    </div>
+
+    <!-- HANDOVER NOTES WITH AUTO-NUMBERING (1-, 2-, 3-) -->
+    <div class="card">
+      <div class="section-title">
+        <span>Another Request / Handover Notes</span>
+        <span style="font-size:10px;color:#38bdf8;">Auto-Numbered (Press Enter)</span>
+      </div>
+      <textarea id="notesInput" placeholder="1- Enter handover request..." onfocus="initNotesNumbering()" onkeydown="handleNotesKeydown(event)" oninput="onNotesText()"></textarea>
+    </div>
   </div>
 
-  <div class="card">
-    <div class="section-title"><span>Another Request / Notes</span></div>
-    <textarea id="notesInput" placeholder="Enter any special requests, pending parts, or handover notes..." oninput="onNotesText()"></textarea>
+  <!-- TAB 2: WEEKLY DEMAND (SAUDIA BATTERIES & CUSTOMERS BATTERIES) -->
+  <div id="view-demand" class="hidden">
+    <div class="progress-card">
+      <div class="progress-top">
+        <div>
+          <div class="progress-title">Weekly Demand Completion (Sun – Thu)</div>
+          <div class="progress-sub" id="demandSummaryText">0 of 0 Completed (Saudia: 0/0 | Customers: 0/0)</div>
+        </div>
+        <div class="progress-stats" id="demandPercentText">0%</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="demandProgressFill"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span>Demand List — Saudia &amp; Customers Batteries</span>
+        <button type="button" id="resetDemandBtn" class="btn-clear hidden" style="padding:5px 11px;font-size:11px;" onclick="resetDemand()">Reset Week</button>
+      </div>
+
+      <div class="demand-role-banner" id="demandAccessBanner">
+        <span>🔒 <strong>Target Editing Locked:</strong> Supervisor/Lead sets <strong>Saudia</strong> &amp; <strong>Customers</strong> Targets. Technicians log <strong>+1 Saudia</strong> or <strong>+1 Customer</strong> when completed.</span>
+        <button type="button" class="btn-unlock-inline" onclick="openArchiveModal()">Supervisor / Lead Login</button>
+      </div>
+
+      <div class="demand-grid" id="demandContainer"></div>
+    </div>
   </div>
 
+  <!-- PREVIEW CARD -->
   <div class="card">
-    <div class="section-title"><span>WhatsApp Message Preview</span></div>
+    <div class="section-title"><span>WhatsApp Turn Over Report Preview</span></div>
     <div class="preview-box" id="previewBox"></div>
+  </div>
+</div>
+
+<!-- TECHNICIAN PRN ENTRY MODAL -->
+<div id="prnModal" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:420px;">
+    <div class="modal-head">
+      <h2>🆔 Technician PRN Identification</h2>
+      <button type="button" class="btn-close-modal" onclick="closePrnModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-box">
+        <span class="auth-icon">👷‍♂️</span>
+        <div class="auth-title">Enter Your PRN to Update Dashboard</div>
+        <div class="auth-sub">No password required. Your PRN will be logged automatically next to every update you make for shift traceability.</div>
+        <input type="text" id="prnInputField" class="auth-input" placeholder="e.g. 12345" onkeydown="if(event.key==='Enter') saveUserPrn()" />
+        <div id="prnAuthErr" class="auth-err">Please enter a valid PRN number.</div>
+        <div>
+          <button type="button" class="btn-unlock" onclick="saveUserPrn()">Confirm PRN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUPERVISOR / LEAD ACCESS & 4-WEEK ARCHIVE MODAL -->
+<div id="archiveModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>👤 Supervisor / Lead Access &amp; 4-Week Log</h2>
+      <button type="button" class="btn-close-modal" onclick="closeArchiveModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- Password Gate -->
+      <div id="archiveAuthGate" class="auth-box">
+        <span class="auth-icon">🔒</span>
+        <div class="auth-title">Supervisor / Lead Authentication</div>
+        <div class="auth-sub">Enter passcode to unlock Saudia &amp; Customers Weekly Demand Targets, export reports, and view the 4-Week History Database.</div>
+        <input type="password" id="archivePassInput" class="auth-input" placeholder="•••••••" onkeydown="if(event.key==='Enter') verifyArchivePass()" />
+        <div id="archiveAuthErr" class="auth-err">Incorrect passcode. Please try again.</div>
+        <div>
+          <button type="button" class="btn-unlock" onclick="verifyArchivePass()">Unlock Access</button>
+        </div>
+      </div>
+
+      <!-- Unlocked View -->
+      <div id="archiveContentView" class="hidden">
+        <div class="archive-actions-bar">
+          <div>
+            <div style="font-size:13px;font-weight:800;color:#4ade80;">🔓 Supervisor / Lead Mode Active</div>
+            <div style="font-size:11px;color:#94a3b8;">Auto-archives every Thursday end-of-shift (before Sunday).</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-archive-now" onclick="archiveCurrentWeek()">Save Week Now</button>
+            <button type="button" class="btn-export-csv" onclick="exportArchiveToCSV()">📥 Export Excel (CSV)</button>
+            <button type="button" class="btn-wipe-clean" onclick="factoryCleanAll()">Clean All Test Data</button>
+            <button type="button" class="btn-lock-session" onclick="lockSupervisorSession()">Lock</button>
+          </div>
+        </div>
+
+        <div class="section-title"><span>Last 4 Weeks Records (Auto Sun–Thu &amp; Manual)</span></div>
+        <div id="weeklyHistoryList"></div>
+      </div>
+    </div>
   </div>
 </div>
 
 <div class="bottom-bar">
   <div class="bottom-inner">
-    <button type="button" class="btn-copy" onclick="copyText()">Copy</button>
+    <button type="button" class="btn-copy" onclick="copyText()">Copy Report</button>
     <button type="button" class="btn-wa" onclick="sendWhatsApp()">Send to WhatsApp</button>
   </div>
 </div>
 
 <script>
   var FIREBASE_URL = "https://battery-shop-111-default-rtdb.europe-west1.firebasedatabase.app";
+  var SUPERVISOR_PASSCODE = "12/2026";
+  var LOCAL_STORAGE_KEY = "saudia_technic_battery_shop_cache_v3";
+
+  var STATION_ALLOWED_PNS = [
+    "405CH",
+    "2758",
+    "416526",
+    "263BA101-2",
+    "BA27-01"
+  ];
+
+  var DEMAND_PNS = [
+    "405CH",
+    "2758",
+    "416526",
+    "263BA101-2",
+    "B3856-904",
+    "B3856-902",
+    "BA27-01",
+    "3214-31",
+    "D717-01-100",
+    "2013-1A"
+  ];
+
+  var MAIN_ALLOWED_PNS = [
+    "263BA101-2",
+    "B3856-904",
+    "B3856-902",
+    "BA27-01",
+    "3214-31",
+    "D717-01-100",
+    "2013-1A"
+  ];
+
+  var STATUS_LIST = [
+    { key: 'charging', label: 'Charging ⚡' },
+    { key: 'serviceable', label: 'Serviceable ✅' },
+    { key: 'empty', label: 'Empty ⚪' },
+    { key: 'hold', label: 'Hold ⚠️' }
+  ];
 
   var currentShift = 'TWILIGHT';
-  var statuses = {1:'',2:'',3:'',4:'',5:'',6:'',7:'',8:'',9:'',10:''};
+  var currentShiftTimeRange = '14:00 - 22:00';
+  var currentDateStr = '';
+  var currentWorkWeekKey = '';
+  var isWriting = false;
+  var isReadyToInteract = false;
+  var isOfflineMode = false;
+  var isSupervisorUnlocked = false;
+  var userPrn = sessionStorage.getItem('bs_user_prn') || '';
+  var pendingActionAfterPrn = null;
   var timers = {};
-  var localState = { notes: '', stations: {} };
-  for (var k = 1; k <= 10; k++) localState.stations[k] = { txt: '', st: '' };
+
+  var state = {
+    notes: '1- ',
+    activeWeekKey: '',
+    stations: {},
+    mainItems: {},
+    demand: {},
+    weeklyHistory: []
+  };
+
+  for (var i = 1; i <= 10; i++) {
+    state.stations[i] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
+  }
+  DEMAND_PNS.forEach(function(pn, idx) {
+    state.demand[idx] = {
+      pn: pn,
+      saudiaTarget: 0,
+      saudiaDone: 0,
+      custTarget: 0,
+      custDone: 0,
+      updated: '',
+      prn: ''
+    };
+  });
 
   function baseUrl() {
     return FIREBASE_URL.replace(/\/+$/, '');
   }
 
-  function setToday() {
-    var d = new Date();
-    var dd = String(d.getDate()).padStart(2, '0');
-    var mm = String(d.getMonth() + 1).padStart(2, '0');
-    var yyyy = d.getFullYear();
-    document.getElementById('dateInput').value = dd + '/' + mm + '/' + yyyy;
-    updatePreview();
+  function setBadge(text, stateClass) {
+    var b = document.getElementById('syncBadge');
+    b.textContent = text;
+    b.className = 'live-badge' + (stateClass ? ' ' + stateClass : '');
   }
 
-  function autoDetectShift() {
-    var h = new Date().getHours();
-    if (h >= 6 && h < 14) selectShift('MORNING');
-    else if (h >= 14 && h < 22) selectShift('TWILIGHT');
-    else selectShift('GRAVE');
+  function dismissConnectionOverlay() {
+    isReadyToInteract = true;
+    var ov = document.getElementById('connectionOverlay');
+    if (ov) ov.classList.add('hidden');
   }
 
-  function selectShift(s) {
-    currentShift = s;
-    ['MORNING','TWILIGHT','GRAVE'].forEach(function(id) {
-      document.getElementById('shift-' + id).classList.remove('active');
+  function enableOfflineMode() {
+    isOfflineMode = true;
+    setBadge('OFFLINE (LOCAL)', 'offline');
+    dismissConnectionOverlay();
+    loadLocalCache();
+  }
+
+  function saveLocalCache() {
+    try {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function loadLocalCache() {
+    try {
+      var raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        applyIncomingData(parsed, true);
+      }
+    } catch (e) {}
+  }
+
+  /* PRN IDENTIFICATION LOGIC (NO PASSWORD) */
+  function updatePrnHeaderUI() {
+    var btn = document.getElementById('prnHeaderBtn');
+    if (userPrn) {
+      btn.textContent = '🆔 PRN: ' + userPrn;
+      btn.style.borderColor = '#10b981';
+      btn.style.color = '#4ade80';
+    } else {
+      btn.textContent = '🆔 Enter PRN';
+      btn.style.borderColor = '#0284c7';
+      btn.style.color = '#38bdf8';
+    }
+  }
+
+  function openPrnModal(callbackAfter) {
+    if (typeof callbackAfter === 'function') {
+      pendingActionAfterPrn = callbackAfter;
+    }
+    document.getElementById('prnModal').classList.remove('hidden');
+    document.getElementById('prnAuthErr').style.display = 'none';
+    var inp = document.getElementById('prnInputField');
+    inp.value = userPrn || '';
+    setTimeout(function() { inp.focus(); }, 100);
+  }
+
+  function closePrnModal() {
+    document.getElementById('prnModal').classList.add('hidden');
+    pendingActionAfterPrn = null;
+  }
+
+  function saveUserPrn() {
+    var val = document.getElementById('prnInputField').value.trim().toUpperCase();
+    if (!val) {
+      document.getElementById('prnAuthErr').style.display = 'block';
+      return;
+    }
+    userPrn = val;
+    sessionStorage.setItem('bs_user_prn', userPrn);
+    updatePrnHeaderUI();
+    var cb = pendingActionAfterPrn;
+    closePrnModal();
+    if (typeof cb === 'function') cb();
+  }
+
+  function ensurePrn(actionFn) {
+    if (!isReadyToInteract) return false;
+    if (userPrn) {
+      actionFn();
+      return true;
+    } else {
+      openPrnModal(actionFn);
+      return false;
+    }
+  }
+
+  /* JEDDAH TIMEZONE (Asia/Riyadh UTC+3) & SUN–THU WORK WEEK CALCULATION */
+  function getJeddahNowObject() {
+    var now = new Date();
+    var str = now.toLocaleString('en-US', { timeZone: 'Asia/Riyadh' });
+    return new Date(str);
+  }
+
+  function getJeddahParts() {
+    var now = new Date();
+    var formatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Riyadh',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
     });
-    document.getElementById('shift-' + s).classList.add('active');
+    var parts = formatter.formatToParts(now);
+    var map = {};
+    parts.forEach(function(p) { map[p.type] = p.value; });
+    return map;
+  }
+
+  function getJeddahTimestamp() {
+    var p = getJeddahParts();
+    return p.hour + ':' + p.minute;
+  }
+
+  function formatDateDDMMYYYY(dObj) {
+    var dd = String(dObj.getDate()).padStart(2, '0');
+    var mm = String(dObj.getMonth() + 1).padStart(2, '0');
+    var yyyy = dObj.getFullYear();
+    return dd + '/' + mm + '/' + yyyy;
+  }
+
+  function getOperationalWorkWeekInfo() {
+    var jDate = getJeddahNowObject();
+    if (jDate.getHours() < 6) {
+      jDate.setDate(jDate.getDate() - 1);
+    }
+    var dayOfWeek = jDate.getDay();
+    var sunday = new Date(jDate);
+    sunday.setDate(jDate.getDate() - dayOfWeek);
+
+    var thursday = new Date(sunday);
+    thursday.setDate(sunday.getDate() + 4);
+
+    var sunStr = formatDateDDMMYYYY(sunday);
+    var thuStr = formatDateDDMMYYYY(thursday);
+    var key = sunday.getFullYear() + '-' + String(sunday.getMonth() + 1).padStart(2, '0') + '-' + String(sunday.getDate()).padStart(2, '0');
+
+    return {
+      key: key,
+      label: 'Sun ' + sunStr + ' → Thu ' + thuStr
+    };
+  }
+
+  function syncJeddahDateAndShift() {
+    var p = getJeddahParts();
+    var newDate = p.day + '/' + p.month + '/' + p.year;
+    var h = parseInt(p.hour, 10);
+
+    var newShift = 'NIGHT';
+    var newRange = '22:00 - 06:00';
+    if (h >= 6 && h < 14) {
+      newShift = 'MORNING';
+      newRange = '06:00 - 14:00';
+    } else if (h >= 14 && h < 22) {
+      newShift = 'TWILIGHT';
+      newRange = '14:00 - 22:00';
+    }
+
+    var wkInfo = getOperationalWorkWeekInfo();
+    currentWorkWeekKey = wkInfo.key;
+    document.getElementById('workWeekIndicator').textContent = wkInfo.label;
+
+    var changed = (currentDateStr !== newDate || currentShift !== newShift);
+    currentDateStr = newDate;
+    currentShift = newShift;
+    currentShiftTimeRange = newRange;
+
+    document.getElementById('autoDateDisplay').textContent = currentDateStr;
+    document.getElementById('jeddahClock').textContent =
+      'Jeddah Time (AST): ' + newDate + ' • ' + p.hour + ':' + p.minute + ':' + p.second;
+
+    ['MORNING', 'TWILIGHT', 'NIGHT'].forEach(function(id) {
+      document.getElementById('shift-' + id).classList.toggle('active', id === currentShift);
+    });
+
+    if (changed) updatePreview();
+  }
+
+  function normalizeDemandItem(d, pn) {
+    var sT = parseInt(d && d.saudiaTarget !== undefined ? d.saudiaTarget : (d && d.target ? d.target : 0), 10) || 0;
+    var sD = parseInt(d && d.saudiaDone !== undefined ? d.saudiaDone : (d && d.done ? d.done : 0), 10) || 0;
+    var cT = parseInt(d && d.custTarget, 10) || 0;
+    var cD = parseInt(d && d.custDone, 10) || 0;
+    sD = Math.min(sT, Math.max(0, sD));
+    cD = Math.min(cT, Math.max(0, cD));
+    return {
+      pn: pn,
+      saudiaTarget: sT,
+      saudiaDone: sD,
+      custTarget: cT,
+      custDone: cD,
+      updated: (d && d.updated) || '',
+      prn: (d && d.prn) || ''
+    };
+  }
+
+  function checkAndRunAutoWeekRollover(cloudData) {
+    if (isOfflineMode) return;
+    var wkInfo = getOperationalWorkWeekInfo();
+    var storedWeekKey = cloudData.activeWeekKey || '';
+
+    if (!storedWeekKey) {
+      state.activeWeekKey = wkInfo.key;
+      patchCloud('/turnover_v2', { activeWeekKey: wkInfo.key });
+      return;
+    }
+
+    if (storedWeekKey !== wkInfo.key) {
+      var totalT = 0, totalD = 0;
+      var itemsSnapshot = [];
+      var dMap = cloudData.demand || {};
+
+      DEMAND_PNS.forEach(function(pn, idx) {
+        var norm = normalizeDemandItem(dMap[idx], pn);
+        var itemT = norm.saudiaTarget + norm.custTarget;
+        var itemD = norm.saudiaDone + norm.custDone;
+        if (itemT > 0 || itemD > 0) {
+          totalT += itemT;
+          totalD += itemD;
+          itemsSnapshot.push({
+            pn: pn,
+            saudiaTarget: norm.saudiaTarget,
+            saudiaDone: norm.saudiaDone,
+            custTarget: norm.custTarget,
+            custDone: norm.custDone
+          });
+        }
+      });
+
+      var updatedHistory = Array.isArray(cloudData.weeklyHistory) ? cloudData.weeklyHistory.slice() : [];
+      if (itemsSnapshot.length > 0) {
+        var pct = totalT > 0 ? Math.round((totalD / totalT) * 100) : 0;
+        var isCompleted = (totalT > 0 && totalD >= totalT);
+        var autoRecord = {
+          id: 'wk_auto_' + Date.now(),
+          closedDate: 'Auto-Closed (Week of ' + storedWeekKey + ')',
+          totalTarget: totalT,
+          totalDone: totalD,
+          percent: pct,
+          completed: isCompleted,
+          items: itemsSnapshot
+        };
+        updatedHistory = [autoRecord].concat(updatedHistory).slice(0, 4);
+      }
+
+      var resetDemandObj = {};
+      DEMAND_PNS.forEach(function(pn, idx) {
+        state.demand[idx] = normalizeDemandItem(null, pn);
+        resetDemandObj[idx] = state.demand[idx];
+      });
+
+      state.activeWeekKey = wkInfo.key;
+      state.weeklyHistory = updatedHistory;
+      updateDemandUI();
+      updatePreview();
+      if (isSupervisorUnlocked) renderWeeklyHistoryUI();
+
+      patchCloud('/turnover_v2', {
+        activeWeekKey: wkInfo.key,
+        weeklyHistory: updatedHistory,
+        demand: resetDemandObj
+      });
+    }
+  }
+
+  function switchTab(tab) {
+    document.getElementById('view-stations').classList.toggle('hidden', tab !== 'stations');
+    document.getElementById('view-demand').classList.toggle('hidden', tab !== 'demand');
+    document.getElementById('tabBtn-stations').classList.toggle('active', tab === 'stations');
+    document.getElementById('tabBtn-demand').classList.toggle('active', tab === 'demand');
+  }
+
+  /* SUPERVISOR / LEAD AUTHENTICATION & ARCHIVE MODAL */
+  function openArchiveModal() {
+    document.getElementById('archiveModal').classList.remove('hidden');
+    if (isSupervisorUnlocked) {
+      document.getElementById('archiveAuthGate').classList.add('hidden');
+      document.getElementById('archiveContentView').classList.remove('hidden');
+      renderWeeklyHistoryUI();
+    } else {
+      document.getElementById('archiveAuthGate').classList.remove('hidden');
+      document.getElementById('archiveContentView').classList.add('hidden');
+      document.getElementById('archiveAuthErr').style.display = 'none';
+      var inp = document.getElementById('archivePassInput');
+      inp.value = '';
+      setTimeout(function() { inp.focus(); }, 100);
+    }
+  }
+
+  function closeArchiveModal() {
+    document.getElementById('archiveModal').classList.add('hidden');
+  }
+
+  function verifyArchivePass() {
+    var val = document.getElementById('archivePassInput').value.trim();
+    if (val === SUPERVISOR_PASSCODE) {
+      isSupervisorUnlocked = true;
+      updateSupervisorAccessUI();
+      document.getElementById('archiveAuthGate').classList.add('hidden');
+      document.getElementById('archiveContentView').classList.remove('hidden');
+      renderWeeklyHistoryUI();
+    } else {
+      document.getElementById('archiveAuthErr').style.display = 'block';
+    }
+  }
+
+  function lockSupervisorSession() {
+    isSupervisorUnlocked = false;
+    updateSupervisorAccessUI();
+    closeArchiveModal();
+  }
+
+  function updateSupervisorAccessUI() {
+    var hdrBtn = document.getElementById('adminHeaderBtn');
+    var banner = document.getElementById('demandAccessBanner');
+    var resetBtn = document.getElementById('resetDemandBtn');
+
+    if (isSupervisorUnlocked) {
+      hdrBtn.textContent = '🔓 Lead Unlocked';
+      hdrBtn.classList.add('unlocked');
+      banner.innerHTML = '<span>🔓 <strong>Supervisor / Lead Mode Active:</strong> Set <strong>Saudia</strong> &amp; <strong>Customers</strong> Targets below.</span>';
+      resetBtn.classList.remove('hidden');
+    } else {
+      hdrBtn.textContent = '👤 Supervisor / Lead';
+      hdrBtn.classList.remove('unlocked');
+      banner.innerHTML = '<span>🔒 <strong>Target Editing Locked:</strong> Supervisor/Lead sets <strong>Saudia</strong> &amp; <strong>Customers</strong> Targets. Technicians log <strong>+1 Saudia</strong> or <strong>+1 Customer</strong> when completed.</span><button type="button" class="btn-unlock-inline" onclick="openArchiveModal()">Supervisor / Lead Login</button>';
+      resetBtn.classList.add('hidden');
+    }
+    updateDemandUI();
+  }
+
+  function archiveCurrentWeek() {
+    if (!isSupervisorUnlocked) return;
+    var totalT = 0, totalD = 0;
+    var itemsSnapshot = [];
+    DEMAND_PNS.forEach(function(pn, idx) {
+      var it = state.demand[idx];
+      var itemT = it.saudiaTarget + it.custTarget;
+      var itemD = it.saudiaDone + it.custDone;
+      if (itemT > 0 || itemD > 0) {
+        totalT += itemT;
+        totalD += itemD;
+        itemsSnapshot.push({
+          pn: pn,
+          saudiaTarget: it.saudiaTarget,
+          saudiaDone: it.saudiaDone,
+          custTarget: it.custTarget,
+          custDone: it.custDone
+        });
+      }
+    });
+
+    if (itemsSnapshot.length === 0) {
+      alert('No Weekly Demand targets are set for this week yet.');
+      return;
+    }
+
+    if (!confirm('Save this week to the 4-week archive and reset current Weekly Demand counters to 0?')) return;
+
+    var pct = totalT > 0 ? Math.round((totalD / totalT) * 100) : 0;
+    var isCompleted = (totalT > 0 && totalD >= totalT);
+    var byPrn = userPrn ? ' by PRN ' + userPrn : '';
+    var record = {
+      id: 'wk_' + Date.now(),
+      closedDate: currentDateStr + ' (' + getJeddahTimestamp() + byPrn + ')',
+      totalTarget: totalT,
+      totalDone: totalD,
+      percent: pct,
+      completed: isCompleted,
+      items: itemsSnapshot
+    };
+
+    var updatedHistory = [record].concat(state.weeklyHistory || []).slice(0, 4);
+    state.weeklyHistory = updatedHistory;
+
+    var resetDemandObj = {};
+    DEMAND_PNS.forEach(function(pn, idx) {
+      state.demand[idx] = normalizeDemandItem(null, pn);
+      resetDemandObj[idx] = state.demand[idx];
+    });
+
+    updateDemandUI();
     updatePreview();
+    renderWeeklyHistoryUI();
+    saveLocalCache();
+    patchCloud('/turnover_v2', { weeklyHistory: updatedHistory, demand: resetDemandObj });
+  }
+
+  /* EXPORT ARCHIVE TO CSV / EXCEL */
+  function exportArchiveToCSV() {
+    if (!isSupervisorUnlocked) return;
+    var list = state.weeklyHistory || [];
+    if (list.length === 0) {
+      alert('No archived weeks available to export yet.');
+      return;
+    }
+
+    var csvRows = [];
+    csvRows.push([
+      'Week #',
+      'Archive Period / Closed Date',
+      'Overall Status',
+      'Overall Completion %',
+      'Part Number (P/N)',
+      'Saudia Target',
+      'Saudia Done',
+      'Customers Target',
+      'Customers Done',
+      'Total Target',
+      'Total Done',
+      'Remaining'
+    ].join(','));
+
+    list.forEach(function(rec, wIdx) {
+      var statusLabel = rec.completed ? 'Completed' : 'Incomplete';
+      var closedClean = '"' + String(rec.closedDate || '').replace(/"/g, '""') + '"';
+      (rec.items || []).forEach(function(it) {
+        var sT = it.saudiaTarget !== undefined ? it.saudiaTarget : (it.target || 0);
+        var sD = it.saudiaDone !== undefined ? it.saudiaDone : (it.done || 0);
+        var cT = it.custTarget || 0;
+        var cD = it.custDone || 0;
+        var totT = sT + cT;
+        var totD = sD + cD;
+        var rem = Math.max(0, totT - totD);
+
+        csvRows.push([
+          'Week ' + (wIdx + 1),
+          closedClean,
+          statusLabel,
+          (rec.percent || 0) + '%',
+          '"' + String(it.pn || '').replace(/"/g, '""') + '"',
+          sT,
+          sD,
+          cT,
+          cD,
+          totT,
+          totD,
+          rem
+        ].join(','));
+      });
+    });
+
+    var csvContent = '\uFEFF' + csvRows.join('\n');
+    var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    var fileDate = currentDateStr ? currentDateStr.replace(/\//g, '-') : 'archive';
+    link.setAttribute('href', url);
+    link.setAttribute('download', 'Saudia_Technic_Battery_Shop_Archive_' + fileDate + '.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  function factoryCleanAll() {
+    if (!isSupervisorUnlocked) return;
+    if (!confirm('Clean ALL stations (S1–S10), MAIN items, and Notes back to empty default state?')) return;
+    var emptyStations = {};
+    for (var i = 1; i <= 10; i++) {
+      document.getElementById('pn-' + i).value = '';
+      document.getElementById('sn-' + i).value = '';
+      document.getElementById('note-' + i).value = '';
+      applyStatusUI(i, '');
+      applyAogUI(i, false);
+      state.stations[i] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
+      updateTimestampTag('ts-' + i, '', '');
+      emptyStations[i] = state.stations[i];
+    }
+    state.mainItems = {};
+    renderMainUI();
+    document.getElementById('notesInput').value = '1- ';
+    state.notes = '1- ';
+    updateKPIs();
+    updatePreview();
+    saveLocalCache();
+
+    if (isOfflineMode) {
+      alert('All local entries cleared!');
+      return;
+    }
+
+    isWriting = true;
+    fetch(baseUrl() + '/turnover_v2.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        activeWeekKey: currentWorkWeekKey,
+        notes: '1- ',
+        stations: emptyStations,
+        mainItems: {},
+        demand: state.demand,
+        weeklyHistory: state.weeklyHistory || []
+      })
+    }).then(function() {
+      setTimeout(function() { isWriting = false; }, 350);
+      alert('All test entries cleared! Dashboard is in clean default state.');
+    }).catch(function() { isWriting = false; });
+  }
+
+  function renderWeeklyHistoryUI() {
+    var container = document.getElementById('weeklyHistoryList');
+    var list = state.weeklyHistory || [];
+    if (list.length === 0) {
+      container.innerHTML = '<div class="empty-main-msg">No archived weeks yet. The system auto-archives every Thursday end-of-shift, or you can click <strong>Save Week Now</strong>.</div>';
+      return;
+    }
+
+    var html = '';
+    list.forEach(function(rec, index) {
+      var statusCls = rec.completed ? 'full-done' : 'partial-done';
+      var pillCls = rec.completed ? 'ok' : 'warn';
+      var pillText = rec.completed ? 'Completed ✅ (' + rec.percent + '%)' : 'Incomplete ⚠️ (' + rec.percent + '%)';
+
+      html += '<div class="week-record ' + statusCls + '">';
+      html += '  <div class="week-rec-top">';
+      html += '    <span class="week-rec-title">Week #' + (index + 1) + ' — ' + escapeHtml(rec.closedDate) + '</span>';
+      html += '    <span class="week-status-pill ' + pillCls + '">' + pillText + '</span>';
+      html += '  </div>';
+      html += '  <div style="font-size:12px;color:#94a3b8;">Total Completed: <strong style="color:#fff;">' + rec.totalDone + ' / ' + rec.totalTarget + '</strong> Batteries</div>';
+      html += '  <div class="week-pn-tags">';
+      (rec.items || []).forEach(function(it) {
+        if (it.saudiaTarget !== undefined || it.custTarget !== undefined) {
+          var sub = [];
+          if ((it.saudiaTarget || 0) > 0) sub.push('Saudia ' + (it.saudiaDone || 0) + '/' + it.saudiaTarget);
+          if ((it.custTarget || 0) > 0) sub.push('Cust ' + (it.custDone || 0) + '/' + it.custTarget);
+          html += '<span class="week-pn-tag">' + escapeHtml(it.pn) + ' [' + sub.join(' | ') + ']</span>';
+        } else {
+          var rem = Math.max(0, (it.target || 0) - (it.done || 0));
+          var mark = rem === 0 ? '✅' : '(Rem: ' + rem + ')';
+          html += '<span class="week-pn-tag">' + escapeHtml(it.pn) + ': ' + (it.done || 0) + '/' + (it.target || 0) + ' ' + mark + '</span>';
+        }
+      });
+      html += '  </div>';
+      html += '</div>';
+    });
+    container.innerHTML = html;
+  }
+
+  /* RENDER STATIONS S1-S10 WITH CLEAN SELECT DROPDOWN & AOG TOGGLE */
+  function renderStationsUI() {
+    var container = document.getElementById('stationsContainer');
+    var html = '';
+    for (var i = 1; i <= 10; i++) {
+      html += '<div class="station-row" id="srow-' + i + '">';
+      html += '  <div class="station-header">';
+      html += '    <div class="station-left-tags">';
+      html += '      <span class="station-badge">S' + i + '</span>';
+      html += '      <button type="button" class="btn-aog" id="aog-' + i + '" onclick="toggleStationAog(' + i + ')">🚨 AOG</button>';
+      html += '    </div>';
+      html += '    <span class="timestamp-tag" id="ts-' + i + '">Not updated</span>';
+      html += '  </div>';
+      html += '  <div class="inputs-grid-3">';
+      html += '    <select class="station-input" id="pn-' + i + '" onfocus="checkPrnOnFocus(this)" onchange="onStationField(' + i + ')">';
+      html += '      <option value="">Select P/N...</option>';
+      STATION_ALLOWED_PNS.forEach(function(pnOpt) {
+        html += '      <option value="' + pnOpt + '">' + pnOpt + '</option>';
+      });
+      html += '    </select>';
+      html += '    <input type="text" class="station-input" id="sn-' + i + '" placeholder="S/N..." onfocus="checkPrnOnFocus(this)" oninput="onStationField(' + i + ')" />';
+      html += '    <input type="text" list="noteQuickList" class="station-input note-field note-col" id="note-' + i + '" placeholder="Note (2-STEPS)..." onfocus="checkPrnOnFocus(this)" oninput="onStationField(' + i + ')" />';
+      html += '  </div>';
+      html += '  <div class="pills-4">';
+      STATUS_LIST.forEach(function(st) {
+        html += '<button type="button" class="pill" id="p-' + i + '-' + st.key + '" onclick="toggleStatus(' + i + ',\'' + st.label + '\')">' + st.label + '</button>';
+      });
+      html += '  </div>';
+      html += '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  function applyAogUI(num, isAog) {
+    state.stations[num].aog = !!isAog;
+    var row = document.getElementById('srow-' + num);
+    var btn = document.getElementById('aog-' + num);
+    if (row) row.classList.toggle('is-aog', !!isAog);
+    if (btn) btn.classList.toggle('active', !!isAog);
+  }
+
+  function toggleStationAog(num) {
+    ensurePrn(function() {
+      var next = !state.stations[num].aog;
+      var ts = getJeddahTimestamp();
+      applyAogUI(num, next);
+      state.stations[num].updated = ts;
+      state.stations[num].prn = userPrn;
+      updateTimestampTag('ts-' + num, ts, userPrn);
+      updatePreview();
+      saveLocalCache();
+      patchCloud('/turnover_v2/stations/' + num, { aog: next, updated: ts, prn: userPrn });
+    });
+  }
+
+  function checkPrnOnFocus(inputEl) {
+    if (!isReadyToInteract) {
+      inputEl.blur();
+      return;
+    }
+    if (!userPrn) {
+      inputEl.blur();
+      openPrnModal(function() {
+        inputEl.focus();
+      });
+    }
+  }
+
+  /* RENDER UNIFIED MAIN BATTERY LIST WITH AOG TOGGLE */
+  function renderMainUI() {
+    var container = document.getElementById('mainContainer');
+    var keys = Object.keys(state.mainItems || {}).sort();
+
+    if (keys.length === 0) {
+      container.innerHTML = '<div class="empty-main-msg">No batteries added in MAIN list yet. Tap <strong>+ Add Battery</strong> to add a battery.</div>';
+      return;
+    }
+
+    var html = '';
+    keys.forEach(function(id, idx) {
+      var item = state.mainItems[id];
+      var isAog = !!item.aog;
+      var tsText = formatMetaTag(item.updated, item.prn);
+      html += '<div class="main-card' + (isAog ? ' is-aog' : '') + '">';
+      html += '  <div class="main-card-top">';
+      html += '    <div class="station-left-tags">';
+      html += '      <span class="main-item-badge">BAT #' + (idx + 1) + '</span>';
+      html += '      <button type="button" class="btn-aog' + (isAog ? ' active' : '') + '" onclick="toggleMainAog(\'' + id + '\')">🚨 AOG</button>';
+      html += '    </div>';
+      html += '    <div style="display:flex;align-items:center;gap:6px;">';
+      html += '      <span class="timestamp-tag ' + (item.updated ? 'fresh' : '') + '">' + tsText + '</span>';
+      html += '      <button type="button" class="btn-del-main" onclick="deleteMainEntry(\'' + id + '\')">✕</button>';
+      html += '    </div>';
+      html += '  </div>';
+      html += '  <div class="inputs-grid-3">';
+      html += '    <select class="station-input" id="m-pn-' + id + '" onfocus="checkPrnOnFocus(this)" onchange="onMainSelectPn(\'' + id + '\',this.value)">';
+      html += '      <option value="">Select P/N...</option>';
+      MAIN_ALLOWED_PNS.forEach(function(pnOpt) {
+        var sel = (item.pn === pnOpt) ? ' selected' : '';
+        html += '      <option value="' + pnOpt + '"' + sel + '>' + pnOpt + '</option>';
+      });
+      if (item.pn && MAIN_ALLOWED_PNS.indexOf(item.pn) === -1) {
+        html += '      <option value="' + escapeHtml(item.pn) + '" selected>' + escapeHtml(item.pn) + '</option>';
+      }
+      html += '    </select>';
+      html += '    <input type="text" class="station-input" id="m-sn-' + id + '" value="' + escapeHtml(item.sn || '') + '" placeholder="S/N..." onfocus="checkPrnOnFocus(this)" oninput="onMainText(\'' + id + '\',\'sn\',this.value)" />';
+      html += '    <input type="text" list="noteQuickList" class="station-input note-field note-col" id="m-note-' + id + '" value="' + escapeHtml(item.note || '') + '" placeholder="Note (2-STEPS)..." onfocus="checkPrnOnFocus(this)" oninput="onMainText(\'' + id + '\',\'note\',this.value)" />';
+      html += '  </div>';
+      html += '  <div class="pills-4">';
+      STATUS_LIST.forEach(function(st) {
+        var activeCls = (item.st === st.label) ? ' active-' + st.key : '';
+        html += '<button type="button" class="pill' + activeCls + '" onclick="toggleMainStatus(\'' + id + '\',\'' + st.label + '\')">' + st.label + '</button>';
+      });
+      html += '  </div>';
+      html += '</div>';
+    });
+    container.innerHTML = html;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function formatMetaTag(ts, prn) {
+    if (!ts) return 'Not updated';
+    return (prn ? 'PRN ' + prn + ' • ' : '') + ts;
+  }
+
+  function addMainEntry() {
+    ensurePrn(function() {
+      var id = 'bat_' + Date.now();
+      var ts = getJeddahTimestamp();
+      var newObj = { pn: '', sn: '', note: '', st: '', aog: false, updated: ts, prn: userPrn };
+      state.mainItems[id] = newObj;
+      renderMainUI();
+      updateKPIs();
+      updatePreview();
+      saveLocalCache();
+      patchCloud('/turnover_v2/mainItems/' + id, newObj);
+    });
+  }
+
+  function toggleMainAog(id) {
+    ensurePrn(function() {
+      if (!state.mainItems[id]) return;
+      var next = !state.mainItems[id].aog;
+      var ts = getJeddahTimestamp();
+      state.mainItems[id].aog = next;
+      state.mainItems[id].updated = ts;
+      state.mainItems[id].prn = userPrn;
+      renderMainUI();
+      updatePreview();
+      saveLocalCache();
+      patchCloud('/turnover_v2/mainItems/' + id, { aog: next, updated: ts, prn: userPrn });
+    });
+  }
+
+  function deleteMainEntry(id) {
+    ensurePrn(function() {
+      if (!confirm('Remove this battery from MAIN list?')) return;
+      delete state.mainItems[id];
+      renderMainUI();
+      updateKPIs();
+      updatePreview();
+      saveLocalCache();
+      if (isOfflineMode) return;
+      isWriting = true;
+      fetch(baseUrl() + '/turnover_v2/mainItems/' + id + '.json', { method: 'DELETE' })
+        .then(function() { setTimeout(function() { isWriting = false; }, 350); })
+        .catch(function() { isWriting = false; });
+    });
+  }
+
+  function onMainSelectPn(id, val) {
+    ensurePrn(function() {
+      if (!state.mainItems[id]) return;
+      var ts = getJeddahTimestamp();
+      state.mainItems[id].pn = val;
+      state.mainItems[id].updated = ts;
+      state.mainItems[id].prn = userPrn;
+      renderMainUI();
+      updatePreview();
+      saveLocalCache();
+      patchCloud('/turnover_v2/mainItems/' + id, { pn: val, updated: ts, prn: userPrn });
+    });
+  }
+
+  function onMainText(id, field, val) {
+    if (!userPrn || !isReadyToInteract) return;
+    if (!state.mainItems[id]) return;
+    var ts = getJeddahTimestamp();
+    state.mainItems[id][field] = val;
+    state.mainItems[id].updated = ts;
+    state.mainItems[id].prn = userPrn;
+    updatePreview();
+    saveLocalCache();
+    clearTimeout(timers['m_' + id + '_' + field]);
+    timers['m_' + id + '_' + field] = setTimeout(function() {
+      var payload = {};
+      payload[field] = val;
+      payload.updated = ts;
+      payload.prn = userPrn;
+      patchCloud('/turnover_v2/mainItems/' + id, payload);
+    }, 300);
+  }
+
+  function toggleMainStatus(id, label) {
+    ensurePrn(function() {
+      if (!state.mainItems[id]) return;
+      var prev = state.mainItems[id].st;
+      var next = (prev === label) ? '' : label;
+      var ts = getJeddahTimestamp();
+      state.mainItems[id].st = next;
+      state.mainItems[id].updated = ts;
+      state.mainItems[id].prn = userPrn;
+      renderMainUI();
+      updateKPIs();
+      updatePreview();
+      saveLocalCache();
+      patchCloud('/turnover_v2/mainItems/' + id, { st: next, updated: ts, prn: userPrn });
+
+      if (next === 'Serviceable ✅' && prev !== 'Serviceable ✅') {
+        autoIncrementDemandByPn(state.mainItems[id].pn);
+      }
+    });
+  }
+
+  /* AUTO-NUMBERING IN ANOTHER REQUEST (1-, 2-, 3-) */
+  function initNotesNumbering() {
+    var el = document.getElementById('notesInput');
+    if (!isReadyToInteract) {
+      el.blur();
+      return;
+    }
+    if (!userPrn) {
+      el.blur();
+      openPrnModal(function() {
+        el.focus();
+      });
+      return;
+    }
+    if (!el.value.trim()) {
+      el.value = '1- ';
+      state.notes = el.value;
+      updatePreview();
+    }
+  }
+
+  function handleNotesKeydown(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      var el = e.target;
+      var val = el.value;
+      var lines = val.split('\n');
+      var nextNum = lines.length + 1;
+      var start = el.selectionStart;
+      var end = el.selectionEnd;
+      var insertStr = '\n' + nextNum + '- ';
+      el.value = val.substring(0, start) + insertStr + val.substring(end);
+      el.selectionStart = el.selectionEnd = start + insertStr.length;
+      onNotesText();
+    }
+  }
+
+  function onNotesText() {
+    if (!userPrn || !isReadyToInteract) return;
+    var val = document.getElementById('notesInput').value;
+    state.notes = val;
+    updatePreview();
+    saveLocalCache();
+    clearTimeout(timers['notes']);
+    timers['notes'] = setTimeout(function() {
+      patchCloud('/turnover_v2', { notes: val });
+    }, 300);
+  }
+
+  /* RENDER DEMAND WITH SAUDIA BATTERIES & CUSTOMERS BATTERIES */
+  function renderDemandUI() {
+    var container = document.getElementById('demandContainer');
+    var html = '';
+    DEMAND_PNS.forEach(function(pn, idx) {
+      html += '<div class="demand-item" id="d-item-' + idx + '">';
+      html += '  <div class="demand-top">';
+      html += '    <div class="demand-pn-wrap">';
+      html += '      <span class="demand-sq">' + (idx + 1) + '</span>';
+      html += '      <span class="demand-pn">' + pn + '</span>';
+      html += '    </div>';
+      html += '    <div style="display:flex;align-items:center;gap:6px;">';
+      html += '      <span class="timestamp-tag" id="d-ts-' + idx + '">—</span>';
+      html += '      <span class="demand-rem-badge none" id="d-rem-' + idx + '">Not Demanded</span>';
+      html += '    </div>';
+      html += '  </div>';
+
+      // Row 1: SAUDIA BATTERIES
+      html += '  <div class="demand-cat-row saudia-row">';
+      html += '    <span class="cat-tag saudia">🇸🇦 Saudia</span>';
+      html += '    <div class="stepper-group">';
+      html += '      <span class="stepper-label">Target:</span>';
+      html += '      <button type="button" class="btn-step" id="btn-st-minus-' + idx + '" onclick="changeDemand(' + idx + ',\'saudiaTarget\',-1)" disabled>−</button>';
+      html += '      <span class="step-val" id="d-st-' + idx + '">0</span>';
+      html += '      <button type="button" class="btn-step" id="btn-st-plus-' + idx + '" onclick="changeDemand(' + idx + ',\'saudiaTarget\',1)" disabled>+</button>';
+      html += '    </div>';
+      html += '    <div class="stepper-group">';
+      html += '      <span class="stepper-label">Done:</span>';
+      html += '      <button type="button" class="btn-step" id="btn-sd-minus-' + idx + '" onclick="changeDemand(' + idx + ',\'saudiaDone\',-1)" disabled>−</button>';
+      html += '      <span class="step-val" id="d-sd-' + idx + '">0</span>';
+      html += '      <button type="button" class="btn-step" id="btn-sd-plus-' + idx + '" onclick="changeDemand(' + idx + ',\'saudiaDone\',1)" disabled>+</button>';
+      html += '    </div>';
+      html += '    <button type="button" class="btn-complete-one" id="btn-sd-one-' + idx + '" onclick="changeDemand(' + idx + ',\'saudiaDone\',1)" disabled>+1 Saudia</button>';
+      html += '  </div>';
+
+      // Row 2: CUSTOMERS BATTERIES
+      html += '  <div class="demand-cat-row cust-row">';
+      html += '    <span class="cat-tag cust">✈️ Customers</span>';
+      html += '    <div class="stepper-group">';
+      html += '      <span class="stepper-label">Target:</span>';
+      html += '      <button type="button" class="btn-step" id="btn-ct-minus-' + idx + '" onclick="changeDemand(' + idx + ',\'custTarget\',-1)" disabled>−</button>';
+      html += '      <span class="step-val" id="d-ct-' + idx + '">0</span>';
+      html += '      <button type="button" class="btn-step" id="btn-ct-plus-' + idx + '" onclick="changeDemand(' + idx + ',\'custTarget\',1)" disabled>+</button>';
+      html += '    </div>';
+      html += '    <div class="stepper-group">';
+      html += '      <span class="stepper-label">Done:</span>';
+      html += '      <button type="button" class="btn-step" id="btn-cd-minus-' + idx + '" onclick="changeDemand(' + idx + ',\'custDone\',-1)" disabled>−</button>';
+      html += '      <span class="step-val" id="d-cd-' + idx + '">0</span>';
+      html += '      <button type="button" class="btn-step" id="btn-cd-plus-' + idx + '" onclick="changeDemand(' + idx + ',\'custDone\',1)" disabled>+</button>';
+      html += '    </div>';
+      html += '    <button type="button" class="btn-complete-one cust-btn" id="btn-cd-one-' + idx + '" onclick="changeDemand(' + idx + ',\'custDone\',1)" disabled>+1 Customer</button>';
+      html += '  </div>';
+
+      html += '</div>';
+    });
+    container.innerHTML = html;
   }
 
   function applyStatusUI(num, label) {
-    var map = {'Charging ⚡':'charging','Ready ✅':'ready','Empty ⚪':'empty','Hold ⚠️':'hold'};
-    ['charging','ready','empty','hold'].forEach(function(k) {
-      document.getElementById('p-' + num + '-' + k).className = 'pill';
+    STATUS_LIST.forEach(function(st) {
+      document.getElementById('p-' + num + '-' + st.key).className = 'pill';
     });
-    statuses[num] = label || '';
-    if (label && map[label]) {
-      document.getElementById('p-' + num + '-' + map[label]).classList.add('active-' + map[label]);
+    state.stations[num].st = label || '';
+    if (label) {
+      var found = STATUS_LIST.find(function(x) { return x.label === label; });
+      if (found) {
+        document.getElementById('p-' + num + '-' + found.key).classList.add('active-' + found.key);
+      }
     }
   }
 
   function patchCloud(path, dataObj) {
+    if (isOfflineMode) return;
+    isWriting = true;
     fetch(baseUrl() + path + '.json', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dataObj)
+    }).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      setBadge('● LIVE', '');
+      setTimeout(function() { isWriting = false; }, 350);
+    }).catch(function(err) {
+      setBadge('OFFLINE (' + err.message + ')', 'offline');
+      isWriting = false;
     });
   }
 
-  function toggleStatus(num, label) {
-    var next = (statuses[num] === label) ? '' : label;
-    applyStatusUI(num, next);
-    localState.stations[num].st = next;
-    updatePreview();
-    patchCloud('/turnover/stations/' + num, { st: next });
+  function autoIncrementDemandByPn(pnStr) {
+    var cleanPn = (pnStr || '').trim().toUpperCase();
+    if (!cleanPn) return;
+    var matchIdx = DEMAND_PNS.findIndex(function(p) { return p.toUpperCase() === cleanPn; });
+    if (matchIdx !== -1) {
+      var item = state.demand[matchIdx];
+      var sRem = item.saudiaTarget - item.saudiaDone;
+      var cRem = item.custTarget - item.custDone;
+      if (sRem > 0 && cRem <= 0) {
+        changeDemand(matchIdx, 'saudiaDone', 1);
+      } else if (cRem > 0 && sRem <= 0) {
+        changeDemand(matchIdx, 'custDone', 1);
+      } else if (sRem > 0 && cRem > 0) {
+        var isCust = confirm('Battery ' + cleanPn + ' has both Saudia and Customer demand.\n\nClick OK for SAUDIA (+1), or Cancel for CUSTOMER (+1).');
+        changeDemand(matchIdx, isCust ? 'saudiaDone' : 'custDone', 1);
+      }
+    }
   }
 
-  function onStationText(num) {
-    var val = document.getElementById('txt-' + num).value;
-    localState.stations[num].txt = val;
+  function toggleStatus(num, label) {
+    ensurePrn(function() {
+      var prev = state.stations[num].st;
+      var next = (prev === label) ? '' : label;
+      var ts = getJeddahTimestamp();
+      applyStatusUI(num, next);
+      state.stations[num].updated = ts;
+      state.stations[num].prn = userPrn;
+      updateTimestampTag('ts-' + num, ts, userPrn);
+      updateKPIs();
+      updatePreview();
+      saveLocalCache();
+
+      patchCloud('/turnover_v2/stations/' + num, { st: next, updated: ts, prn: userPrn });
+
+      if (next === 'Serviceable ✅' && prev !== 'Serviceable ✅') {
+        autoIncrementDemandByPn(state.stations[num].pn);
+      }
+    });
+  }
+
+  function onStationField(num) {
+    if (!userPrn || !isReadyToInteract) return;
+    var pn = document.getElementById('pn-' + num).value;
+    var sn = document.getElementById('sn-' + num).value;
+    var note = document.getElementById('note-' + num).value;
+    var ts = getJeddahTimestamp();
+
+    state.stations[num].pn = pn;
+    state.stations[num].sn = sn;
+    state.stations[num].note = note;
+    state.stations[num].updated = ts;
+    state.stations[num].prn = userPrn;
+
+    updateTimestampTag('ts-' + num, ts, userPrn);
     updatePreview();
+    saveLocalCache();
+
     clearTimeout(timers['s' + num]);
     timers['s' + num] = setTimeout(function() {
-      patchCloud('/turnover/stations/' + num, { txt: val });
-    }, 200);
+      patchCloud('/turnover_v2/stations/' + num, { pn: pn, sn: sn, note: note, updated: ts, prn: userPrn });
+    }, 250);
   }
 
-  function onNotesText() {
-    var val = document.getElementById('notesInput').value;
-    localState.notes = val;
-    updatePreview();
-    clearTimeout(timers['notes']);
-    timers['notes'] = setTimeout(function() {
-      patchCloud('/turnover', { notes: val });
-    }, 200);
+  function changeDemand(idx, field, delta) {
+    if ((field === 'saudiaTarget' || field === 'custTarget') && !isSupervisorUnlocked) {
+      openArchiveModal();
+      return;
+    }
+
+    ensurePrn(function() {
+      var item = state.demand[idx];
+
+      if (field === 'saudiaTarget') {
+        item.saudiaTarget = Math.max(0, item.saudiaTarget + delta);
+        if (item.saudiaDone > item.saudiaTarget) item.saudiaDone = item.saudiaTarget;
+      } else if (field === 'saudiaDone') {
+        if (item.saudiaTarget <= 0) return;
+        if (delta > 0 && item.saudiaDone >= item.saudiaTarget) return;
+        item.saudiaDone = Math.max(0, Math.min(item.saudiaTarget, item.saudiaDone + delta));
+      } else if (field === 'custTarget') {
+        item.custTarget = Math.max(0, item.custTarget + delta);
+        if (item.custDone > item.custTarget) item.custDone = item.custTarget;
+      } else if (field === 'custDone') {
+        if (item.custTarget <= 0) return;
+        if (delta > 0 && item.custDone >= item.custTarget) return;
+        item.custDone = Math.max(0, Math.min(item.custTarget, item.custDone + delta));
+      }
+
+      var ts = getJeddahTimestamp();
+      item.updated = ts;
+      item.prn = userPrn;
+      updateDemandUI();
+      updatePreview();
+      saveLocalCache();
+      patchCloud('/turnover_v2/demand/' + idx, {
+        pn: item.pn,
+        saudiaTarget: item.saudiaTarget,
+        saudiaDone: item.saudiaDone,
+        custTarget: item.custTarget,
+        custDone: item.custDone,
+        updated: ts,
+        prn: userPrn
+      });
+    });
+  }
+
+  function updateTimestampTag(elId, ts, prn) {
+    var el = document.getElementById(elId);
+    if (!el) return;
+    if (ts) {
+      el.textContent = (prn ? 'PRN ' + prn + ' • ' : '') + ts;
+      el.classList.add('fresh');
+    } else {
+      el.textContent = elId.startsWith('d-') ? '—' : 'Not updated';
+      el.classList.remove('fresh');
+    }
+  }
+
+  function updateKPIs() {
+    var charging = 0, ready = 0, hold = 0;
+    for (var i = 1; i <= 10; i++) {
+      var st = state.stations[i].st;
+      if (st === 'Charging ⚡') charging++;
+      else if (st === 'Serviceable ✅') ready++;
+      else if (st === 'Hold ⚠️') hold++;
+    }
+    var mKeys = Object.keys(state.mainItems || {});
+    mKeys.forEach(function(k) {
+      var st = state.mainItems[k].st;
+      if (st === 'Charging ⚡') charging++;
+      else if (st === 'Serviceable ✅') ready++;
+      else if (st === 'Hold ⚠️') hold++;
+    });
+
+    document.getElementById('kpiCharging').textContent = charging;
+    document.getElementById('kpiReady').textContent = ready;
+    document.getElementById('kpiHold').textContent = hold;
+    document.getElementById('kpiMain').textContent = mKeys.length;
+  }
+
+  function updateDemandUI() {
+    var sTotalT = 0, sTotalD = 0;
+    var cTotalT = 0, cTotalD = 0;
+
+    DEMAND_PNS.forEach(function(pn, idx) {
+      var item = state.demand[idx];
+      var sT = item.saudiaTarget;
+      var sD = Math.min(sT, item.saudiaDone);
+      item.saudiaDone = sD;
+
+      var cT = item.custTarget;
+      var cD = Math.min(cT, item.custDone);
+      item.custDone = cD;
+
+      var itemT = sT + cT;
+      var itemD = sD + cD;
+      var itemRem = Math.max(0, itemT - itemD);
+
+      sTotalT += sT;
+      sTotalD += sD;
+      cTotalT += cT;
+      cTotalD += cD;
+
+      document.getElementById('d-st-' + idx).textContent = sT;
+      document.getElementById('d-sd-' + idx).textContent = sD;
+      document.getElementById('d-ct-' + idx).textContent = cT;
+      document.getElementById('d-cd-' + idx).textContent = cD;
+      updateTimestampTag('d-ts-' + idx, item.updated, item.prn);
+
+      document.getElementById('btn-st-minus-' + idx).disabled = (!isSupervisorUnlocked || sT <= 0);
+      document.getElementById('btn-st-plus-' + idx).disabled = !isSupervisorUnlocked;
+      document.getElementById('btn-sd-minus-' + idx).disabled = (sT <= 0 || sD <= 0);
+      document.getElementById('btn-sd-plus-' + idx).disabled = (sT <= 0 || sD >= sT);
+      document.getElementById('btn-sd-one-' + idx).disabled = (sT <= 0 || sD >= sT);
+
+      document.getElementById('btn-ct-minus-' + idx).disabled = (!isSupervisorUnlocked || cT <= 0);
+      document.getElementById('btn-ct-plus-' + idx).disabled = !isSupervisorUnlocked;
+      document.getElementById('btn-cd-minus-' + idx).disabled = (cT <= 0 || cD <= 0);
+      document.getElementById('btn-cd-plus-' + idx).disabled = (cT <= 0 || cD >= cT);
+      document.getElementById('btn-cd-one-' + idx).disabled = (cT <= 0 || cD >= cT);
+
+      var remBadge = document.getElementById('d-rem-' + idx);
+      var rowCard = document.getElementById('d-item-' + idx);
+      rowCard.classList.remove('completed', 'not-demanded');
+      remBadge.classList.remove('done', 'none');
+
+      if (itemT === 0) {
+        remBadge.textContent = 'Not Demanded';
+        remBadge.classList.add('none');
+        rowCard.classList.add('not-demanded');
+      } else if (itemRem === 0) {
+        remBadge.textContent = 'Completed ✅';
+        remBadge.classList.add('done');
+        rowCard.classList.add('completed');
+      } else {
+        remBadge.textContent = 'Rem: ' + itemRem;
+      }
+    });
+
+    var grandT = sTotalT + cTotalT;
+    var grandD = sTotalD + cTotalD;
+    var pct = grandT > 0 ? Math.round((grandD / grandT) * 100) : 0;
+
+    document.getElementById('demandPercentText').textContent = pct + '%';
+    document.getElementById('tabDemandPill').textContent = pct + '%';
+    document.getElementById('demandProgressFill').style.width = pct + '%';
+    document.getElementById('demandSummaryText').textContent =
+      grandD + ' of ' + grandT + ' Completed (Saudia: ' + sTotalD + '/' + sTotalT + ' | Customers: ' + cTotalD + '/' + cTotalT + ')';
   }
 
   function buildMessage() {
-    var dateVal = document.getElementById('dateInput').value.trim();
     var lines = [];
-    lines.push('*📋 TURN OVER | ' + dateVal + '*');
-    lines.push('*Shift:* ' + currentShift);
-    lines.push('━━━━━━━━━━━━━━━');
-    for (var i = 1; i <= 10; i++) {
-      var txt = document.getElementById('txt-' + i).value.trim();
-      var st = statuses[i];
-      var val = '';
-      if (txt && st) val = txt + ' (' + st + ')';
-      else if (txt) val = txt;
-      else if (st) val = st;
-      lines.push('*S' + i + ':* ' + val);
+    lines.push('*🟢 SAUDIA TECHNIC — BATTERY SHOP TURN OVER*');
+    lines.push('*Date:* ' + currentDateStr + ' | *Shift:* ' + currentShift + ' (' + currentShiftTimeRange + ' AST)');
+
+    // Collect AOG Priority Items first
+    var aogList = [];
+    for (var k = 1; k <= 10; k++) {
+      var stItem = state.stations[k];
+      if (stItem.aog) {
+        var aParts = ['*S' + k + '*'];
+        if (stItem.pn.trim()) aParts.push('P/N: ' + stItem.pn.trim());
+        if (stItem.sn.trim()) aParts.push('S/N: ' + stItem.sn.trim());
+        if (stItem.st) aParts.push('(' + stItem.st + ')');
+        aogList.push('• ' + aParts.join(' '));
+      }
     }
-    lines.push('━━━━━━━━━━━━━━━');
-    lines.push('*📌 ANOTHER REQUEST:*');
+    var mKeysAll = Object.keys(state.mainItems || {}).sort();
+    mKeysAll.forEach(function(id, idx) {
+      var mItem = state.mainItems[id];
+      if (mItem.aog) {
+        var mParts = ['*MAIN #' + (idx + 1) + '*'];
+        if (mItem.pn && mItem.pn.trim()) mParts.push('P/N: ' + mItem.pn.trim());
+        if (mItem.sn && mItem.sn.trim()) mParts.push('S/N: ' + mItem.sn.trim());
+        if (mItem.st) mParts.push('(' + mItem.st + ')');
+        aogList.push('• ' + mParts.join(' '));
+      }
+    });
+
+    if (aogList.length > 0) {
+      lines.push('━━━━━━━━━━━━━━━━━━');
+      lines.push('*🚨 AOG / PRIORITY ITEMS:*');
+      aogList.forEach(function(aLine) { lines.push(aLine); });
+    }
+
+    lines.push('━━━━━━━━━━━━━━━━━━');
+
+    for (var i = 1; i <= 10; i++) {
+      var s = state.stations[i];
+      var parts = [];
+      if (s.aog) parts.push('🚨 *[AOG]*');
+      if (s.pn.trim()) parts.push('P/N: ' + s.pn.trim());
+      if (s.sn.trim()) parts.push('S/N: ' + s.sn.trim());
+      if (s.note && s.note.trim()) parts.push('[' + s.note.trim() + ']');
+      if (s.st) parts.push('(' + s.st + ')');
+      var meta = '';
+      if (s.updated) {
+        meta = ' _[' + (s.prn ? 'PRN:' + s.prn + ' @ ' : '') + s.updated + ']_';
+      }
+      lines.push('*S' + i + ':* ' + (parts.length ? parts.join(' ') + meta : '-'));
+    }
+
+    if (mKeysAll.length > 0) {
+      lines.push('━━━━━━━━━━━━━━━━━━');
+      lines.push('*🔋 MAIN — AIRCRAFT & EMERGENCY BATTERIES:*');
+      mKeysAll.forEach(function(id, idx) {
+        var f = state.mainItems[id];
+        var fParts = [];
+        if (f.aog) fParts.push('🚨 *[AOG]*');
+        if (f.pn && f.pn.trim()) fParts.push('P/N: ' + f.pn.trim());
+        if (f.sn && f.sn.trim()) fParts.push('S/N: ' + f.sn.trim());
+        if (f.note && f.note.trim()) fParts.push('[' + f.note.trim() + ']');
+        if (f.st) fParts.push('(' + f.st + ')');
+        var fMeta = '';
+        if (f.updated) {
+          fMeta = ' _[' + (f.prn ? 'PRN:' + f.prn + ' @ ' : '') + f.updated + ']_';
+        }
+        lines.push((idx + 1) + '. ' + (fParts.length ? fParts.join(' ') + fMeta : '-'));
+      });
+    }
+
+    var activeDemands = [];
+    var totalT = 0, totalD = 0;
+    DEMAND_PNS.forEach(function(pn, idx) {
+      var it = state.demand[idx];
+      var itemT = it.saudiaTarget + it.custTarget;
+      var itemD = it.saudiaDone + it.custDone;
+      if (itemT > 0) {
+        totalT += itemT;
+        totalD += itemD;
+        var breakdown = [];
+        if (it.saudiaTarget > 0) {
+          var sRem = it.saudiaTarget - it.saudiaDone;
+          breakdown.push('Saudia: ' + it.saudiaDone + '/' + it.saudiaTarget + (sRem === 0 ? ' ✅' : ''));
+        }
+        if (it.custTarget > 0) {
+          var cRem = it.custTarget - it.custDone;
+          breakdown.push('Customers: ' + it.custDone + '/' + it.custTarget + (cRem === 0 ? ' ✅' : ''));
+        }
+        activeDemands.push('• *' + pn + '* → ' + breakdown.join(' | '));
+      }
+    });
+
+    if (activeDemands.length > 0) {
+      var pct = Math.round((totalD / totalT) * 100);
+      lines.push('━━━━━━━━━━━━━━━━━━');
+      lines.push('*📊 WEEKLY DEMAND (' + pct + '% Done):*');
+      activeDemands.forEach(function(dLine) { lines.push(dLine); });
+    }
+
+    lines.push('━━━━━━━━━━━━━━━━━━');
+    lines.push('*📌 ANOTHER REQUEST / NOTES:*');
     var notes = document.getElementById('notesInput').value.trim();
-    lines.push(notes ? notes : '- ');
+    lines.push((notes && notes !== '1-') ? notes : '-');
     return lines.join('\n');
   }
 
@@ -226,88 +1902,128 @@
     document.getElementById('previewBox').textContent = buildMessage();
   }
 
-  function applyIncomingData(data) {
-    if (!data) return;
-    if (data.notes !== undefined && document.activeElement.id !== 'notesInput') {
-      document.getElementById('notesInput').value = data.notes;
-      localState.notes = data.notes;
+  function applyIncomingData(data, skipRollover) {
+    if (!data || isWriting) return;
+
+    if (!skipRollover) {
+      checkAndRunAutoWeekRollover(data);
     }
+
+    if (data.notes !== undefined && document.activeElement.id !== 'notesInput') {
+      document.getElementById('notesInput').value = data.notes || '1- ';
+      state.notes = data.notes || '1- ';
+    }
+
     if (data.stations) {
       for (var i = 1; i <= 10; i++) {
         var s = data.stations[i];
         if (!s) continue;
-        var inp = document.getElementById('txt-' + i);
-        if (s.txt !== undefined && document.activeElement !== inp) {
-          inp.value = s.txt;
-          localState.stations[i].txt = s.txt;
+        var pnEl = document.getElementById('pn-' + i);
+        var snEl = document.getElementById('sn-' + i);
+        var ntEl = document.getElementById('note-' + i);
+
+        if (s.pn !== undefined && document.activeElement !== pnEl) {
+          if (s.pn && STATION_ALLOWED_PNS.indexOf(s.pn) === -1) {
+            var opt = document.createElement('option');
+            opt.value = s.pn;
+            opt.textContent = s.pn;
+            pnEl.appendChild(opt);
+          }
+          pnEl.value = s.pn;
+          state.stations[i].pn = s.pn;
+        }
+        if (s.sn !== undefined && document.activeElement !== snEl) {
+          snEl.value = s.sn;
+          state.stations[i].sn = s.sn;
+        }
+        if (s.note !== undefined && document.activeElement !== ntEl) {
+          ntEl.value = s.note;
+          state.stations[i].note = s.note;
         }
         if (s.st !== undefined) {
           applyStatusUI(i, s.st);
-          localState.stations[i].st = s.st;
+        }
+        if (s.aog !== undefined) {
+          applyAogUI(i, !!s.aog);
+        }
+        if (s.updated !== undefined) {
+          state.stations[i].updated = s.updated;
+          state.stations[i].prn = s.prn || '';
+          updateTimestampTag('ts-' + i, s.updated, s.prn);
         }
       }
     }
+
+    var activeId = document.activeElement ? document.activeElement.id : '';
+    if (!activeId.startsWith('m-pn-') && !activeId.startsWith('m-sn-') && !activeId.startsWith('m-note-')) {
+      state.mainItems = data.mainItems || {};
+      renderMainUI();
+    }
+
+    if (data.demand) {
+      DEMAND_PNS.forEach(function(pn, idx) {
+        state.demand[idx] = normalizeDemandItem(data.demand[idx], pn);
+      });
+      updateDemandUI();
+    }
+
+    if (Array.isArray(data.weeklyHistory)) {
+      state.weeklyHistory = data.weeklyHistory;
+      if (isSupervisorUnlocked) renderWeeklyHistoryUI();
+    }
+
+    updateKPIs();
     updatePreview();
+    saveLocalCache();
   }
 
-  function startRealtimeStream() {
-    var badge = document.getElementById('syncBadge');
-    var es = new EventSource(baseUrl() + '/turnover.json');
-    es.onopen = function() {
-      badge.textContent = '● LIVE';
-      badge.className = 'live-badge';
-    };
-    es.addEventListener('put', function(e) {
-      var msg = JSON.parse(e.data);
-      if (msg.path === '/') {
-        applyIncomingData(msg.data);
-      } else if (msg.path === '/notes') {
-        if (document.activeElement.id !== 'notesInput') {
-          document.getElementById('notesInput').value = msg.data || '';
-        }
-        updatePreview();
-      } else if (msg.path.startsWith('/stations/')) {
-        var parts = msg.path.split('/');
-        var num = parseInt(parts[2], 10);
-        if (num >= 1 && num <= 10 && msg.data) {
-          if (typeof msg.data === 'object') {
-            if (msg.data.txt !== undefined && document.activeElement.id !== 'txt-' + num) {
-              document.getElementById('txt-' + num).value = msg.data.txt;
-            }
-            if (msg.data.st !== undefined) applyStatusUI(num, msg.data.st);
-          } else if (parts[3] === 'txt' && document.activeElement.id !== 'txt-' + num) {
-            document.getElementById('txt-' + num).value = msg.data || '';
-          } else if (parts[3] === 'st') {
-            applyStatusUI(num, msg.data || '');
-          }
-          updatePreview();
-        }
-      }
-    });
-    es.addEventListener('patch', function(e) {
-      var msg = JSON.parse(e.data);
-      if (msg.path === '/' && msg.data) {
-        applyIncomingData(msg.data);
-      } else if (msg.path.startsWith('/stations/') && msg.data) {
-        var num = parseInt(msg.path.split('/')[2], 10);
-        if (num >= 1 && num <= 10) {
-          if (msg.data.txt !== undefined && document.activeElement.id !== 'txt-' + num) {
-            document.getElementById('txt-' + num).value = msg.data.txt;
-          }
-          if (msg.data.st !== undefined) applyStatusUI(num, msg.data.st);
-          updatePreview();
-        }
-      }
-    });
-    es.onerror = function() {
-      badge.textContent = 'RECONNECTING...';
-      badge.className = 'live-badge offline';
-    };
+  function syncOnce() {
+    if (isWriting) return;
+    fetch(baseUrl() + '/turnover_v2.json?t=' + Date.now())
+      .then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function(data) {
+        isOfflineMode = false;
+        setBadge('● LIVE', '');
+        dismissConnectionOverlay();
+        if (data) applyIncomingData(data, false);
+      })
+      .catch(function(err) {
+        setBadge('OFFLINE (' + err.message + ')', 'offline');
+        var pill = document.getElementById('connOverlayPill');
+        if (pill) pill.textContent = 'CONNECTION DELAYED (' + err.message + ')';
+      });
+  }
+
+  function startRealtime() {
+    syncOnce();
+    if (window.EventSource) {
+      try {
+        var es = new EventSource(baseUrl() + '/turnover_v2.json');
+        es.onopen = function() {
+          isOfflineMode = false;
+          setBadge('● LIVE', '');
+          dismissConnectionOverlay();
+        };
+        es.addEventListener('put', function(e) {
+          var msg = JSON.parse(e.data);
+          isOfflineMode = false;
+          dismissConnectionOverlay();
+          if (msg.path === '/' && msg.data) applyIncomingData(msg.data, false);
+          else syncOnce();
+        });
+        es.addEventListener('patch', function() { syncOnce(); });
+        es.onerror = function() { es.close(); };
+      } catch (e) {}
+    }
+    setInterval(syncOnce, 2500);
   }
 
   function copyText() {
     navigator.clipboard.writeText(buildMessage()).then(function() {
-      alert('Copied to clipboard!');
+      alert('Turn Over report copied!');
     });
   }
 
@@ -316,26 +2032,55 @@
   }
 
   function clearAll() {
-    if (!confirm('Clear all stations for everyone?')) return;
-    var emptyStations = {};
-    for (var i = 1; i <= 10; i++) {
-      document.getElementById('txt-' + i).value = '';
-      applyStatusUI(i, '');
-      emptyStations[i] = { txt: '', st: '' };
-    }
-    document.getElementById('notesInput').value = '';
-    setToday();
-    fetch(baseUrl() + '/turnover.json', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ notes: '', stations: emptyStations })
+    ensurePrn(function() {
+      if (!confirm('Reset all S1–S10 stations for the new shift? (MAIN list, Weekly Demand & 4-Week History stay saved)')) return;
+      var emptyStations = {};
+      for (var i = 1; i <= 10; i++) {
+        document.getElementById('pn-' + i).value = '';
+        document.getElementById('sn-' + i).value = '';
+        document.getElementById('note-' + i).value = '';
+        applyStatusUI(i, '');
+        applyAogUI(i, false);
+        state.stations[i] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
+        updateTimestampTag('ts-' + i, '', '');
+        emptyStations[i] = state.stations[i];
+      }
+      document.getElementById('notesInput').value = '1- ';
+      state.notes = '1- ';
+      syncJeddahDateAndShift();
+      updateKPIs();
+      updatePreview();
+      saveLocalCache();
+      patchCloud('/turnover_v2', { notes: '1- ', stations: emptyStations });
     });
   }
 
-  setToday();
-  autoDetectShift();
+  function resetDemand() {
+    if (!isSupervisorUnlocked) return;
+    if (!confirm('Reset Saudia & Customers Weekly Demand counters to 0 without saving to the 4-week archive?')) return;
+    var resetObj = {};
+    DEMAND_PNS.forEach(function(pn, idx) {
+      state.demand[idx] = normalizeDemandItem(null, pn);
+      resetObj[idx] = state.demand[idx];
+    });
+    updateDemandUI();
+    updatePreview();
+    saveLocalCache();
+    patchCloud('/turnover_v2', { demand: resetObj });
+  }
+
+  // Initialize Dashboard
+  updatePrnHeaderUI();
+  renderStationsUI();
+  renderMainUI();
+  renderDemandUI();
+  document.getElementById('notesInput').value = '1- ';
+  syncJeddahDateAndShift();
+  setInterval(syncJeddahDateAndShift, 1000);
+  updateKPIs();
+  updateDemandUI();
   updatePreview();
-  startRealtimeStream();
+  startRealtime();
 </script>
 </body>
 </html>
