@@ -33,12 +33,22 @@
       --text-progress-sub: #a7f3d0;
       --text-progress-val: #ffffff;
       --shadow-card: 0 4px 12px rgba(0,0,0,0.22);
-      --bg-aog-card: linear-gradient(145deg, rgba(220, 38, 38, 0.14) 0%, #0f172a 100%);
+      --bg-aog-card: linear-gradient(145deg, rgba(220, 38, 38, 0.22) 0%, #0f172a 100%);
       --bg-shift-inactive: #0f172a;
       --text-shift-inactive: #cbd5e1;
       --bg-shift-active: rgba(245, 158, 11, 0.16);
       --text-shift-active: #fbbf24;
       --text-shift-time-active: #fcd34d;
+
+      /* Status Row Auto-Tint (Dark Mode) */
+      --row-charging-bg: linear-gradient(145deg, rgba(245, 158, 11, 0.15) 0%, #0f172a 100%);
+      --row-charging-border: #f59e0b;
+      --row-serviceable-bg: linear-gradient(145deg, rgba(34, 197, 94, 0.15) 0%, #0f172a 100%);
+      --row-serviceable-border: #22c55e;
+      --row-hold-bg: linear-gradient(145deg, rgba(249, 115, 22, 0.17) 0%, #0f172a 100%);
+      --row-hold-border: #f97316;
+      --row-empty-bg: rgba(15, 23, 42, 0.72);
+      --row-empty-border: #334155;
     }
 
     body.light-theme {
@@ -69,19 +79,29 @@
       --text-progress-sub: #065f46;
       --text-progress-val: #064e3b;
       --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
-      --bg-aog-card: linear-gradient(145deg, #fef2f2 0%, #ffffff 100%);
+      --bg-aog-card: linear-gradient(145deg, #fee2e2 0%, #ffffff 100%);
       --bg-shift-inactive: #f8fafc;
       --text-shift-inactive: #475569;
       --bg-shift-active: #fef3c7;
       --text-shift-active: #b45309;
       --text-shift-time-active: #d97706;
+
+      /* Status Row Auto-Tint (Light Mode) */
+      --row-charging-bg: linear-gradient(145deg, #fffbeb 0%, #ffffff 100%);
+      --row-charging-border: #f59e0b;
+      --row-serviceable-bg: linear-gradient(145deg, #f0fdf4 0%, #ffffff 100%);
+      --row-serviceable-border: #22c55e;
+      --row-hold-bg: linear-gradient(145deg, #fff7ed 0%, #ffffff 100%);
+      --row-hold-border: #f97316;
+      --row-empty-bg: #f8fafc;
+      --row-empty-border: #cbd5e1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg-body); color: var(--text-primary); padding-top: 56px; padding-left: 14px; padding-right: 14px; padding-bottom: 95px; transition: background-color 0.25s ease, color 0.25s ease; }
     .container { max-width: 1180px; margin: 0 auto; }
 
-    /* Fixed Top Brand Bar (SAUDIA TECHNIC) */
+    /* Fixed Top Brand Bar */
     .brand-top-bar {
       position: fixed;
       top: 0;
@@ -114,7 +134,7 @@
       box-shadow: 0 0 8px #10b981;
     }
 
-    /* Live Connection Blocking Overlay */
+    /* Live Connection Overlay */
     .conn-overlay {
       position: fixed;
       inset: 0;
@@ -199,16 +219,18 @@
     .live-badge { background: #16a34a; color: #fff; font-size: 10px; padding: 3px 10px; border-radius: 99px; font-weight: 800; letter-spacing: 0.5px; }
     .live-badge.offline { background: #dc2626; }
     .live-badge.warn { background: #d97706; }
+    .super-admin-crown { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #fff; font-size: 10px; padding: 3px 10px; border-radius: 99px; font-weight: 900; letter-spacing: 0.4px; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4); }
     .header p { font-size: 12px; color: var(--text-secondary); margin-top: 4px; font-weight: 500; }
 
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn-theme { background: var(--bg-inset); color: var(--text-primary); border: 1px solid var(--border-sub); padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .btn-theme:active { transform: scale(0.96); }
-    .btn-prn { background: var(--bg-inset); color: #0284c7; border: 1px solid #0284c7; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: monospace; }
+    .btn-prn { background: var(--bg-inset); color: #0284c7; border: 1px solid #0284c7; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     body:not(.light-theme) .btn-prn { color: #38bdf8; }
     .btn-prn:active { transform: scale(0.96); }
     .btn-admin { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1px solid #3b82f6; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(37,99,235,0.3); }
     .btn-admin.unlocked { background: linear-gradient(135deg, #059669 0%, #047857 100%); border-color: #10b981; }
+    .btn-admin.super-mode { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); border-color: #f59e0b; box-shadow: 0 2px 10px rgba(245,158,11,0.4); }
     .btn-admin:active { transform: scale(0.96); }
     .btn-clear { background: var(--bg-btn-secondary); color: var(--text-btn-secondary); border: 1px solid var(--border-sub); padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-clear:active { transform: scale(0.96); }
@@ -242,6 +264,53 @@
     .top-controls-grid .card { margin-bottom: 0; }
     .section-title { font-size: 12px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 11px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
+    /* Search Bar Card */
+    .search-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-main);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .search-bar-wrap:focus-within {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--text-muted); font-weight: 500; }
+    .search-count-pill {
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(2, 132, 199, 0.15);
+      color: #0284c7;
+      padding: 3px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    body:not(.light-theme) .search-count-pill { color: #38bdf8; }
+    .btn-clear-search {
+      background: var(--bg-btn-secondary);
+      color: var(--text-btn-secondary);
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
     /* Auto-Locked Date & Shift */
     .auto-lock-badge { font-size: 10px; background: rgba(2,132,199,0.12); color: #0284c7; border: 1px solid rgba(2,132,199,0.3); padding: 2px 8px; border-radius: 99px; font-weight: 700; }
     body:not(.light-theme) .auto-lock-badge { color: #38bdf8; }
@@ -263,14 +332,22 @@
       .stations-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     }
 
-    /* Station Rows & AOG Highlight */
-    .station-row { border: 1px solid var(--border-main); border-radius: 12px; padding: 11px; background: var(--bg-inset); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s, box-shadow 0.2s; }
-    .station-row.is-aog { border: 1.5px solid #ef4444; background: var(--bg-aog-card); box-shadow: 0 0 14px rgba(239, 68, 68, 0.22); }
-    .station-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
-    .station-left-tags { display: flex; align-items: center; gap: 6px; }
+    /* Station Rows + Automatic Status Coloring + AOG Priority */
+    .station-row { border: 1.5px solid var(--border-main); border-radius: 12px; padding: 11px; background: var(--bg-inset); display: flex; flex-direction: column; justify-content: space-between; transition: all 0.22s ease; }
+    .station-row.row-charging { background: var(--row-charging-bg); border-color: var(--row-charging-border); }
+    .station-row.row-serviceable { background: var(--row-serviceable-bg); border-color: var(--row-serviceable-border); }
+    .station-row.row-hold { background: var(--row-hold-bg); border-color: var(--row-hold-border); }
+    .station-row.row-empty { background: var(--row-empty-bg); border-color: var(--row-empty-border); opacity: 0.85; }
+    .station-row.is-aog { border: 2px solid #ef4444 !important; background: var(--bg-aog-card) !important; box-shadow: 0 0 16px rgba(239, 68, 68, 0.28); opacity: 1 !important; }
+
+    .station-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; flex-wrap: wrap; }
+    .station-left-tags { display: flex; align-items: center; gap: 5px; }
     .station-badge { background: #2563eb; color: #fff; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 7px; }
-    .btn-aog { background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border-sub); font-size: 10.5px; font-weight: 900; padding: 4px 8px; border-radius: 7px; cursor: pointer; letter-spacing: 0.4px; }
+    .btn-aog { background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border-sub); font-size: 10.5px; font-weight: 900; padding: 4px 7px; border-radius: 7px; cursor: pointer; letter-spacing: 0.3px; }
     .btn-aog.active { background: #dc2626; color: #fff; border-color: #f87171; box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
+    .btn-move { background: rgba(2, 132, 199, 0.14); color: #0284c7; border: 1px solid rgba(2, 132, 199, 0.4); font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; }
+    body:not(.light-theme) .btn-move { color: #38bdf8; }
+    .btn-move:active { transform: scale(0.95); }
     .timestamp-tag { font-size: 10px; color: var(--text-secondary); background: var(--bg-card); border: 1px solid var(--border-main); padding: 3px 8px; border-radius: 6px; font-family: monospace; white-space: nowrap; }
     .timestamp-tag.fresh { color: #16a34a; border-color: rgba(22,163,74,0.45); }
     body:not(.light-theme) .timestamp-tag.fresh { color: #4ade80; border-color: rgba(74,222,128,0.35); }
@@ -288,31 +365,58 @@
     /* 4 Status Pills */
     .pills-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .pill { border: 1px solid var(--border-main); background: var(--bg-pill); padding: 7px 3px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; color: var(--text-pill); white-space: nowrap; }
-    .pill.active-charging { background: rgba(245,158,11,0.22); border-color: #f59e0b; color: #b45309; }
+    .pill.active-charging { background: rgba(245,158,11,0.25); border-color: #f59e0b; color: #b45309; }
     body:not(.light-theme) .pill.active-charging { color: #fcd34d; }
-    .pill.active-serviceable { background: rgba(34,197,94,0.22); border-color: #22c55e; color: #15803d; }
+    .pill.active-serviceable { background: rgba(34,197,94,0.25); border-color: #22c55e; color: #15803d; }
     body:not(.light-theme) .pill.active-serviceable { color: #86efac; }
     .pill.active-empty { background: rgba(100,116,139,0.25); border-color: #64748b; color: var(--text-primary); }
-    .pill.active-hold { background: rgba(239,68,68,0.22); border-color: #ef4444; color: #b91c1c; }
-    body:not(.light-theme) .pill.active-hold { color: #fca5a5; }
+    .pill.active-hold { background: rgba(249,115,22,0.25); border-color: #f97316; color: #c2410c; }
+    body:not(.light-theme) .pill.active-hold { color: #fdba74; }
 
-    /* MAIN Section */
+    /* MAIN Section + Auto Status Coloring */
     .btn-add-main { background: #0284c7; color: #fff; border: none; padding: 7px 13px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .btn-add-main:active { transform: scale(0.96); }
 
-    .main-card { border: 1px solid var(--border-main); border-left: 4px solid #0284c7; border-radius: 12px; padding: 11px; background: var(--bg-inset); transition: border-color 0.2s, box-shadow 0.2s; }
-    .main-card.is-aog { border: 1.5px solid #ef4444; border-left: 4px solid #ef4444; background: var(--bg-aog-card); box-shadow: 0 0 14px rgba(239, 68, 68, 0.22); }
-    .main-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .main-card { border: 1.5px solid var(--border-main); border-left: 4px solid #0284c7; border-radius: 12px; padding: 11px; background: var(--bg-inset); transition: all 0.22s ease; }
+    .main-card.row-charging { background: var(--row-charging-bg); border-color: var(--row-charging-border); border-left: 4px solid var(--row-charging-border); }
+    .main-card.row-serviceable { background: var(--row-serviceable-bg); border-color: var(--row-serviceable-border); border-left: 4px solid var(--row-serviceable-border); }
+    .main-card.row-hold { background: var(--row-hold-bg); border-color: var(--row-hold-border); border-left: 4px solid var(--row-hold-border); }
+    .main-card.row-empty { background: var(--row-empty-bg); border-color: var(--row-empty-border); opacity: 0.85; }
+    .main-card.is-aog { border: 2px solid #ef4444 !important; border-left: 5px solid #ef4444 !important; background: var(--bg-aog-card) !important; box-shadow: 0 0 16px rgba(239, 68, 68, 0.28); opacity: 1 !important; }
+
+    .main-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
     .main-item-badge { background: #0284c7; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 7px; font-family: monospace; }
     .btn-del-main { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .empty-main-msg { text-align: center; padding: 18px; color: var(--text-muted); font-size: 13px; border: 1px dashed var(--border-main); border-radius: 12px; grid-column: 1 / -1; }
 
-    /* Weekly Demand Section (SAUDIA vs CUSTOMERS) */
+    /* Move Destination Grid inside Modal */
+    .move-dest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .btn-dest-slot {
+      background: var(--bg-inset);
+      border: 1.5px solid var(--border-sub);
+      color: var(--text-primary);
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .btn-dest-slot:hover { border-color: #0284c7; }
+    .btn-dest-slot.occupied { border-color: #f59e0b; }
+    .btn-dest-slot span.slot-sub { font-size: 10px; font-weight: 600; color: var(--text-secondary); }
+    .btn-dest-slot.main-dest { grid-column: 1 / -1; background: rgba(2, 132, 199, 0.14); border-color: #0284c7; color: #0284c7; }
+    body:not(.light-theme) .btn-dest-slot.main-dest { color: #38bdf8; }
+
+    /* Weekly Demand Section (SAUDIA, CUSTOMERS & SCRAPPED) */
     .progress-card { background: var(--bg-progress); border: 1px solid #059669; border-radius: 14px; padding: 15px; margin-bottom: 14px; }
     .progress-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
     .progress-title { font-size: 12px; font-weight: 800; color: var(--text-progress-title); text-transform: uppercase; letter-spacing: 0.5px; }
     .progress-stats { font-size: 22px; font-weight: 900; color: var(--text-progress-val); }
-    .progress-sub { font-size: 12px; color: var(--text-progress-sub); }
+    .progress-sub { font-size: 12px; color: var(--text-progress-sub); line-height: 1.45; }
     .progress-track { width: 100%; height: 12px; background: rgba(0,0,0,0.22); border-radius: 99px; overflow: hidden; border: 1px solid rgba(255,255,255,0.15); }
     .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); width: 0%; transition: width 0.35s ease; border-radius: 99px; }
 
@@ -324,9 +428,9 @@
       .demand-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     }
 
-    .demand-item { background: var(--bg-inset); border: 1px solid var(--border-main); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+    .demand-item { background: var(--bg-inset); border: 1px solid var(--border-main); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .demand-item.completed { border-color: #16a34a; background: rgba(22, 163, 74, 0.08); }
-    .demand-item.not-demanded { opacity: 0.75; }
+    .demand-item.not-demanded { opacity: 0.85; }
     .demand-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .demand-pn-wrap { display: flex; align-items: center; gap: 8px; }
     .demand-sq { background: var(--bg-card); color: var(--text-secondary); font-size: 11px; font-weight: 800; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-main); }
@@ -337,7 +441,7 @@
     body:not(.light-theme) .demand-rem-badge.done { color: #4ade80; }
     .demand-rem-badge.none { background: rgba(100,116,139,0.16); color: var(--text-secondary); border-color: var(--border-main); }
 
-    /* Sub-rows for SAUDIA BATTERIES & CUSTOMERS BATTERIES */
+    /* Sub-rows for SAUDIA, CUSTOMERS & SCRAPPED */
     .demand-cat-row {
       background: var(--bg-cat-row);
       border: 1px solid var(--border-cat-row);
@@ -351,6 +455,7 @@
     }
     .demand-cat-row.saudia-row { border-left: 3px solid #10b981; }
     .demand-cat-row.cust-row { border-left: 3px solid #0284c7; }
+    .demand-cat-row.scrap-row { border-left: 3px solid #ef4444; }
     .cat-tag {
       font-size: 10.5px;
       font-weight: 900;
@@ -362,6 +467,8 @@
     body:not(.light-theme) .cat-tag.saudia { color: #34d399; }
     .cat-tag.cust { color: #0284c7; }
     body:not(.light-theme) .cat-tag.cust { color: #38bdf8; }
+    .cat-tag.scrap { color: #dc2626; }
+    body:not(.light-theme) .cat-tag.scrap { color: #f87171; }
 
     .stepper-group { display: flex; align-items: center; gap: 4px; background: var(--bg-inset); padding: 3px 6px; border-radius: 7px; border: 1px solid var(--border-main); }
     .stepper-label { font-size: 9.5px; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; }
@@ -370,6 +477,7 @@
     .step-val { font-size: 12.5px; font-weight: 800; min-width: 18px; text-align: center; color: var(--text-primary); }
     .btn-complete-one { background: #059669; color: #fff; border: none; padding: 5px 9px; border-radius: 7px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .btn-complete-one.cust-btn { background: #0284c7; }
+    .btn-complete-one.scrap-btn { background: #dc2626; }
     .btn-complete-one:disabled { background: var(--bg-btn-secondary); color: var(--text-muted); cursor: not-allowed; opacity: 0.5; }
 
     textarea { width: 100%; border: 1px solid var(--border-main); border-radius: 10px; padding: 10px; font-size: 13px; min-height: 95px; resize: vertical; background: var(--bg-inset); color: var(--text-primary); line-height: 1.5; font-family: monospace; }
@@ -377,7 +485,7 @@
 
     /* Modal Overlay */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(6px); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 14px; }
-    .modal-box { background: var(--bg-card); border: 1px solid var(--border-sub); border-radius: 18px; width: 100%; max-width: 680px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
+    .modal-box { background: var(--bg-card); border: 1px solid var(--border-sub); border-radius: 18px; width: 100%; max-width: 760px; max-height: 89vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
     .modal-head { padding: 15px 18px; background: var(--bg-inset); border-bottom: 1px solid var(--border-main); display: flex; justify-content: space-between; align-items: center; }
     .modal-head h2 { font-size: 16px; font-weight: 900; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
     .btn-close-modal { background: var(--bg-btn-secondary); color: var(--text-btn-secondary); border: none; width: 30px; height: 30px; border-radius: 8px; font-weight: 900; cursor: pointer; }
@@ -391,6 +499,18 @@
     .auth-input { width: 100%; max-width: 240px; padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--border-sub); background: var(--bg-inset); color: var(--text-primary); font-size: 16px; font-weight: 800; text-align: center; letter-spacing: 2px; margin-bottom: 12px; text-transform: uppercase; }
     .auth-err { color: #ef4444; font-size: 12px; font-weight: 700; margin-bottom: 10px; display: none; }
     .btn-unlock { background: #2563eb; color: #fff; border: none; padding: 10px 24px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
+
+    /* Super Admin Management Panels inside Modal */
+    .admin-panel-box { background: var(--bg-inset); border: 1px solid var(--border-main); border-radius: 12px; padding: 13px; margin-bottom: 14px; }
+    .admin-panel-title { font-size: 13px; font-weight: 900; color: var(--text-primary); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .admin-form-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .admin-mini-input { flex: 1; min-width: 110px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-sub); background: var(--bg-card); color: var(--text-primary); font-size: 12.5px; font-weight: 700; }
+    .btn-mini-add { background: #059669; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .user-chip-list { display: flex; flex-direction: column; gap: 6px; max-height: 210px; overflow-y: auto; }
+    .user-chip-row { display: flex; justify-content: space-between; align-items: center; background: var(--bg-card); border: 1px solid var(--border-main); padding: 7px 10px; border-radius: 8px; gap: 8px; font-size: 12px; flex-wrap: wrap; }
+    .pn-tag-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pn-manage-pill { background: var(--bg-card); border: 1px solid var(--border-main); padding: 4px 9px; border-radius: 7px; font-size: 11.5px; font-family: monospace; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+    .pn-manage-pill button { background: rgba(239,68,68,0.18); color: #ef4444; border: none; border-radius: 4px; padding: 1px 5px; font-weight: 900; cursor: pointer; }
 
     /* Archive Weeks Cards */
     .archive-actions-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg-inset); border: 1px solid var(--border-main); padding: 12px; border-radius: 12px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -441,7 +561,7 @@
 <div class="brand-top-bar">
   <div class="brand-logo-text">
     <span class="brand-accent-dot"></span>
-    SAUDIA TECHNIC
+    <span id="topBrandTitleText">SAUDIA TECHNIC</span>
     <span class="brand-accent-dot"></span>
   </div>
 </div>
@@ -450,18 +570,22 @@
   <!-- HEADER -->
   <div class="header">
     <div>
-      <h1>BATTERY SHOP DASHBOARD <span id="syncBadge" class="live-badge warn">CONNECTING...</span></h1>
+      <h1>
+        <span id="mainHeaderTitleText">BATTERY SHOP DASHBOARD</span>
+        <span id="syncBadge" class="live-badge warn">CONNECTING...</span>
+        <span id="superAdminCrown" class="super-admin-crown hidden">👑 SUPER ADMIN (STEALTH)</span>
+      </h1>
       <p id="jeddahClock">Jeddah Time (AST): Loading...</p>
     </div>
     <div class="header-actions">
       <button type="button" id="themeToggleBtn" class="btn-theme" onclick="toggleTheme()" title="Switch Light / Dark Mode">
         ☀️ Light
       </button>
-      <button type="button" id="prnHeaderBtn" class="btn-prn" onclick="openPrnModal()" title="Set or Change Technician PRN">
-        🆔 Enter PRN
+      <button type="button" id="prnHeaderBtn" class="btn-prn" onclick="openPrnModal()" title="Set or Change Technician PRN (Saved for 7 Days)">
+        🆔 Sign In
       </button>
-      <button type="button" id="adminHeaderBtn" class="btn-admin" onclick="openArchiveModal()" title="Supervisor / Lead Access">
-        👤 Supervisor / Lead
+      <button type="button" id="adminHeaderBtn" class="btn-admin" onclick="openArchiveModal()" title="Supervisor / Super Admin Panel">
+        👤 Supervisor / Admin
       </button>
       <button type="button" class="btn-clear" onclick="clearAll()">Reset Shift</button>
     </div>
@@ -535,28 +659,33 @@
       </div>
     </div>
 
-    <!-- Note Quick Suggestions (e.g. 2-STEPS) -->
-    <datalist id="noteQuickList">
-      <option value="2-STEPS"></option>
-      <option value="CAP CHECK"></option>
-      <option value="WATER ADJ"></option>
-      <option value="TOP CHARGE"></option>
-      <option value="LEAK CHECK"></option>
-    </datalist>
+    <!-- SEARCH BAR BY P/N OR S/N -->
+    <div class="search-bar-wrap">
+      <span style="font-size:15px;">🔍</span>
+      <input type="text" id="shopSearchInput" class="search-input" placeholder="Search by Part Number (P/N) or Serial Number (S/N)..." oninput="applyShopSearchFilter()" />
+      <span id="searchMatchPill" class="search-count-pill hidden">0 Matches</span>
+      <button type="button" id="clearSearchBtn" class="btn-clear-search hidden" onclick="clearShopSearch()" title="Clear Search">✕</button>
+    </div>
 
-    <!-- 10 CHARGING STATIONS -->
+    <!-- Note Quick Suggestions (Dynamic - Managed by Super Admin) -->
+    <datalist id="noteQuickList"></datalist>
+
+    <!-- CHARGING STATIONS (DYNAMICALLY MANAGED BY SUPER ADMIN) -->
     <div class="card">
       <div class="section-title">
-        <span>Charging Stations (S1 – S10)</span>
-        <span style="font-size:10px;color:#0284c7;">🚨 AOG Flag • Select P/N • S/N • Note</span>
+        <span id="stationsSectionHeader">Charging Stations</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:10px;color:#0284c7;">🚨 AOG • ⇄ Move • Auto Status Color</span>
+          <button type="button" id="superQuickAddStationBtn" class="btn-add-main hidden" style="padding:5px 10px;font-size:11px;" onclick="superAddStation()">+ Add Station</button>
+        </div>
       </div>
       <div class="stations-grid" id="stationsContainer"></div>
     </div>
 
-    <!-- MAIN SECTION BELOW S1-S10 -->
+    <!-- MAIN SECTION BELOW STATIONS -->
     <div class="card">
       <div class="section-title">
-        <span>MAIN — AIRCRAFT &amp; EMERGENCY BATTERIES</span>
+        <span id="mainSectionHeader">MAIN — AIRCRAFT &amp; EMERGENCY BATTERIES</span>
         <button type="button" class="btn-add-main" onclick="addMainEntry()">+ Add Battery</button>
       </div>
       <div class="stations-grid" id="mainContainer"></div>
@@ -572,13 +701,13 @@
     </div>
   </div>
 
-  <!-- TAB 2: WEEKLY DEMAND (SAUDIA BATTERIES & CUSTOMERS BATTERIES) -->
+  <!-- TAB 2: WEEKLY DEMAND (SAUDIA, CUSTOMERS & SCRAPPED) -->
   <div id="view-demand" class="hidden">
     <div class="progress-card">
       <div class="progress-top">
         <div>
-          <div class="progress-title">Weekly Demand Completion (Sun – Thu)</div>
-          <div class="progress-sub" id="demandSummaryText">0 of 0 Completed (Saudia: 0/0 | Customers: 0/0)</div>
+          <div class="progress-title">Weekly Demand &amp; Productivity (Sun – Thu)</div>
+          <div class="progress-sub" id="demandSummaryText">0 of 0 Completed (Saudia: 0/0 | Customers: 0/0 | Scrapped: 0)</div>
         </div>
         <div class="progress-stats" id="demandPercentText">0%</div>
       </div>
@@ -589,13 +718,16 @@
 
     <div class="card">
       <div class="section-title">
-        <span>Demand List — Saudia &amp; Customers Batteries</span>
-        <button type="button" id="resetDemandBtn" class="btn-clear hidden" style="padding:5px 11px;font-size:11px;" onclick="resetDemand()">Reset Week</button>
+        <span>Demand &amp; Scrapped Productivity List</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="addDemandPnBtn" class="btn-add-main hidden" style="padding:5px 11px;font-size:11px;" onclick="superAddDemandPn()">+ Add P/N</button>
+          <button type="button" id="resetDemandBtn" class="btn-clear hidden" style="padding:5px 11px;font-size:11px;" onclick="resetDemand()">Reset Week</button>
+        </div>
       </div>
 
       <div class="demand-role-banner" id="demandAccessBanner">
-        <span>🔒 <strong>Target Editing Locked:</strong> Supervisor/Lead sets <strong>Saudia</strong> &amp; <strong>Customers</strong> Targets. Technicians log <strong>+1 Saudia</strong> or <strong>+1 Customer</strong> when completed.</span>
-        <button type="button" class="btn-unlock-inline" onclick="openArchiveModal()">Supervisor / Lead Login</button>
+        <span>🔒 <strong>Target Editing Locked:</strong> Supervisor/Admin sets Targets. Technicians can log <strong>beyond target</strong> &amp; add <strong>Scrapped</strong> units as productivity.</span>
+        <button type="button" class="btn-unlock-inline" onclick="openArchiveModal()">Supervisor / Admin Login</button>
       </div>
 
       <div class="demand-grid" id="demandContainer"></div>
@@ -609,41 +741,57 @@
   </div>
 </div>
 
-<!-- TECHNICIAN PRN ENTRY MODAL -->
-<div id="prnModal" class="modal-backdrop hidden">
-  <div class="modal-box" style="max-width:420px;">
+<!-- MOVE BATTERY MODAL -->
+<div id="moveModal" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:460px;">
     <div class="modal-head">
-      <h2>🆔 Technician PRN Identification</h2>
+      <h2 id="moveModalTitle">⇄ Move Battery</h2>
+      <button type="button" class="btn-close-modal" onclick="closeMoveModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.45;" id="moveModalDesc">
+        Select target station to move this battery:
+      </div>
+      <div class="move-dest-grid" id="moveDestGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TECHNICIAN PRN ENTRY MODAL (PROMPTED ON ENTRY, SAVED FOR 7 DAYS) -->
+<div id="prnModal" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:430px;">
+    <div class="modal-head">
+      <h2>🆔 Technician / Admin Sign-In</h2>
       <button type="button" class="btn-close-modal" onclick="closePrnModal()">✕</button>
     </div>
     <div class="modal-body">
       <div class="auth-box">
         <span class="auth-icon">👷‍♂️</span>
-        <div class="auth-title">Enter Your PRN to Update Dashboard</div>
-        <div class="auth-sub">No password required. Your PRN will be logged automatically next to every update you make for shift traceability.</div>
+        <div class="auth-title">Welcome — Enter Your PRN</div>
+        <div class="auth-sub">Your PRN is saved on this device for <strong>7 days (1 week)</strong>. Only your registered <strong>Name</strong> is displayed publicly.</div>
         <input type="text" id="prnInputField" class="auth-input" placeholder="e.g. 12345" onkeydown="if(event.key==='Enter') saveUserPrn()" />
         <div id="prnAuthErr" class="auth-err">Please enter a valid PRN number.</div>
         <div>
-          <button type="button" class="btn-unlock" onclick="saveUserPrn()">Confirm PRN</button>
+          <button type="button" class="btn-unlock" onclick="saveUserPrn()">Start Shift</button>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- SUPERVISOR / LEAD ACCESS & 4-WEEK ARCHIVE MODAL -->
+<!-- SUPERVISOR / SUPER ADMIN COMMAND CENTER & 4-WEEK ARCHIVE MODAL -->
 <div id="archiveModal" class="modal-backdrop hidden">
   <div class="modal-box">
     <div class="modal-head">
-      <h2>👤 Supervisor / Lead Access &amp; 4-Week Log</h2>
+      <h2>👑 Command Center &amp; 4-Week Log</h2>
       <button type="button" class="btn-close-modal" onclick="closeArchiveModal()">✕</button>
     </div>
     <div class="modal-body">
-      <!-- Password Gate -->
+      <!-- Password Gate (Bypassed automatically if PRN === SUPER_ADMIN_PRN) -->
       <div id="archiveAuthGate" class="auth-box">
         <span class="auth-icon">🔒</span>
         <div class="auth-title">Supervisor / Lead Authentication</div>
-        <div class="auth-sub">Enter passcode to unlock Saudia &amp; Customers Weekly Demand Targets, export reports, and view the 4-Week History Database.</div>
+        <div class="auth-sub">Enter passcode (or sign in with Super Admin code <strong>HATIML</strong>) to unlock full control.</div>
         <input type="password" id="archivePassInput" class="auth-input" placeholder="•••••••" onkeydown="if(event.key==='Enter') verifyArchivePass()" />
         <div id="archiveAuthErr" class="auth-err">Incorrect passcode. Please try again.</div>
         <div>
@@ -655,15 +803,95 @@
       <div id="archiveContentView" class="hidden">
         <div class="archive-actions-bar">
           <div>
-            <div style="font-size:13px;font-weight:800;color:#16a34a;">🔓 Supervisor / Lead Mode Active</div>
+            <div style="font-size:13px;font-weight:800;color:#16a34a;" id="unlockedRoleLabel">🔓 Supervisor / Lead Mode Active</div>
             <div style="font-size:11px;color:var(--text-secondary);">Auto-archives every Thursday end-of-shift (before Sunday).</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn-archive-now" onclick="archiveCurrentWeek()">Save Week Now</button>
             <button type="button" class="btn-export-csv" onclick="exportArchiveToCSV()">📥 Export Excel (CSV)</button>
-            <button type="button" class="btn-wipe-clean" onclick="factoryCleanAll()">Clean All Test Data</button>
-            <button type="button" class="btn-lock-session" onclick="lockSupervisorSession()">Lock</button>
+            <button type="button" class="btn-wipe-clean" onclick="factoryCleanAll()">Clean All Shift Data</button>
+            <button type="button" id="lockSessionBtn" class="btn-lock-session" onclick="lockSupervisorSession()">Lock</button>
           </div>
+        </div>
+
+        <!-- SUPER ADMIN ONLY: FULL COMMAND CENTER -->
+        <div id="superAdminPanel" class="hidden">
+
+          <!-- 1. Manage Charging Stations (Add / Rename / Delete Stations) -->
+          <div class="admin-panel-box">
+            <div class="admin-panel-title">
+              <span>⚡ Manage Charging Stations (Add / Rename / Delete)</span>
+            </div>
+            <div class="admin-form-row">
+              <input type="text" id="newStationNameInput" class="admin-mini-input" placeholder="Station Name (leave blank for auto S11, S12...)" style="text-transform:uppercase;" />
+              <button type="button" class="btn-mini-add" onclick="superAddStationFromModal()">+ Add Station</button>
+            </div>
+            <div class="pn-tag-grid" id="superStationManageTags"></div>
+          </div>
+
+          <!-- 2. Manage Technicians / PRNs & Names (Name-Only Display) -->
+          <div class="admin-panel-box">
+            <div class="admin-panel-title">
+              <span>👥 Users &amp; PRN Registry (Displays Name Only — No PRN Shown)</span>
+              <label style="font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" id="strictPrnCheckbox" onchange="toggleStrictPrnMode(this.checked)" />
+                Restrict login to registered PRNs only
+              </label>
+            </div>
+            <div class="admin-form-row">
+              <input type="text" id="newUserPrnInput" class="admin-mini-input" placeholder="PRN (e.g. 54321)" style="max-width:130px;text-transform:uppercase;" />
+              <input type="text" id="newUserNameInput" class="admin-mini-input" placeholder="Display Name (e.g. Hatim)" />
+              <button type="button" class="btn-mini-add" onclick="superAddOrUpdateUser()">+ Add User</button>
+            </div>
+            <div class="user-chip-list" id="registeredUsersList"></div>
+          </div>
+
+          <!-- 3. Manage Quick Note Options (CELL SHORT, OVERHAUL, etc.) -->
+          <div class="admin-panel-box">
+            <div class="admin-panel-title">
+              <span>📝 Manage Quick Note Options (Dropdown Suggestions)</span>
+            </div>
+            <div class="admin-form-row">
+              <input type="text" id="newQuickNoteInput" class="admin-mini-input" placeholder="New Note Option (e.g. CELL SHORT)" style="text-transform:uppercase;" />
+              <button type="button" class="btn-mini-add" onclick="superAddQuickNote()">+ Add Note</button>
+            </div>
+            <div class="pn-tag-grid" id="superNoteManageTags"></div>
+          </div>
+
+          <!-- 4. Manage Dropdown Part Numbers (Stations & MAIN) -->
+          <div class="admin-panel-box">
+            <div class="admin-panel-title">
+              <span>🔋 Manage Dropdown Part Numbers (Stations &amp; MAIN)</span>
+            </div>
+            <div class="admin-form-row">
+              <select id="pnListTargetSelect" class="admin-mini-input" style="max-width:150px;">
+                <option value="stations">Charging Stations</option>
+                <option value="main">MAIN List</option>
+              </select>
+              <input type="text" id="newDropdownPnInput" class="admin-mini-input" placeholder="New P/N (e.g. 3214-31)" style="text-transform:uppercase;" />
+              <button type="button" class="btn-mini-add" onclick="superAddDropdownPn()">+ Add P/N</button>
+            </div>
+            <div style="font-size:11px;font-weight:800;color:var(--text-secondary);margin:6px 0 4px 0;">Charging Stations P/Ns:</div>
+            <div class="pn-tag-grid" id="superStationPnTags"></div>
+            <div style="font-size:11px;font-weight:800;color:var(--text-secondary);margin:10px 0 4px 0;">MAIN List P/Ns:</div>
+            <div class="pn-tag-grid" id="superMainPnTags"></div>
+          </div>
+
+          <!-- 5. System Titles & Supervisor Passcode Control -->
+          <div class="admin-panel-box">
+            <div class="admin-panel-title">
+              <span>⚙️ System Titles &amp; Supervisor Passcode</span>
+            </div>
+            <div class="admin-form-row">
+              <input type="text" id="cfgReportHeaderInput" class="admin-mini-input" placeholder="WhatsApp Report Header" />
+              <input type="text" id="cfgMainTitleInput" class="admin-mini-input" placeholder="MAIN Section Title" />
+            </div>
+            <div class="admin-form-row" style="margin-bottom:0;">
+              <input type="text" id="cfgSupPassInput" class="admin-mini-input" placeholder="Supervisor Passcode (e.g. 12/2026)" style="max-width:210px;" />
+              <button type="button" class="btn-mini-add" onclick="superSaveSystemSettings()">💾 Save Settings</button>
+            </div>
+          </div>
+
         </div>
 
         <div class="section-title"><span>Last 4 Weeks Records (Auto Sun–Thu &amp; Manual)</span></div>
@@ -682,9 +910,37 @@
 
 <script>
   var FIREBASE_URL = "https://battery-shop-111-default-rtdb.europe-west1.firebasedatabase.app";
-  var SUPERVISOR_PASSCODE = "12/2026";
-  var LOCAL_STORAGE_KEY = "saudia_technic_battery_shop_cache_v3";
+  var SUPER_ADMIN_PRN = "HATIML";
+  var LOCAL_STORAGE_KEY = "saudia_technic_battery_shop_cache_v6";
   var THEME_STORAGE_KEY = "saudia_technic_battery_shop_theme";
+  var PRN_STORAGE_KEY = "saudia_technic_prn_session_v1";
+  var SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+  /* LOAD SAVED PRN (VALID FOR 7 DAYS) */
+  function loadSavedPrn() {
+    try {
+      var raw = localStorage.getItem(PRN_STORAGE_KEY);
+      if (!raw) return '';
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.prn && parsed.savedAt) {
+        if ((Date.now() - parsed.savedAt) < SEVEN_DAYS_MS) {
+          return parsed.prn;
+        } else {
+          localStorage.removeItem(PRN_STORAGE_KEY);
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function persistPrnFor7Days(prnVal) {
+    try {
+      localStorage.setItem(PRN_STORAGE_KEY, JSON.stringify({
+        prn: prnVal,
+        savedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
 
   /* THEME TOGGLE (LIGHT WHITE VS CURRENT DARK) */
   function applyTheme(theme) {
@@ -714,7 +970,7 @@
     } catch (e) {}
   })();
 
-  var STATION_ALLOWED_PNS = [
+  var DEFAULT_STATION_PNS = [
     "405CH",
     "2758",
     "416526",
@@ -722,7 +978,7 @@
     "BA27-01"
   ];
 
-  var DEMAND_PNS = [
+  var DEFAULT_DEMAND_PNS = [
     "405CH",
     "2758",
     "416526",
@@ -735,7 +991,7 @@
     "2013-1A"
   ];
 
-  var MAIN_ALLOWED_PNS = [
+  var DEFAULT_MAIN_PNS = [
     "263BA101-2",
     "B3856-904",
     "B3856-902",
@@ -744,6 +1000,19 @@
     "D717-01-100",
     "2013-1A"
   ];
+
+  var DEFAULT_QUICK_NOTES = [
+    "2-step charge",
+    "MAIN CHARGE",
+    "TOP CHARGE",
+    "WATER ADJUST",
+    "CAPACITY TEST",
+    "DISCHARGE",
+    "OVERHAUL",
+    "CELL SHORT"
+  ];
+
+  var DEFAULT_STATION_IDS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
 
   var STATUS_LIST = [
     { key: 'charging', label: 'Charging ⚡' },
@@ -760,33 +1029,86 @@
   var isReadyToInteract = false;
   var isOfflineMode = false;
   var isSupervisorUnlocked = false;
-  var userPrn = sessionStorage.getItem('bs_user_prn') || '';
+  var userPrn = loadSavedPrn();
+  var hasPromptedInitialPrn = false;
   var pendingActionAfterPrn = null;
+  var activeMoveSource = null;
   var timers = {};
 
   var state = {
     notes: '1- ',
     activeWeekKey: '',
+    strictPrnMode: false,
+    supervisorPasscode: '12/2026',
+    reportHeaderTitle: 'SAUDIA TECHNIC — BATTERY SHOP TURN OVER',
+    mainSectionTitle: 'MAIN — AIRCRAFT & EMERGENCY BATTERIES',
+    stationOrder: DEFAULT_STATION_IDS.slice(),
+    stationLabels: {},
+    quickNotesList: DEFAULT_QUICK_NOTES.slice(),
+    users: {
+      "HATIML": { name: "Super Admin", role: "super" }
+    },
+    stationPnList: DEFAULT_STATION_PNS.slice(),
+    mainPnList: DEFAULT_MAIN_PNS.slice(),
     stations: {},
     mainItems: {},
-    demand: {},
+    demand: [],
     weeklyHistory: []
   };
 
-  for (var i = 1; i <= 10; i++) {
-    state.stations[i] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
-  }
-  DEMAND_PNS.forEach(function(pn, idx) {
-    state.demand[idx] = {
+  DEFAULT_STATION_IDS.forEach(function(stId) {
+    state.stationLabels[stId] = 'S' + stId;
+    state.stations[stId] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
+  });
+
+  DEFAULT_DEMAND_PNS.forEach(function(pn) {
+    state.demand.push({
       pn: pn,
       saudiaTarget: 0,
       saudiaDone: 0,
       custTarget: 0,
       custDone: 0,
+      scrappedDone: 0,
       updated: '',
       prn: ''
-    };
+    });
   });
+
+  function isSuperAdmin() {
+    return (userPrn || '').trim().toUpperCase() === SUPER_ADMIN_PRN.toUpperCase();
+  }
+
+  function hasAdminPrivileges() {
+    return isSuperAdmin() || isSupervisorUnlocked;
+  }
+
+  function getStationLabel(stId) {
+    if (state.stationLabels && state.stationLabels[stId]) {
+      return state.stationLabels[stId];
+    }
+    return /^\d+$/.test(String(stId)) ? ('S' + stId) : String(stId);
+  }
+
+  /* DISPLAY ONLY REGISTERED NAME (NEVER EXPOSE PRN PUBLICLY, STEALTH FOR SUPER ADMIN) */
+  function getUserDisplayName(prnCode) {
+    var code = (prnCode || '').trim().toUpperCase();
+    if (!code || code === SUPER_ADMIN_PRN.toUpperCase()) return '';
+    if (state.users && state.users[code] && state.users[code].name) {
+      return state.users[code].name.trim();
+    }
+    return code;
+  }
+
+  /* STEALTH METADATA GENERATOR: RETURNS EMPTY IF SUPER ADMIN IS EDITING */
+  function getStampMeta() {
+    if (isSuperAdmin()) {
+      return { updated: '', prn: '' };
+    }
+    return {
+      updated: getJeddahTimestamp(),
+      prn: userPrn
+    };
+  }
 
   function baseUrl() {
     return FIREBASE_URL.replace(/\/+$/, '');
@@ -799,16 +1121,24 @@
   }
 
   function dismissConnectionOverlay() {
+    var wasNotReady = !isReadyToInteract;
     isReadyToInteract = true;
     var ov = document.getElementById('connectionOverlay');
     if (ov) ov.classList.add('hidden');
+
+    if (wasNotReady && !userPrn && !hasPromptedInitialPrn) {
+      hasPromptedInitialPrn = true;
+      setTimeout(function() {
+        openPrnModal();
+      }, 150);
+    }
   }
 
   function enableOfflineMode() {
     isOfflineMode = true;
     setBadge('OFFLINE (LOCAL)', 'offline');
-    dismissConnectionOverlay();
     loadLocalCache();
+    dismissConnectionOverlay();
   }
 
   function saveLocalCache() {
@@ -827,18 +1157,35 @@
     } catch (e) {}
   }
 
-  /* PRN IDENTIFICATION LOGIC (NO PASSWORD) */
+  /* PRN IDENTIFICATION LOGIC (PROMPT ON ENTRY + SAVED FOR 7 DAYS + SUPER ADMIN STEALTH) */
   function updatePrnHeaderUI() {
     var btn = document.getElementById('prnHeaderBtn');
+    var crown = document.getElementById('superAdminCrown');
+
     if (userPrn) {
-      btn.textContent = '🆔 PRN: ' + userPrn;
-      btn.style.borderColor = '#10b981';
-      btn.style.color = '#10b981';
+      if (isSuperAdmin()) {
+        btn.textContent = '👑 Super Admin';
+        btn.style.borderColor = '#f59e0b';
+        btn.style.color = '#f59e0b';
+      } else {
+        var displayName = getUserDisplayName(userPrn) || 'Technician';
+        btn.textContent = '👷 ' + displayName;
+        btn.style.borderColor = '#10b981';
+        btn.style.color = '#10b981';
+      }
     } else {
-      btn.textContent = '🆔 Enter PRN';
+      btn.textContent = '🆔 Sign In';
       btn.style.borderColor = '#0284c7';
       btn.style.color = '';
     }
+
+    if (isSuperAdmin()) {
+      crown.classList.remove('hidden');
+      isSupervisorUnlocked = true;
+    } else {
+      crown.classList.add('hidden');
+    }
+    updateSupervisorAccessUI();
   }
 
   function openPrnModal(callbackAfter) {
@@ -859,13 +1206,26 @@
 
   function saveUserPrn() {
     var val = document.getElementById('prnInputField').value.trim().toUpperCase();
+    var errEl = document.getElementById('prnAuthErr');
     if (!val) {
-      document.getElementById('prnAuthErr').style.display = 'block';
+      errEl.textContent = 'Please enter a valid PRN number.';
+      errEl.style.display = 'block';
       return;
     }
+    if (state.strictPrnMode && val !== SUPER_ADMIN_PRN.toUpperCase()) {
+      if (!state.users || !state.users[val]) {
+        errEl.textContent = 'Access Restricted: This PRN is not registered by Super Admin.';
+        errEl.style.display = 'block';
+        return;
+      }
+    }
     userPrn = val;
-    sessionStorage.setItem('bs_user_prn', userPrn);
+    persistPrnFor7Days(userPrn);
     updatePrnHeaderUI();
+    renderStationsUI();
+    applyStationsValuesFromState();
+    renderMainUI();
+    applyShopSearchFilter();
     var cb = pendingActionAfterPrn;
     closePrnModal();
     if (typeof cb === 'function') cb();
@@ -880,6 +1240,180 @@
       openPrnModal(actionFn);
       return false;
     }
+  }
+
+  /* RENDER DYNAMIC QUICK NOTES DATALIST */
+  function renderQuickNotesDatalist() {
+    var dl = document.getElementById('noteQuickList');
+    if (!dl) return;
+    var notes = state.quickNotesList || DEFAULT_QUICK_NOTES;
+    dl.innerHTML = notes.map(function(n) {
+      return '<option value="' + escapeHtml(n) + '"></option>';
+    }).join('');
+  }
+
+  /* LIVE SEARCH FILTER BY P/N OR S/N */
+  function applyShopSearchFilter() {
+    var q = (document.getElementById('shopSearchInput').value || '').trim().toUpperCase();
+    var countPill = document.getElementById('searchMatchPill');
+    var clearBtn = document.getElementById('clearSearchBtn');
+    var matches = 0;
+
+    (state.stationOrder || DEFAULT_STATION_IDS).forEach(function(stId) {
+      var row = document.getElementById('srow-' + stId);
+      if (!row) return;
+      if (!q) {
+        row.classList.remove('hidden');
+        return;
+      }
+      var s = state.stations[stId] || {};
+      var pnMatch = (s.pn || '').toUpperCase().indexOf(q) !== -1;
+      var snMatch = (s.sn || '').toUpperCase().indexOf(q) !== -1;
+      if (pnMatch || snMatch) {
+        row.classList.remove('hidden');
+        matches++;
+      } else {
+        row.classList.add('hidden');
+      }
+    });
+
+    var mainCards = document.querySelectorAll('#mainContainer .main-card');
+    mainCards.forEach(function(card) {
+      if (!q) {
+        card.classList.remove('hidden');
+        return;
+      }
+      var id = card.getAttribute('data-main-id');
+      var m = state.mainItems[id] || {};
+      var pnMatch = (m.pn || '').toUpperCase().indexOf(q) !== -1;
+      var snMatch = (m.sn || '').toUpperCase().indexOf(q) !== -1;
+      if (pnMatch || snMatch) {
+        card.classList.remove('hidden');
+        matches++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    if (q) {
+      countPill.textContent = matches + (matches === 1 ? ' Match' : ' Matches');
+      countPill.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+    } else {
+      countPill.classList.add('hidden');
+      clearBtn.classList.add('hidden');
+    }
+  }
+
+  function clearShopSearch() {
+    document.getElementById('shopSearchInput').value = '';
+    applyShopSearchFilter();
+  }
+
+  /* MOVE BATTERY BETWEEN STATIONS (DYNAMIC STATIONS) AND MAIN */
+  function openMoveModal(sourceType, sourceId) {
+    ensurePrn(function() {
+      activeMoveSource = { type: sourceType, id: String(sourceId) };
+      var item = (sourceType === 'station') ? state.stations[sourceId] : state.mainItems[sourceId];
+      if (!item) return;
+
+      var srcLabel = (sourceType === 'station') ? ('Station ' + getStationLabel(sourceId)) : 'MAIN List';
+      var batSummary = [item.pn ? 'P/N: ' + item.pn : '', item.sn ? 'S/N: ' + item.sn : ''].filter(Boolean).join(' • ') || 'Empty Slot';
+      document.getElementById('moveModalTitle').textContent = '⇄ Move Battery from ' + srcLabel;
+      document.getElementById('moveModalDesc').innerHTML =
+        'Moving <strong>' + escapeHtml(batSummary) + '</strong>. Select destination station below:';
+
+      var grid = document.getElementById('moveDestGrid');
+      var html = '';
+      (state.stationOrder || DEFAULT_STATION_IDS).forEach(function(stId) {
+        if (sourceType === 'station' && String(sourceId) === String(stId)) return;
+        var targetSt = state.stations[stId] || {};
+        var isOccupied = !!(targetSt.pn || targetSt.sn || targetSt.st);
+        var subText = isOccupied ? (targetSt.pn || targetSt.sn || 'Occupied') : 'Empty';
+        html += '<button type="button" class="btn-dest-slot' + (isOccupied ? ' occupied' : '') + '" onclick="executeMoveBattery(\'station\',\'' + stId + '\')">';
+        html += '  <span>' + escapeHtml(getStationLabel(stId)) + '</span>';
+        html += '  <span class="slot-sub">' + escapeHtml(subText) + '</span>';
+        html += '</button>';
+      });
+
+      if (sourceType !== 'main') {
+        html += '<button type="button" class="btn-dest-slot main-dest" onclick="executeMoveBattery(\'main\',\'new\')">';
+        html += '  <span>🔋 Move to MAIN List</span>';
+        html += '  <span class="slot-sub">Transfers battery to MAIN &amp; clears ' + escapeHtml(getStationLabel(sourceId)) + '</span>';
+        html += '</button>';
+      }
+
+      grid.innerHTML = html;
+      document.getElementById('moveModal').classList.remove('hidden');
+    });
+  }
+
+  function closeMoveModal() {
+    document.getElementById('moveModal').classList.add('hidden');
+    activeMoveSource = null;
+  }
+
+  function executeMoveBattery(destType, destId) {
+    if (!activeMoveSource) return;
+    var srcType = activeMoveSource.type;
+    var srcId = activeMoveSource.id;
+    var srcItem = (srcType === 'station') ? state.stations[srcId] : state.mainItems[srcId];
+    if (!srcItem) { closeMoveModal(); return; }
+
+    var meta = getStampMeta();
+    var movedPayload = {
+      pn: srcItem.pn || '',
+      sn: srcItem.sn || '',
+      note: srcItem.note || '',
+      st: srcItem.st || '',
+      aog: !!srcItem.aog,
+      updated: meta.updated,
+      prn: meta.prn
+    };
+
+    if (destType === 'station') {
+      var targetSt = state.stations[destId] || {};
+      var isOccupied = !!(targetSt.pn || targetSt.sn || targetSt.st);
+      if (isOccupied) {
+        if (!confirm('Station ' + getStationLabel(destId) + ' already has data (' + (targetSt.pn || targetSt.sn) + '). Overwrite it?')) {
+          return;
+        }
+      }
+
+      if (movedPayload.pn && (state.stationPnList || []).indexOf(movedPayload.pn) === -1) {
+        state.stationPnList.push(movedPayload.pn);
+        renderStationsUI();
+        applyStationsValuesFromState();
+      }
+
+      state.stations[destId] = movedPayload;
+      applyStationsValuesFromState();
+      patchCloud('/turnover_v2/stations/' + destId, movedPayload);
+    } else if (destType === 'main') {
+      var newMainId = 'bat_' + Date.now();
+      state.mainItems[newMainId] = movedPayload;
+      renderMainUI();
+      patchCloud('/turnover_v2/mainItems/' + newMainId, movedPayload);
+    }
+
+    if (srcType === 'station') {
+      var emptySrc = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
+      state.stations[srcId] = emptySrc;
+      applyStationsValuesFromState();
+      patchCloud('/turnover_v2/stations/' + srcId, emptySrc);
+    } else if (srcType === 'main') {
+      delete state.mainItems[srcId];
+      renderMainUI();
+      if (!isOfflineMode) {
+        fetch(baseUrl() + '/turnover_v2/mainItems/' + srcId + '.json', { method: 'DELETE' });
+      }
+    }
+
+    updateKPIs();
+    updatePreview();
+    applyShopSearchFilter();
+    saveLocalCache();
+    closeMoveModal();
   }
 
   /* JEDDAH TIMEZONE (Asia/Riyadh UTC+3) & SUN–THU WORK WEEK CALCULATION */
@@ -976,22 +1510,42 @@
     if (changed) updatePreview();
   }
 
-  function normalizeDemandItem(d, pn) {
+  /* NORMALIZE DEMAND ARRAY */
+  function normalizeDemandItem(d, fallbackPn) {
+    var pn = (d && d.pn) ? String(d.pn).trim() : (fallbackPn || '');
     var sT = parseInt(d && d.saudiaTarget !== undefined ? d.saudiaTarget : (d && d.target ? d.target : 0), 10) || 0;
     var sD = parseInt(d && d.saudiaDone !== undefined ? d.saudiaDone : (d && d.done ? d.done : 0), 10) || 0;
     var cT = parseInt(d && d.custTarget, 10) || 0;
     var cD = parseInt(d && d.custDone, 10) || 0;
-    sD = Math.min(sT, Math.max(0, sD));
-    cD = Math.min(cT, Math.max(0, cD));
+    var scD = parseInt(d && d.scrappedDone, 10) || 0;
+
     return {
       pn: pn,
-      saudiaTarget: sT,
-      saudiaDone: sD,
-      custTarget: cT,
-      custDone: cD,
+      saudiaTarget: Math.max(0, sT),
+      saudiaDone: Math.max(0, sD),
+      custTarget: Math.max(0, cT),
+      custDone: Math.max(0, cD),
+      scrappedDone: Math.max(0, scD),
       updated: (d && d.updated) || '',
       prn: (d && d.prn) || ''
     };
+  }
+
+  function extractDemandArray(rawDemand) {
+    if (Array.isArray(rawDemand)) {
+      return rawDemand.filter(Boolean).map(function(item) {
+        return normalizeDemandItem(item, item.pn);
+      });
+    }
+    if (rawDemand && typeof rawDemand === 'object') {
+      var keys = Object.keys(rawDemand).sort(function(a, b) { return Number(a) - Number(b); });
+      return keys.map(function(k, idx) {
+        return normalizeDemandItem(rawDemand[k], DEFAULT_DEMAND_PNS[idx] || '');
+      }).filter(function(x) { return !!x.pn; });
+    }
+    return DEFAULT_DEMAND_PNS.map(function(pn) {
+      return normalizeDemandItem(null, pn);
+    });
   }
 
   function checkAndRunAutoWeekRollover(cloudData) {
@@ -1006,36 +1560,38 @@
     }
 
     if (storedWeekKey !== wkInfo.key) {
-      var totalT = 0, totalD = 0;
+      var totalT = 0, totalD = 0, totalScrap = 0;
       var itemsSnapshot = [];
-      var dMap = cloudData.demand || {};
+      var dArr = extractDemandArray(cloudData.demand);
 
-      DEMAND_PNS.forEach(function(pn, idx) {
-        var norm = normalizeDemandItem(dMap[idx], pn);
+      dArr.forEach(function(norm) {
         var itemT = norm.saudiaTarget + norm.custTarget;
         var itemD = norm.saudiaDone + norm.custDone;
-        if (itemT > 0 || itemD > 0) {
+        if (itemT > 0 || itemD > 0 || norm.scrappedDone > 0) {
           totalT += itemT;
           totalD += itemD;
+          totalScrap += norm.scrappedDone;
           itemsSnapshot.push({
-            pn: pn,
+            pn: norm.pn,
             saudiaTarget: norm.saudiaTarget,
             saudiaDone: norm.saudiaDone,
             custTarget: norm.custTarget,
-            custDone: norm.custDone
+            custDone: norm.custDone,
+            scrappedDone: norm.scrappedDone
           });
         }
       });
 
       var updatedHistory = Array.isArray(cloudData.weeklyHistory) ? cloudData.weeklyHistory.slice() : [];
       if (itemsSnapshot.length > 0) {
-        var pct = totalT > 0 ? Math.round((totalD / totalT) * 100) : 0;
-        var isCompleted = (totalT > 0 && totalD >= totalT);
+        var pct = totalT > 0 ? Math.round((totalD / totalT) * 100) : (totalD + totalScrap > 0 ? 100 : 0);
+        var isCompleted = (totalT > 0 && totalD >= totalT) || (totalT === 0 && (totalD + totalScrap) > 0);
         var autoRecord = {
           id: 'wk_auto_' + Date.now(),
           closedDate: 'Auto-Closed (Week of ' + storedWeekKey + ')',
           totalTarget: totalT,
           totalDone: totalD,
+          totalScrapped: totalScrap,
           percent: pct,
           completed: isCompleted,
           items: itemsSnapshot
@@ -1043,22 +1599,22 @@
         updatedHistory = [autoRecord].concat(updatedHistory).slice(0, 4);
       }
 
-      var resetDemandObj = {};
-      DEMAND_PNS.forEach(function(pn, idx) {
-        state.demand[idx] = normalizeDemandItem(null, pn);
-        resetDemandObj[idx] = state.demand[idx];
+      var resetDemandArr = dArr.map(function(it) {
+        return normalizeDemandItem(null, it.pn);
       });
 
       state.activeWeekKey = wkInfo.key;
       state.weeklyHistory = updatedHistory;
+      state.demand = resetDemandArr;
+      renderDemandUI();
       updateDemandUI();
       updatePreview();
-      if (isSupervisorUnlocked) renderWeeklyHistoryUI();
+      if (hasAdminPrivileges()) renderWeeklyHistoryUI();
 
       patchCloud('/turnover_v2', {
         activeWeekKey: wkInfo.key,
         weeklyHistory: updatedHistory,
-        demand: resetDemandObj
+        demand: resetDemandArr
       });
     }
   }
@@ -1070,12 +1626,13 @@
     document.getElementById('tabBtn-demand').classList.toggle('active', tab === 'demand');
   }
 
-  /* SUPERVISOR / LEAD AUTHENTICATION & ARCHIVE MODAL */
+  /* SUPERVISOR / SUPER ADMIN MODAL & PERMISSIONS */
   function openArchiveModal() {
     document.getElementById('archiveModal').classList.remove('hidden');
-    if (isSupervisorUnlocked) {
+    if (hasAdminPrivileges()) {
       document.getElementById('archiveAuthGate').classList.add('hidden');
       document.getElementById('archiveContentView').classList.remove('hidden');
+      renderSuperAdminPanels();
       renderWeeklyHistoryUI();
     } else {
       document.getElementById('archiveAuthGate').classList.remove('hidden');
@@ -1093,11 +1650,13 @@
 
   function verifyArchivePass() {
     var val = document.getElementById('archivePassInput').value.trim();
-    if (val === SUPERVISOR_PASSCODE) {
+    var validPass = state.supervisorPasscode || '12/2026';
+    if (val === validPass) {
       isSupervisorUnlocked = true;
       updateSupervisorAccessUI();
       document.getElementById('archiveAuthGate').classList.add('hidden');
       document.getElementById('archiveContentView').classList.remove('hidden');
+      renderSuperAdminPanels();
       renderWeeklyHistoryUI();
     } else {
       document.getElementById('archiveAuthErr').style.display = 'block';
@@ -1105,6 +1664,10 @@
   }
 
   function lockSupervisorSession() {
+    if (isSuperAdmin()) {
+      alert('Super Admin (HATIML) always has full privileges. Change PRN to lock.');
+      return;
+    }
     isSupervisorUnlocked = false;
     updateSupervisorAccessUI();
     closeArchiveModal();
@@ -1114,57 +1677,467 @@
     var hdrBtn = document.getElementById('adminHeaderBtn');
     var banner = document.getElementById('demandAccessBanner');
     var resetBtn = document.getElementById('resetDemandBtn');
+    var addPnBtn = document.getElementById('addDemandPnBtn');
+    var superPanel = document.getElementById('superAdminPanel');
+    var roleLbl = document.getElementById('unlockedRoleLabel');
+    var lockBtn = document.getElementById('lockSessionBtn');
+    var quickAddStBtn = document.getElementById('superQuickAddStationBtn');
 
-    if (isSupervisorUnlocked) {
-      hdrBtn.textContent = '🔓 Lead Unlocked';
-      hdrBtn.classList.add('unlocked');
-      banner.innerHTML = '<span>🔓 <strong>Supervisor / Lead Mode Active:</strong> Set <strong>Saudia</strong> &amp; <strong>Customers</strong> Targets below.</span>';
+    if (isSuperAdmin()) {
+      hdrBtn.textContent = '👑 Command Center';
+      hdrBtn.className = 'btn-admin super-mode';
+      banner.innerHTML = '<span>👑 <strong>Super Admin Active (Stealth Mode):</strong> Full control over Stations, Users, Quick Notes, P/Ns &amp; Targets without showing your name.</span>';
       resetBtn.classList.remove('hidden');
+      addPnBtn.classList.remove('hidden');
+      if (quickAddStBtn) quickAddStBtn.classList.remove('hidden');
+      if (superPanel) superPanel.classList.remove('hidden');
+      if (roleLbl) roleLbl.textContent = '👑 Super Admin Command Center (Stealth Mode Active)';
+      if (lockBtn) lockBtn.classList.add('hidden');
+    } else if (isSupervisorUnlocked) {
+      hdrBtn.textContent = '🔓 Lead Unlocked';
+      hdrBtn.className = 'btn-admin unlocked';
+      banner.innerHTML = '<span>🔓 <strong>Supervisor / Lead Mode Active:</strong> Set <strong>Saudia</strong> &amp; <strong>Customers</strong> Targets or add/remove P/Ns below.</span>';
+      resetBtn.classList.remove('hidden');
+      addPnBtn.classList.remove('hidden');
+      if (quickAddStBtn) quickAddStBtn.classList.add('hidden');
+      if (superPanel) superPanel.classList.add('hidden');
+      if (roleLbl) roleLbl.textContent = '🔓 Supervisor / Lead Mode Active';
+      if (lockBtn) lockBtn.classList.remove('hidden');
     } else {
-      hdrBtn.textContent = '👤 Supervisor / Lead';
-      hdrBtn.classList.remove('unlocked');
-      banner.innerHTML = '<span>🔒 <strong>Target Editing Locked:</strong> Supervisor/Lead sets <strong>Saudia</strong> &amp; <strong>Customers</strong> Targets. Technicians log <strong>+1 Saudia</strong> or <strong>+1 Customer</strong> when completed.</span><button type="button" class="btn-unlock-inline" onclick="openArchiveModal()">Supervisor / Lead Login</button>';
+      hdrBtn.textContent = '👤 Supervisor / Admin';
+      hdrBtn.className = 'btn-admin';
+      banner.innerHTML = '<span>🔒 <strong>Target Editing Locked:</strong> Supervisor/Admin sets Targets. Technicians can log <strong>beyond target</strong> &amp; add <strong>Scrapped</strong> units as productivity.</span><button type="button" class="btn-unlock-inline" onclick="openArchiveModal()">Supervisor / Admin Login</button>';
       resetBtn.classList.add('hidden');
+      addPnBtn.classList.add('hidden');
+      if (quickAddStBtn) quickAddStBtn.classList.add('hidden');
+      if (superPanel) superPanel.classList.add('hidden');
     }
+    renderDemandUI();
     updateDemandUI();
   }
 
+  /* SUPER ADMIN: FULL COMMAND CENTER PANELS */
+  function renderSuperAdminPanels() {
+    if (!isSuperAdmin()) return;
+
+    // 1. Stations Management
+    var stManageEl = document.getElementById('superStationManageTags');
+    stManageEl.innerHTML = (state.stationOrder || []).map(function(stId) {
+      var lbl = getStationLabel(stId);
+      return '<span class="pn-manage-pill">' + escapeHtml(lbl) +
+        ' <button type="button" style="background:rgba(2,132,199,0.2);color:#0284c7;" title="Rename Station" onclick="superRenameStation(\'' + stId + '\')">✎</button>' +
+        ' <button type="button" title="Delete Station" onclick="superDeleteStation(\'' + stId + '\')">✕</button>' +
+        '</span>';
+    }).join('');
+
+    // 2. Users & PRN Management
+    var strictChk = document.getElementById('strictPrnCheckbox');
+    if (strictChk) strictChk.checked = !!state.strictPrnMode;
+
+    var usersListEl = document.getElementById('registeredUsersList');
+    var usersObj = state.users || {};
+    var uKeys = Object.keys(usersObj).sort();
+    var uHtml = '';
+    uKeys.forEach(function(prnCode) {
+      var u = usersObj[prnCode];
+      var isRoot = prnCode === SUPER_ADMIN_PRN.toUpperCase();
+      uHtml += '<div class="user-chip-row">';
+      uHtml += '  <div><strong style="font-family:monospace;color:#0284c7;">' + escapeHtml(prnCode) + '</strong> → Display Name: <strong>' + escapeHtml(u.name || 'Technician') + '</strong>' + (isRoot ? ' <span style="color:#d97706;font-size:10px;font-weight:900;">(SUPER ADMIN)</span>' : '') + '</div>';
+      uHtml += '  <div style="display:flex;gap:5px;flex-wrap:wrap;">';
+      if (!isRoot) {
+        uHtml += '    <button type="button" class="btn-clear" style="padding:3px 8px;font-size:11px;" onclick="superEditUserPrn(\'' + prnCode + '\')">Edit PRN</button>';
+      }
+      uHtml += '    <button type="button" class="btn-clear" style="padding:3px 8px;font-size:11px;" onclick="superRenameUser(\'' + prnCode + '\')">Edit Name</button>';
+      if (!isRoot) {
+        uHtml += '    <button type="button" class="btn-del-main" onclick="superDeleteUser(\'' + prnCode + '\')">Delete</button>';
+      }
+      uHtml += '  </div>';
+      uHtml += '</div>';
+    });
+    usersListEl.innerHTML = uHtml || '<div style="font-size:12px;color:var(--text-muted);">No users registered yet.</div>';
+
+    // 3. Quick Notes Management
+    var notesManageEl = document.getElementById('superNoteManageTags');
+    notesManageEl.innerHTML = (state.quickNotesList || []).map(function(noteStr, idx) {
+      return '<span class="pn-manage-pill">' + escapeHtml(noteStr) + ' <button type="button" onclick="superDeleteQuickNote(' + idx + ')">✕</button></span>';
+    }).join('');
+
+    // 4. Dropdown Part Numbers Management
+    var stTagsEl = document.getElementById('superStationPnTags');
+    stTagsEl.innerHTML = (state.stationPnList || []).map(function(pn, idx) {
+      return '<span class="pn-manage-pill">' + escapeHtml(pn) + ' <button type="button" onclick="superRemoveDropdownPn(\'stations\',' + idx + ')">✕</button></span>';
+    }).join('');
+
+    var mainTagsEl = document.getElementById('superMainPnTags');
+    mainTagsEl.innerHTML = (state.mainPnList || []).map(function(pn, idx) {
+      return '<span class="pn-manage-pill">' + escapeHtml(pn) + ' <button type="button" onclick="superRemoveDropdownPn(\'main\',' + idx + ')">✕</button></span>';
+    }).join('');
+
+    // 5. System Titles & Passcode
+    document.getElementById('cfgReportHeaderInput').value = state.reportHeaderTitle || 'SAUDIA TECHNIC — BATTERY SHOP TURN OVER';
+    document.getElementById('cfgMainTitleInput').value = state.mainSectionTitle || 'MAIN — AIRCRAFT & EMERGENCY BATTERIES';
+    document.getElementById('cfgSupPassInput').value = state.supervisorPasscode || '12/2026';
+  }
+
+  /* STATION ADD / RENAME / DELETE BY SUPER ADMIN */
+  function getNextStationNumberId() {
+    var maxNum = 0;
+    (state.stationOrder || []).forEach(function(id) {
+      var m = String(id).match(/^(\d+)$/);
+      if (m) {
+        var n = parseInt(m[1], 10);
+        if (n > maxNum) maxNum = n;
+      }
+    });
+    return String(maxNum + 1);
+  }
+
+  function superAddStation(customLabel) {
+    if (!isSuperAdmin()) return;
+    var nextId = getNextStationNumberId();
+    var label = (customLabel && customLabel.trim()) ? customLabel.trim().toUpperCase() : ('S' + nextId);
+
+    if (!state.stationOrder) state.stationOrder = [];
+    if (!state.stationLabels) state.stationLabels = {};
+    if (!state.stations) state.stations = {};
+
+    state.stationOrder.push(nextId);
+    state.stationLabels[nextId] = label;
+    state.stations[nextId] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
+
+    renderStationsUI();
+    applyStationsValuesFromState();
+    updateKPIs();
+    updatePreview();
+    if (!document.getElementById('archiveModal').classList.contains('hidden')) {
+      renderSuperAdminPanels();
+    }
+    saveLocalCache();
+    patchCloud('/turnover_v2', {
+      stationOrder: state.stationOrder,
+      stationLabels: state.stationLabels,
+      stations: state.stations
+    });
+  }
+
+  function superAddStationFromModal() {
+    var inp = document.getElementById('newStationNameInput');
+    var val = inp.value.trim();
+    inp.value = '';
+    superAddStation(val);
+  }
+
+  function superRenameStation(stId) {
+    if (!isSuperAdmin()) return;
+    var cur = getStationLabel(stId);
+    var nextLbl = prompt('Enter new label for station ' + cur + ':', cur);
+    if (!nextLbl) return;
+    nextLbl = nextLbl.trim().toUpperCase();
+    if (!nextLbl) return;
+    state.stationLabels[stId] = nextLbl;
+    renderStationsUI();
+    applyStationsValuesFromState();
+    updatePreview();
+    renderSuperAdminPanels();
+    saveLocalCache();
+    patchCloud('/turnover_v2', { stationLabels: state.stationLabels });
+  }
+
+  function superDeleteStation(stId) {
+    if (!isSuperAdmin()) return;
+    if ((state.stationOrder || []).length <= 1) {
+      alert('At least 1 station must remain in the dashboard.');
+      return;
+    }
+    var lbl = getStationLabel(stId);
+    if (!confirm('Delete Station ' + lbl + ' permanently?')) return;
+
+    state.stationOrder = state.stationOrder.filter(function(id) { return String(id) !== String(stId); });
+    delete state.stationLabels[stId];
+    delete state.stations[stId];
+
+    renderStationsUI();
+    applyStationsValuesFromState();
+    updateKPIs();
+    updatePreview();
+    if (!document.getElementById('archiveModal').classList.contains('hidden')) {
+      renderSuperAdminPanels();
+    }
+    saveLocalCache();
+    patchCloud('/turnover_v2', {
+      stationOrder: state.stationOrder,
+      stationLabels: state.stationLabels,
+      stations: state.stations
+    });
+  }
+
+  /* QUICK NOTES ADD / DELETE BY SUPER ADMIN */
+  function superAddQuickNote() {
+    if (!isSuperAdmin()) return;
+    var inp = document.getElementById('newQuickNoteInput');
+    var val = inp.value.trim().toUpperCase();
+    if (!val) return;
+    if (!state.quickNotesList) state.quickNotesList = DEFAULT_QUICK_NOTES.slice();
+    if (state.quickNotesList.indexOf(val) === -1) {
+      state.quickNotesList.push(val);
+    }
+    inp.value = '';
+    renderQuickNotesDatalist();
+    renderSuperAdminPanels();
+    saveLocalCache();
+    patchCloud('/turnover_v2', { quickNotesList: state.quickNotesList });
+  }
+
+  function superDeleteQuickNote(idx) {
+    if (!isSuperAdmin()) return;
+    state.quickNotesList.splice(idx, 1);
+    renderQuickNotesDatalist();
+    renderSuperAdminPanels();
+    saveLocalCache();
+    patchCloud('/turnover_v2', { quickNotesList: state.quickNotesList });
+  }
+
+  /* SYSTEM TITLES & PASSCODE SAVE BY SUPER ADMIN */
+  function superSaveSystemSettings() {
+    if (!isSuperAdmin()) return;
+    var rHdr = document.getElementById('cfgReportHeaderInput').value.trim();
+    var mTitle = document.getElementById('cfgMainTitleInput').value.trim();
+    var sPass = document.getElementById('cfgSupPassInput').value.trim();
+
+    if (rHdr) state.reportHeaderTitle = rHdr;
+    if (mTitle) {
+      state.mainSectionTitle = mTitle;
+      document.getElementById('mainSectionHeader').textContent = mTitle;
+    }
+    if (sPass) state.supervisorPasscode = sPass;
+
+    updatePreview();
+    saveLocalCache();
+    patchCloud('/turnover_v2', {
+      reportHeaderTitle: state.reportHeaderTitle,
+      mainSectionTitle: state.mainSectionTitle,
+      supervisorPasscode: state.supervisorPasscode
+    });
+    alert('System settings & Supervisor passcode updated!');
+  }
+
+  /* USERS & PRN ADD / EDIT PRN / RENAME / DELETE BY SUPER ADMIN */
+  function toggleStrictPrnMode(isChecked) {
+    if (!isSuperAdmin()) return;
+    state.strictPrnMode = !!isChecked;
+    saveLocalCache();
+    patchCloud('/turnover_v2', { strictPrnMode: state.strictPrnMode });
+  }
+
+  function superAddOrUpdateUser() {
+    if (!isSuperAdmin()) return;
+    var prnVal = document.getElementById('newUserPrnInput').value.trim().toUpperCase();
+    var nameVal = document.getElementById('newUserNameInput').value.trim();
+    if (!prnVal || !nameVal) {
+      alert('Please enter both PRN and Display Name.');
+      return;
+    }
+    if (!state.users) state.users = {};
+    state.users[prnVal] = {
+      name: nameVal,
+      role: prnVal === SUPER_ADMIN_PRN.toUpperCase() ? 'super' : 'tech'
+    };
+    document.getElementById('newUserPrnInput').value = '';
+    document.getElementById('newUserNameInput').value = '';
+    updatePrnHeaderUI();
+    renderStationsUI();
+    applyStationsValuesFromState();
+    renderMainUI();
+    updateDemandUI();
+    updatePreview();
+    renderSuperAdminPanels();
+    saveLocalCache();
+    patchCloud('/turnover_v2/users/' + prnVal, state.users[prnVal]);
+  }
+
+  function superEditUserPrn(oldPrn) {
+    if (!isSuperAdmin() || oldPrn === SUPER_ADMIN_PRN.toUpperCase()) return;
+    var userObj = state.users[oldPrn];
+    if (!userObj) return;
+    var newPrn = prompt('Enter new PRN for ' + userObj.name + ':', oldPrn);
+    if (!newPrn) return;
+    newPrn = newPrn.trim().toUpperCase();
+    if (!newPrn || newPrn === oldPrn) return;
+
+    state.users[newPrn] = { name: userObj.name, role: userObj.role || 'tech' };
+    delete state.users[oldPrn];
+
+    // Migrate active references from oldPrn to newPrn
+    (state.stationOrder || []).forEach(function(stId) {
+      if (state.stations[stId] && state.stations[stId].prn === oldPrn) {
+        state.stations[stId].prn = newPrn;
+      }
+    });
+    Object.keys(state.mainItems || {}).forEach(function(mId) {
+      if (state.mainItems[mId].prn === oldPrn) {
+        state.mainItems[mId].prn = newPrn;
+      }
+    });
+    (state.demand || []).forEach(function(d) {
+      if (d.prn === oldPrn) d.prn = newPrn;
+    });
+
+    renderStationsUI();
+    applyStationsValuesFromState();
+    renderMainUI();
+    updateDemandUI();
+    updatePreview();
+    renderSuperAdminPanels();
+    saveLocalCache();
+    patchCloud('/turnover_v2', {
+      users: state.users,
+      stations: state.stations,
+      mainItems: state.mainItems,
+      demand: state.demand
+    });
+  }
+
+  function superRenameUser(prnCode) {
+    if (!isSuperAdmin()) return;
+    var currentName = (state.users[prnCode] && state.users[prnCode].name) || '';
+    var nextName = prompt('Enter new display name for PRN ' + prnCode + ':', currentName);
+    if (nextName === null) return;
+    nextName = nextName.trim();
+    if (!nextName) return;
+    state.users[prnCode].name = nextName;
+    updatePrnHeaderUI();
+    renderStationsUI();
+    applyStationsValuesFromState();
+    renderMainUI();
+    updateDemandUI();
+    updatePreview();
+    renderSuperAdminPanels();
+    saveLocalCache();
+    patchCloud('/turnover_v2/users/' + prnCode, state.users[prnCode]);
+  }
+
+  function superDeleteUser(prnCode) {
+    if (!isSuperAdmin()) return;
+    if (prnCode === SUPER_ADMIN_PRN.toUpperCase()) return;
+    if (!confirm('Delete user PRN ' + prnCode + '?')) return;
+    delete state.users[prnCode];
+    renderSuperAdminPanels();
+    saveLocalCache();
+    if (!isOfflineMode) {
+      fetch(baseUrl() + '/turnover_v2/users/' + prnCode + '.json', { method: 'DELETE' });
+    }
+  }
+
+  function superAddDropdownPn() {
+    if (!isSuperAdmin()) return;
+    var target = document.getElementById('pnListTargetSelect').value;
+    var newPn = document.getElementById('newDropdownPnInput').value.trim().toUpperCase();
+    if (!newPn) return;
+
+    if (target === 'stations') {
+      if (state.stationPnList.indexOf(newPn) === -1) state.stationPnList.push(newPn);
+      renderStationsUI();
+      applyStationsValuesFromState();
+      patchCloud('/turnover_v2', { stationPnList: state.stationPnList });
+    } else {
+      if (state.mainPnList.indexOf(newPn) === -1) state.mainPnList.push(newPn);
+      renderMainUI();
+      patchCloud('/turnover_v2', { mainPnList: state.mainPnList });
+    }
+    document.getElementById('newDropdownPnInput').value = '';
+    renderSuperAdminPanels();
+    saveLocalCache();
+  }
+
+  function superRemoveDropdownPn(target, idx) {
+    if (!isSuperAdmin()) return;
+    if (target === 'stations') {
+      state.stationPnList.splice(idx, 1);
+      renderStationsUI();
+      applyStationsValuesFromState();
+      patchCloud('/turnover_v2', { stationPnList: state.stationPnList });
+    } else {
+      state.mainPnList.splice(idx, 1);
+      renderMainUI();
+      patchCloud('/turnover_v2', { mainPnList: state.mainPnList });
+    }
+    renderSuperAdminPanels();
+    saveLocalCache();
+  }
+
+  /* ADD / DELETE PART NUMBERS IN WEEKLY DEMAND (ADMIN / SUPER ADMIN) */
+  function superAddDemandPn() {
+    if (!hasAdminPrivileges()) return;
+    var newPn = prompt('Enter new Part Number (P/N) to add to Weekly Demand:');
+    if (!newPn) return;
+    newPn = newPn.trim().toUpperCase();
+    if (!newPn) return;
+
+    var exists = state.demand.some(function(it) { return it.pn.toUpperCase() === newPn; });
+    if (exists) {
+      alert('Part Number ' + newPn + ' is already in Weekly Demand.');
+      return;
+    }
+
+    state.demand.push(normalizeDemandItem(null, newPn));
+    renderDemandUI();
+    updateDemandUI();
+    updatePreview();
+    saveLocalCache();
+    patchCloud('/turnover_v2', { demand: state.demand });
+  }
+
+  function superDeleteDemandPn(idx) {
+    if (!hasAdminPrivileges()) return;
+    var item = state.demand[idx];
+    if (!item) return;
+    if (!confirm('Remove ' + item.pn + ' from Weekly Demand list?')) return;
+    state.demand.splice(idx, 1);
+    renderDemandUI();
+    updateDemandUI();
+    updatePreview();
+    saveLocalCache();
+    patchCloud('/turnover_v2', { demand: state.demand });
+  }
+
   function archiveCurrentWeek() {
-    if (!isSupervisorUnlocked) return;
-    var totalT = 0, totalD = 0;
+    if (!hasAdminPrivileges()) return;
+    var totalT = 0, totalD = 0, totalScrap = 0;
     var itemsSnapshot = [];
-    DEMAND_PNS.forEach(function(pn, idx) {
-      var it = state.demand[idx];
+    state.demand.forEach(function(it) {
       var itemT = it.saudiaTarget + it.custTarget;
       var itemD = it.saudiaDone + it.custDone;
-      if (itemT > 0 || itemD > 0) {
+      if (itemT > 0 || itemD > 0 || it.scrappedDone > 0) {
         totalT += itemT;
         totalD += itemD;
+        totalScrap += it.scrappedDone;
         itemsSnapshot.push({
-          pn: pn,
+          pn: it.pn,
           saudiaTarget: it.saudiaTarget,
           saudiaDone: it.saudiaDone,
           custTarget: it.custTarget,
-          custDone: it.custDone
+          custDone: it.custDone,
+          scrappedDone: it.scrappedDone
         });
       }
     });
 
     if (itemsSnapshot.length === 0) {
-      alert('No Weekly Demand targets are set for this week yet.');
+      alert('No Weekly Demand or Scrapped activity recorded for this week yet.');
       return;
     }
 
-    if (!confirm('Save this week to the 4-week archive and reset current Weekly Demand counters to 0?')) return;
+    if (!confirm('Save this week to the 4-week archive and reset current Weekly Demand & Scrapped counters to 0?')) return;
 
-    var pct = totalT > 0 ? Math.round((totalD / totalT) * 100) : 0;
-    var isCompleted = (totalT > 0 && totalD >= totalT);
-    var byPrn = userPrn ? ' by PRN ' + userPrn : '';
+    var pct = totalT > 0 ? Math.round((totalD / totalT) * 100) : (totalD + totalScrap > 0 ? 100 : 0);
+    var isCompleted = (totalT > 0 && totalD >= totalT) || (totalT === 0 && (totalD + totalScrap) > 0);
+    var whoName = (!isSuperAdmin() && userPrn) ? ' by ' + getUserDisplayName(userPrn) : '';
     var record = {
       id: 'wk_' + Date.now(),
-      closedDate: currentDateStr + ' (' + getJeddahTimestamp() + byPrn + ')',
+      closedDate: currentDateStr + ' (' + getJeddahTimestamp() + whoName + ')',
       totalTarget: totalT,
       totalDone: totalD,
+      totalScrapped: totalScrap,
       percent: pct,
       completed: isCompleted,
       items: itemsSnapshot
@@ -1173,22 +2146,21 @@
     var updatedHistory = [record].concat(state.weeklyHistory || []).slice(0, 4);
     state.weeklyHistory = updatedHistory;
 
-    var resetDemandObj = {};
-    DEMAND_PNS.forEach(function(pn, idx) {
-      state.demand[idx] = normalizeDemandItem(null, pn);
-      resetDemandObj[idx] = state.demand[idx];
+    state.demand = state.demand.map(function(it) {
+      return normalizeDemandItem(null, it.pn);
     });
 
+    renderDemandUI();
     updateDemandUI();
     updatePreview();
     renderWeeklyHistoryUI();
     saveLocalCache();
-    patchCloud('/turnover_v2', { weeklyHistory: updatedHistory, demand: resetDemandObj });
+    patchCloud('/turnover_v2', { weeklyHistory: updatedHistory, demand: state.demand });
   }
 
   /* EXPORT ARCHIVE TO CSV / EXCEL */
   function exportArchiveToCSV() {
-    if (!isSupervisorUnlocked) return;
+    if (!hasAdminPrivileges()) return;
     var list = state.weeklyHistory || [];
     if (list.length === 0) {
       alert('No archived weeks available to export yet.');
@@ -1206,8 +2178,10 @@
       'Saudia Done',
       'Customers Target',
       'Customers Done',
-      'Total Target',
-      'Total Done',
+      'Scrapped (Productivity)',
+      'Total Demand Target',
+      'Total Demand Done',
+      'Total Output (Incl. Scrapped)',
       'Remaining'
     ].join(','));
 
@@ -1219,8 +2193,10 @@
         var sD = it.saudiaDone !== undefined ? it.saudiaDone : (it.done || 0);
         var cT = it.custTarget || 0;
         var cD = it.custDone || 0;
+        var scD = it.scrappedDone || 0;
         var totT = sT + cT;
         var totD = sD + cD;
+        var totalOutput = totD + scD;
         var rem = Math.max(0, totT - totD);
 
         csvRows.push([
@@ -1233,8 +2209,10 @@
           sD,
           cT,
           cD,
+          scD,
           totT,
           totD,
+          totalOutput,
           rem
         ].join(','));
       });
@@ -1254,19 +2232,22 @@
   }
 
   function factoryCleanAll() {
-    if (!isSupervisorUnlocked) return;
-    if (!confirm('Clean ALL stations (S1–S10), MAIN items, and Notes back to empty default state?')) return;
+    if (!hasAdminPrivileges()) return;
+    if (!confirm('Clean ALL stations, MAIN items, and Notes back to empty default state?')) return;
     var emptyStations = {};
-    for (var i = 1; i <= 10; i++) {
-      document.getElementById('pn-' + i).value = '';
-      document.getElementById('sn-' + i).value = '';
-      document.getElementById('note-' + i).value = '';
-      applyStatusUI(i, '');
-      applyAogUI(i, false);
-      state.stations[i] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
-      updateTimestampTag('ts-' + i, '', '');
-      emptyStations[i] = state.stations[i];
-    }
+    (state.stationOrder || DEFAULT_STATION_IDS).forEach(function(stId) {
+      var pnEl = document.getElementById('pn-' + stId);
+      var snEl = document.getElementById('sn-' + stId);
+      var ntEl = document.getElementById('note-' + stId);
+      if (pnEl) pnEl.value = '';
+      if (snEl) snEl.value = '';
+      if (ntEl) ntEl.value = '';
+      applyStatusUI(stId, '');
+      applyAogUI(stId, false);
+      state.stations[stId] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
+      updateTimestampTag('ts-' + stId, '', '');
+      emptyStations[stId] = state.stations[stId];
+    });
     state.mainItems = {};
     renderMainUI();
     document.getElementById('notesInput').value = '1- ';
@@ -1281,21 +2262,12 @@
     }
 
     isWriting = true;
-    fetch(baseUrl() + '/turnover_v2.json', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        activeWeekKey: currentWorkWeekKey,
-        notes: '1- ',
-        stations: emptyStations,
-        mainItems: {},
-        demand: state.demand,
-        weeklyHistory: state.weeklyHistory || []
-      })
-    }).then(function() {
-      setTimeout(function() { isWriting = false; }, 350);
-      alert('All test entries cleared! Dashboard is in clean default state.');
-    }).catch(function() { isWriting = false; });
+    patchCloud('/turnover_v2', {
+      notes: '1- ',
+      stations: emptyStations,
+      mainItems: {}
+    });
+    alert('All shift entries cleared! Dashboard is in clean default state.');
   }
 
   function renderWeeklyHistoryUI() {
@@ -1311,19 +2283,21 @@
       var statusCls = rec.completed ? 'full-done' : 'partial-done';
       var pillCls = rec.completed ? 'ok' : 'warn';
       var pillText = rec.completed ? 'Completed ✅ (' + rec.percent + '%)' : 'Incomplete ⚠️ (' + rec.percent + '%)';
+      var scrapSummary = (rec.totalScrapped && rec.totalScrapped > 0) ? ' | Scrapped: <strong>' + rec.totalScrapped + '</strong>' : '';
 
       html += '<div class="week-record ' + statusCls + '">';
       html += '  <div class="week-rec-top">';
       html += '    <span class="week-rec-title">Week #' + (index + 1) + ' — ' + escapeHtml(rec.closedDate) + '</span>';
       html += '    <span class="week-status-pill ' + pillCls + '">' + pillText + '</span>';
       html += '  </div>';
-      html += '  <div style="font-size:12px;color:var(--text-secondary);">Total Completed: <strong style="color:var(--text-primary);">' + rec.totalDone + ' / ' + rec.totalTarget + '</strong> Batteries</div>';
+      html += '  <div style="font-size:12px;color:var(--text-secondary);">Total Demand Completed: <strong style="color:var(--text-primary);">' + rec.totalDone + ' / ' + rec.totalTarget + '</strong> Batteries' + scrapSummary + '</div>';
       html += '  <div class="week-pn-tags">';
       (rec.items || []).forEach(function(it) {
-        if (it.saudiaTarget !== undefined || it.custTarget !== undefined) {
+        if (it.saudiaTarget !== undefined || it.custTarget !== undefined || it.scrappedDone !== undefined) {
           var sub = [];
-          if ((it.saudiaTarget || 0) > 0) sub.push('Saudia ' + (it.saudiaDone || 0) + '/' + it.saudiaTarget);
-          if ((it.custTarget || 0) > 0) sub.push('Cust ' + (it.custDone || 0) + '/' + it.custTarget);
+          if ((it.saudiaTarget || 0) > 0 || (it.saudiaDone || 0) > 0) sub.push('Saudia ' + (it.saudiaDone || 0) + '/' + (it.saudiaTarget || 0));
+          if ((it.custTarget || 0) > 0 || (it.custDone || 0) > 0) sub.push('Cust ' + (it.custDone || 0) + '/' + (it.custTarget || 0));
+          if ((it.scrappedDone || 0) > 0) sub.push('Scrap: ' + it.scrappedDone);
           html += '<span class="week-pn-tag">' + escapeHtml(it.pn) + ' [' + sub.join(' | ') + ']</span>';
         } else {
           var rem = Math.max(0, (it.target || 0) - (it.done || 0));
@@ -1337,58 +2311,119 @@
     container.innerHTML = html;
   }
 
-  /* RENDER STATIONS S1-S10 WITH CLEAN SELECT DROPDOWN & AOG TOGGLE */
+  /* RENDER STATIONS DYNAMICALLY WITH MOVE BUTTON, AUTO STATUS COLOR & SUPER ADMIN DELETE */
   function renderStationsUI() {
     var container = document.getElementById('stationsContainer');
+    var pns = state.stationPnList || DEFAULT_STATION_PNS;
+    var order = state.stationOrder || DEFAULT_STATION_IDS;
+    var showClearBtn = hasAdminPrivileges();
+    var showDelStationBtn = isSuperAdmin() && order.length > 1;
+
+    var hdrSpan = document.getElementById('stationsSectionHeader');
+    if (hdrSpan && order.length > 0) {
+      hdrSpan.textContent = 'Charging Stations (' + getStationLabel(order[0]) + ' – ' + getStationLabel(order[order.length - 1]) + ')';
+    }
+
     var html = '';
-    for (var i = 1; i <= 10; i++) {
-      html += '<div class="station-row" id="srow-' + i + '">';
+    order.forEach(function(stId) {
+      var lbl = getStationLabel(stId);
+      html += '<div class="station-row" id="srow-' + stId + '">';
       html += '  <div class="station-header">';
       html += '    <div class="station-left-tags">';
-      html += '      <span class="station-badge">S' + i + '</span>';
-      html += '      <button type="button" class="btn-aog" id="aog-' + i + '" onclick="toggleStationAog(' + i + ')">🚨 AOG</button>';
+      html += '      <span class="station-badge">' + escapeHtml(lbl) + '</span>';
+      html += '      <button type="button" class="btn-aog" id="aog-' + stId + '" onclick="toggleStationAog(\'' + stId + '\')">🚨 AOG</button>';
+      html += '      <button type="button" class="btn-move" title="Move battery to another station" onclick="openMoveModal(\'station\',\'' + stId + '\')">⇄ Move</button>';
       html += '    </div>';
-      html += '    <span class="timestamp-tag" id="ts-' + i + '">Not updated</span>';
+      html += '    <div style="display:flex;align-items:center;gap:5px;">';
+      html += '      <span class="timestamp-tag" id="ts-' + stId + '">Not updated</span>';
+      if (showClearBtn) {
+        html += '      <button type="button" class="btn-clear" style="padding:3px 7px;font-size:10.5px;" title="Clear Station ' + escapeHtml(lbl) + '" onclick="clearSingleStation(\'' + stId + '\')">Clear</button>';
+      }
+      if (showDelStationBtn) {
+        html += '      <button type="button" class="btn-del-main" title="Delete Station ' + escapeHtml(lbl) + '" onclick="superDeleteStation(\'' + stId + '\')">✕</button>';
+      }
+      html += '    </div>';
       html += '  </div>';
       html += '  <div class="inputs-grid-3">';
-      html += '    <select class="station-input" id="pn-' + i + '" onfocus="checkPrnOnFocus(this)" onchange="onStationField(' + i + ')">';
+      html += '    <select class="station-input" id="pn-' + stId + '" onfocus="checkPrnOnFocus(this)" onchange="onStationField(\'' + stId + '\')">';
       html += '      <option value="">Select P/N...</option>';
-      STATION_ALLOWED_PNS.forEach(function(pnOpt) {
-        html += '      <option value="' + pnOpt + '">' + pnOpt + '</option>';
+      pns.forEach(function(pnOpt) {
+        html += '      <option value="' + escapeHtml(pnOpt) + '">' + escapeHtml(pnOpt) + '</option>';
       });
       html += '    </select>';
-      html += '    <input type="text" class="station-input" id="sn-' + i + '" placeholder="S/N..." onfocus="checkPrnOnFocus(this)" oninput="onStationField(' + i + ')" />';
-      html += '    <input type="text" list="noteQuickList" class="station-input note-field note-col" id="note-' + i + '" placeholder="Note (2-STEPS)..." onfocus="checkPrnOnFocus(this)" oninput="onStationField(' + i + ')" />';
+      html += '    <input type="text" class="station-input" id="sn-' + stId + '" placeholder="S/N..." onfocus="checkPrnOnFocus(this)" oninput="onStationField(\'' + stId + '\')" />';
+      html += '    <input type="text" list="noteQuickList" class="station-input note-field note-col" id="note-' + stId + '" placeholder="Select or type note..." onfocus="checkPrnOnFocus(this)" oninput="onStationField(\'' + stId + '\')" />';
       html += '  </div>';
       html += '  <div class="pills-4">';
       STATUS_LIST.forEach(function(st) {
-        html += '<button type="button" class="pill" id="p-' + i + '-' + st.key + '" onclick="toggleStatus(' + i + ',\'' + st.label + '\')">' + st.label + '</button>';
+        html += '<button type="button" class="pill" id="p-' + stId + '-' + st.key + '" onclick="toggleStatus(\'' + stId + '\',\'' + st.label + '\')">' + st.label + '</button>';
       });
       html += '  </div>';
       html += '</div>';
-    }
+    });
     container.innerHTML = html;
   }
 
-  function applyAogUI(num, isAog) {
-    state.stations[num].aog = !!isAog;
-    var row = document.getElementById('srow-' + num);
-    var btn = document.getElementById('aog-' + num);
+  function applyStationsValuesFromState() {
+    (state.stationOrder || DEFAULT_STATION_IDS).forEach(function(stId) {
+      var s = state.stations[stId] || {};
+      var pnEl = document.getElementById('pn-' + stId);
+      var snEl = document.getElementById('sn-' + stId);
+      var ntEl = document.getElementById('note-' + stId);
+      if (pnEl) {
+        if (s.pn && (state.stationPnList || []).indexOf(s.pn) === -1) {
+          var opt = document.createElement('option');
+          opt.value = s.pn;
+          opt.textContent = s.pn;
+          pnEl.appendChild(opt);
+        }
+        pnEl.value = s.pn || '';
+      }
+      if (snEl) snEl.value = s.sn || '';
+      if (ntEl) ntEl.value = s.note || '';
+      applyStatusUI(stId, s.st || '');
+      applyAogUI(stId, !!s.aog);
+      updateTimestampTag('ts-' + stId, s.updated || '', s.prn || '');
+    });
+  }
+
+  function clearSingleStation(stId) {
+    if (!hasAdminPrivileges()) return;
+    if (!confirm('Clear all data in Station ' + getStationLabel(stId) + '?')) return;
+    document.getElementById('pn-' + stId).value = '';
+    document.getElementById('sn-' + stId).value = '';
+    document.getElementById('note-' + stId).value = '';
+    applyStatusUI(stId, '');
+    applyAogUI(stId, false);
+    state.stations[stId] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
+    updateTimestampTag('ts-' + stId, '', '');
+    updateKPIs();
+    updatePreview();
+    applyShopSearchFilter();
+    saveLocalCache();
+    patchCloud('/turnover_v2/stations/' + stId, state.stations[stId]);
+  }
+
+  function applyAogUI(stId, isAog) {
+    if (!state.stations[stId]) state.stations[stId] = {};
+    state.stations[stId].aog = !!isAog;
+    var row = document.getElementById('srow-' + stId);
+    var btn = document.getElementById('aog-' + stId);
     if (row) row.classList.toggle('is-aog', !!isAog);
     if (btn) btn.classList.toggle('active', !!isAog);
   }
 
-  function toggleStationAog(num) {
+  function toggleStationAog(stId) {
     ensurePrn(function() {
-      var next = !state.stations[num].aog;
-      var ts = getJeddahTimestamp();
-      applyAogUI(num, next);
-      state.stations[num].updated = ts;
-      state.stations[num].prn = userPrn;
-      updateTimestampTag('ts-' + num, ts, userPrn);
+      var next = !state.stations[stId].aog;
+      var meta = getStampMeta();
+      applyAogUI(stId, next);
+      state.stations[stId].updated = meta.updated;
+      state.stations[stId].prn = meta.prn;
+      updateTimestampTag('ts-' + stId, meta.updated, meta.prn);
       updatePreview();
       saveLocalCache();
-      patchCloud('/turnover_v2/stations/' + num, { aog: next, updated: ts, prn: userPrn });
+      patchCloud('/turnover_v2/stations/' + stId, { aog: next, updated: meta.updated, prn: meta.prn });
     });
   }
 
@@ -1405,10 +2440,20 @@
     }
   }
 
-  /* RENDER UNIFIED MAIN BATTERY LIST WITH AOG TOGGLE */
+  /* HELPER FOR STATUS ROW COLOR CLASS */
+  function getStatusRowClass(stLabel) {
+    if (stLabel === 'Charging ⚡') return 'row-charging';
+    if (stLabel === 'Serviceable ✅') return 'row-serviceable';
+    if (stLabel === 'Hold ⚠️') return 'row-hold';
+    if (stLabel === 'Empty ⚪') return 'row-empty';
+    return '';
+  }
+
+  /* RENDER UNIFIED MAIN BATTERY LIST WITH MOVE BUTTON & AUTO STATUS COLORING */
   function renderMainUI() {
     var container = document.getElementById('mainContainer');
     var keys = Object.keys(state.mainItems || {}).sort();
+    var mainPns = state.mainPnList || DEFAULT_MAIN_PNS;
 
     if (keys.length === 0) {
       container.innerHTML = '<div class="empty-main-msg">No batteries added in MAIN list yet. Tap <strong>+ Add Battery</strong> to add a battery.</div>';
@@ -1419,12 +2464,14 @@
     keys.forEach(function(id, idx) {
       var item = state.mainItems[id];
       var isAog = !!item.aog;
+      var stRowCls = getStatusRowClass(item.st);
       var tsText = formatMetaTag(item.updated, item.prn);
-      html += '<div class="main-card' + (isAog ? ' is-aog' : '') + '">';
+      html += '<div class="main-card' + (stRowCls ? ' ' + stRowCls : '') + (isAog ? ' is-aog' : '') + '" data-main-id="' + id + '">';
       html += '  <div class="main-card-top">';
       html += '    <div class="station-left-tags">';
       html += '      <span class="main-item-badge">BAT #' + (idx + 1) + '</span>';
       html += '      <button type="button" class="btn-aog' + (isAog ? ' active' : '') + '" onclick="toggleMainAog(\'' + id + '\')">🚨 AOG</button>';
+      html += '      <button type="button" class="btn-move" title="Move battery to Charging Station" onclick="openMoveModal(\'main\',\'' + id + '\')">⇄ Move</button>';
       html += '    </div>';
       html += '    <div style="display:flex;align-items:center;gap:6px;">';
       html += '      <span class="timestamp-tag ' + (item.updated ? 'fresh' : '') + '">' + tsText + '</span>';
@@ -1434,16 +2481,16 @@
       html += '  <div class="inputs-grid-3">';
       html += '    <select class="station-input" id="m-pn-' + id + '" onfocus="checkPrnOnFocus(this)" onchange="onMainSelectPn(\'' + id + '\',this.value)">';
       html += '      <option value="">Select P/N...</option>';
-      MAIN_ALLOWED_PNS.forEach(function(pnOpt) {
+      mainPns.forEach(function(pnOpt) {
         var sel = (item.pn === pnOpt) ? ' selected' : '';
-        html += '      <option value="' + pnOpt + '"' + sel + '>' + pnOpt + '</option>';
+        html += '      <option value="' + escapeHtml(pnOpt) + '"' + sel + '>' + escapeHtml(pnOpt) + '</option>';
       });
-      if (item.pn && MAIN_ALLOWED_PNS.indexOf(item.pn) === -1) {
+      if (item.pn && mainPns.indexOf(item.pn) === -1) {
         html += '      <option value="' + escapeHtml(item.pn) + '" selected>' + escapeHtml(item.pn) + '</option>';
       }
       html += '    </select>';
       html += '    <input type="text" class="station-input" id="m-sn-' + id + '" value="' + escapeHtml(item.sn || '') + '" placeholder="S/N..." onfocus="checkPrnOnFocus(this)" oninput="onMainText(\'' + id + '\',\'sn\',this.value)" />';
-      html += '    <input type="text" list="noteQuickList" class="station-input note-field note-col" id="m-note-' + id + '" value="' + escapeHtml(item.note || '') + '" placeholder="Note (2-STEPS)..." onfocus="checkPrnOnFocus(this)" oninput="onMainText(\'' + id + '\',\'note\',this.value)" />';
+      html += '    <input type="text" list="noteQuickList" class="station-input note-field note-col" id="m-note-' + id + '" value="' + escapeHtml(item.note || '') + '" placeholder="Select or type note..." onfocus="checkPrnOnFocus(this)" oninput="onMainText(\'' + id + '\',\'note\',this.value)" />';
       html += '  </div>';
       html += '  <div class="pills-4">';
       STATUS_LIST.forEach(function(st) {
@@ -1454,22 +2501,25 @@
       html += '</div>';
     });
     container.innerHTML = html;
+    applyShopSearchFilter();
   }
 
   function escapeHtml(str) {
     return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  /* FORMAT NAME-ONLY METADATA (HIDES SUPER ADMIN COMPLETELY) */
   function formatMetaTag(ts, prn) {
     if (!ts) return 'Not updated';
-    return (prn ? 'PRN ' + prn + ' • ' : '') + ts;
+    var nameOnly = getUserDisplayName(prn);
+    return (nameOnly ? nameOnly + ' • ' : '') + ts;
   }
 
   function addMainEntry() {
     ensurePrn(function() {
       var id = 'bat_' + Date.now();
-      var ts = getJeddahTimestamp();
-      var newObj = { pn: '', sn: '', note: '', st: '', aog: false, updated: ts, prn: userPrn };
+      var meta = getStampMeta();
+      var newObj = { pn: '', sn: '', note: '', st: '', aog: false, updated: meta.updated, prn: meta.prn };
       state.mainItems[id] = newObj;
       renderMainUI();
       updateKPIs();
@@ -1483,14 +2533,14 @@
     ensurePrn(function() {
       if (!state.mainItems[id]) return;
       var next = !state.mainItems[id].aog;
-      var ts = getJeddahTimestamp();
+      var meta = getStampMeta();
       state.mainItems[id].aog = next;
-      state.mainItems[id].updated = ts;
-      state.mainItems[id].prn = userPrn;
+      state.mainItems[id].updated = meta.updated;
+      state.mainItems[id].prn = meta.prn;
       renderMainUI();
       updatePreview();
       saveLocalCache();
-      patchCloud('/turnover_v2/mainItems/' + id, { aog: next, updated: ts, prn: userPrn });
+      patchCloud('/turnover_v2/mainItems/' + id, { aog: next, updated: meta.updated, prn: meta.prn });
     });
   }
 
@@ -1513,32 +2563,32 @@
   function onMainSelectPn(id, val) {
     ensurePrn(function() {
       if (!state.mainItems[id]) return;
-      var ts = getJeddahTimestamp();
+      var meta = getStampMeta();
       state.mainItems[id].pn = val;
-      state.mainItems[id].updated = ts;
-      state.mainItems[id].prn = userPrn;
+      state.mainItems[id].updated = meta.updated;
+      state.mainItems[id].prn = meta.prn;
       renderMainUI();
       updatePreview();
       saveLocalCache();
-      patchCloud('/turnover_v2/mainItems/' + id, { pn: val, updated: ts, prn: userPrn });
+      patchCloud('/turnover_v2/mainItems/' + id, { pn: val, updated: meta.updated, prn: meta.prn });
     });
   }
 
   function onMainText(id, field, val) {
     if (!userPrn || !isReadyToInteract) return;
     if (!state.mainItems[id]) return;
-    var ts = getJeddahTimestamp();
+    var meta = getStampMeta();
     state.mainItems[id][field] = val;
-    state.mainItems[id].updated = ts;
-    state.mainItems[id].prn = userPrn;
+    state.mainItems[id].updated = meta.updated;
+    state.mainItems[id].prn = meta.prn;
     updatePreview();
     saveLocalCache();
     clearTimeout(timers['m_' + id + '_' + field]);
     timers['m_' + id + '_' + field] = setTimeout(function() {
       var payload = {};
       payload[field] = val;
-      payload.updated = ts;
-      payload.prn = userPrn;
+      payload.updated = meta.updated;
+      payload.prn = meta.prn;
       patchCloud('/turnover_v2/mainItems/' + id, payload);
     }, 300);
   }
@@ -1548,15 +2598,15 @@
       if (!state.mainItems[id]) return;
       var prev = state.mainItems[id].st;
       var next = (prev === label) ? '' : label;
-      var ts = getJeddahTimestamp();
+      var meta = getStampMeta();
       state.mainItems[id].st = next;
-      state.mainItems[id].updated = ts;
-      state.mainItems[id].prn = userPrn;
+      state.mainItems[id].updated = meta.updated;
+      state.mainItems[id].prn = meta.prn;
       renderMainUI();
       updateKPIs();
       updatePreview();
       saveLocalCache();
-      patchCloud('/turnover_v2/mainItems/' + id, { st: next, updated: ts, prn: userPrn });
+      patchCloud('/turnover_v2/mainItems/' + id, { st: next, updated: meta.updated, prn: meta.prn });
 
       if (next === 'Serviceable ✅' && prev !== 'Serviceable ✅') {
         autoIncrementDemandByPn(state.mainItems[id].pn);
@@ -1613,20 +2663,25 @@
     }, 300);
   }
 
-  /* RENDER DEMAND WITH SAUDIA BATTERIES & CUSTOMERS BATTERIES */
+  /* RENDER DEMAND WITH SAUDIA, CUSTOMERS, SCRAPPED & ADMIN DELETE P/N */
   function renderDemandUI() {
     var container = document.getElementById('demandContainer');
+    var showDel = hasAdminPrivileges();
     var html = '';
-    DEMAND_PNS.forEach(function(pn, idx) {
+    (state.demand || []).forEach(function(item, idx) {
+      var pn = item.pn;
       html += '<div class="demand-item" id="d-item-' + idx + '">';
       html += '  <div class="demand-top">';
       html += '    <div class="demand-pn-wrap">';
       html += '      <span class="demand-sq">' + (idx + 1) + '</span>';
-      html += '      <span class="demand-pn">' + pn + '</span>';
+      html += '      <span class="demand-pn">' + escapeHtml(pn) + '</span>';
       html += '    </div>';
       html += '    <div style="display:flex;align-items:center;gap:6px;">';
       html += '      <span class="timestamp-tag" id="d-ts-' + idx + '">—</span>';
       html += '      <span class="demand-rem-badge none" id="d-rem-' + idx + '">Not Demanded</span>';
+      if (showDel) {
+        html += '      <button type="button" class="btn-del-main" title="Delete ' + escapeHtml(pn) + '" onclick="superDeleteDemandPn(' + idx + ')">✕</button>';
+      }
       html += '    </div>';
       html += '  </div>';
 
@@ -1641,11 +2696,11 @@
       html += '    </div>';
       html += '    <div class="stepper-group">';
       html += '      <span class="stepper-label">Done:</span>';
-      html += '      <button type="button" class="btn-step" id="btn-sd-minus-' + idx + '" onclick="changeDemand(' + idx + ',\'saudiaDone\',-1)" disabled>−</button>';
+      html += '      <button type="button" class="btn-step" id="btn-sd-minus-' + idx + '" onclick="changeDemand(' + idx + ',\'saudiaDone\',-1)">−</button>';
       html += '      <span class="step-val" id="d-sd-' + idx + '">0</span>';
-      html += '      <button type="button" class="btn-step" id="btn-sd-plus-' + idx + '" onclick="changeDemand(' + idx + ',\'saudiaDone\',1)" disabled>+</button>';
+      html += '      <button type="button" class="btn-step" id="btn-sd-plus-' + idx + '" onclick="changeDemand(' + idx + ',\'saudiaDone\',1)">+</button>';
       html += '    </div>';
-      html += '    <button type="button" class="btn-complete-one" id="btn-sd-one-' + idx + '" onclick="changeDemand(' + idx + ',\'saudiaDone\',1)" disabled>+1 Saudia</button>';
+      html += '    <button type="button" class="btn-complete-one" id="btn-sd-one-' + idx + '" onclick="changeDemand(' + idx + ',\'saudiaDone\',1)">+1 Saudia</button>';
       html += '  </div>';
 
       // Row 2: CUSTOMERS BATTERIES
@@ -1659,11 +2714,23 @@
       html += '    </div>';
       html += '    <div class="stepper-group">';
       html += '      <span class="stepper-label">Done:</span>';
-      html += '      <button type="button" class="btn-step" id="btn-cd-minus-' + idx + '" onclick="changeDemand(' + idx + ',\'custDone\',-1)" disabled>−</button>';
+      html += '      <button type="button" class="btn-step" id="btn-cd-minus-' + idx + '" onclick="changeDemand(' + idx + ',\'custDone\',-1)">−</button>';
       html += '      <span class="step-val" id="d-cd-' + idx + '">0</span>';
-      html += '      <button type="button" class="btn-step" id="btn-cd-plus-' + idx + '" onclick="changeDemand(' + idx + ',\'custDone\',1)" disabled>+</button>';
+      html += '      <button type="button" class="btn-step" id="btn-cd-plus-' + idx + '" onclick="changeDemand(' + idx + ',\'custDone\',1)">+</button>';
       html += '    </div>';
-      html += '    <button type="button" class="btn-complete-one cust-btn" id="btn-cd-one-' + idx + '" onclick="changeDemand(' + idx + ',\'custDone\',1)" disabled>+1 Customer</button>';
+      html += '    <button type="button" class="btn-complete-one cust-btn" id="btn-cd-one-' + idx + '" onclick="changeDemand(' + idx + ',\'custDone\',1)">+1 Customer</button>';
+      html += '  </div>';
+
+      // Row 3: SCRAPPED BATTERIES
+      html += '  <div class="demand-cat-row scrap-row">';
+      html += '    <span class="cat-tag scrap">🗑️ Scrapped</span>';
+      html += '    <div class="stepper-group">';
+      html += '      <span class="stepper-label">Done:</span>';
+      html += '      <button type="button" class="btn-step" id="btn-scd-minus-' + idx + '" onclick="changeDemand(' + idx + ',\'scrappedDone\',-1)">−</button>';
+      html += '      <span class="step-val" id="d-scd-' + idx + '">0</span>';
+      html += '      <button type="button" class="btn-step" id="btn-scd-plus-' + idx + '" onclick="changeDemand(' + idx + ',\'scrappedDone\',1)">+</button>';
+      html += '    </div>';
+      html += '    <button type="button" class="btn-complete-one scrap-btn" id="btn-scd-one-' + idx + '" onclick="changeDemand(' + idx + ',\'scrappedDone\',1)">+1 Scrap</button>';
       html += '  </div>';
 
       html += '</div>';
@@ -1671,15 +2738,26 @@
     container.innerHTML = html;
   }
 
-  function applyStatusUI(num, label) {
+  function applyStatusUI(stId, label) {
     STATUS_LIST.forEach(function(st) {
-      document.getElementById('p-' + num + '-' + st.key).className = 'pill';
+      var pEl = document.getElementById('p-' + stId + '-' + st.key);
+      if (pEl) pEl.className = 'pill';
     });
-    state.stations[num].st = label || '';
+    if (!state.stations[stId]) state.stations[stId] = {};
+    state.stations[stId].st = label || '';
+
+    var rowEl = document.getElementById('srow-' + stId);
+    if (rowEl) {
+      rowEl.classList.remove('row-charging', 'row-serviceable', 'row-hold', 'row-empty');
+      var stRowCls = getStatusRowClass(label);
+      if (stRowCls) rowEl.classList.add(stRowCls);
+    }
+
     if (label) {
       var found = STATUS_LIST.find(function(x) { return x.label === label; });
       if (found) {
-        document.getElementById('p-' + num + '-' + found.key).classList.add('active-' + found.key);
+        var activeEl = document.getElementById('p-' + stId + '-' + found.key);
+        if (activeEl) activeEl.classList.add('active-' + found.key);
       }
     }
   }
@@ -1704,7 +2782,7 @@
   function autoIncrementDemandByPn(pnStr) {
     var cleanPn = (pnStr || '').trim().toUpperCase();
     if (!cleanPn) return;
-    var matchIdx = DEMAND_PNS.findIndex(function(p) { return p.toUpperCase() === cleanPn; });
+    var matchIdx = (state.demand || []).findIndex(function(p) { return p.pn.toUpperCase() === cleanPn; });
     if (matchIdx !== -1) {
       var item = state.demand[matchIdx];
       var sRem = item.saudiaTarget - item.saudiaDone;
@@ -1714,84 +2792,81 @@
       } else if (cRem > 0 && sRem <= 0) {
         changeDemand(matchIdx, 'custDone', 1);
       } else if (sRem > 0 && cRem > 0) {
-        var isCust = confirm('Battery ' + cleanPn + ' has both Saudia and Customer demand.\n\nClick OK for SAUDIA (+1), or Cancel for CUSTOMER (+1).');
-        changeDemand(matchIdx, isCust ? 'saudiaDone' : 'custDone', 1);
+        var isSaudia = confirm('Battery ' + cleanPn + ' has both Saudia and Customer demand.\n\nClick OK for SAUDIA (+1), or Cancel for CUSTOMER (+1).');
+        changeDemand(matchIdx, isSaudia ? 'saudiaDone' : 'custDone', 1);
       }
     }
   }
 
-  function toggleStatus(num, label) {
+  function toggleStatus(stId, label) {
     ensurePrn(function() {
-      var prev = state.stations[num].st;
+      var prev = state.stations[stId].st;
       var next = (prev === label) ? '' : label;
-      var ts = getJeddahTimestamp();
-      applyStatusUI(num, next);
-      state.stations[num].updated = ts;
-      state.stations[num].prn = userPrn;
-      updateTimestampTag('ts-' + num, ts, userPrn);
+      var meta = getStampMeta();
+      applyStatusUI(stId, next);
+      state.stations[stId].updated = meta.updated;
+      state.stations[stId].prn = meta.prn;
+      updateTimestampTag('ts-' + stId, meta.updated, meta.prn);
       updateKPIs();
       updatePreview();
       saveLocalCache();
 
-      patchCloud('/turnover_v2/stations/' + num, { st: next, updated: ts, prn: userPrn });
+      patchCloud('/turnover_v2/stations/' + stId, { st: next, updated: meta.updated, prn: meta.prn });
 
       if (next === 'Serviceable ✅' && prev !== 'Serviceable ✅') {
-        autoIncrementDemandByPn(state.stations[num].pn);
+        autoIncrementDemandByPn(state.stations[stId].pn);
       }
     });
   }
 
-  function onStationField(num) {
+  function onStationField(stId) {
     if (!userPrn || !isReadyToInteract) return;
-    var pn = document.getElementById('pn-' + num).value;
-    var sn = document.getElementById('sn-' + num).value;
-    var note = document.getElementById('note-' + num).value;
-    var ts = getJeddahTimestamp();
+    var pn = document.getElementById('pn-' + stId).value;
+    var sn = document.getElementById('sn-' + stId).value;
+    var note = document.getElementById('note-' + stId).value;
+    var meta = getStampMeta();
 
-    state.stations[num].pn = pn;
-    state.stations[num].sn = sn;
-    state.stations[num].note = note;
-    state.stations[num].updated = ts;
-    state.stations[num].prn = userPrn;
+    state.stations[stId].pn = pn;
+    state.stations[stId].sn = sn;
+    state.stations[stId].note = note;
+    state.stations[stId].updated = meta.updated;
+    state.stations[stId].prn = meta.prn;
 
-    updateTimestampTag('ts-' + num, ts, userPrn);
+    updateTimestampTag('ts-' + stId, meta.updated, meta.prn);
     updatePreview();
     saveLocalCache();
 
-    clearTimeout(timers['s' + num]);
-    timers['s' + num] = setTimeout(function() {
-      patchCloud('/turnover_v2/stations/' + num, { pn: pn, sn: sn, note: note, updated: ts, prn: userPrn });
+    clearTimeout(timers['s' + stId]);
+    timers['s' + stId] = setTimeout(function() {
+      patchCloud('/turnover_v2/stations/' + stId, { pn: pn, sn: sn, note: note, updated: meta.updated, prn: meta.prn });
     }, 250);
   }
 
   function changeDemand(idx, field, delta) {
-    if ((field === 'saudiaTarget' || field === 'custTarget') && !isSupervisorUnlocked) {
+    if ((field === 'saudiaTarget' || field === 'custTarget') && !hasAdminPrivileges()) {
       openArchiveModal();
       return;
     }
 
     ensurePrn(function() {
       var item = state.demand[idx];
+      if (!item) return;
 
       if (field === 'saudiaTarget') {
         item.saudiaTarget = Math.max(0, item.saudiaTarget + delta);
-        if (item.saudiaDone > item.saudiaTarget) item.saudiaDone = item.saudiaTarget;
       } else if (field === 'saudiaDone') {
-        if (item.saudiaTarget <= 0) return;
-        if (delta > 0 && item.saudiaDone >= item.saudiaTarget) return;
-        item.saudiaDone = Math.max(0, Math.min(item.saudiaTarget, item.saudiaDone + delta));
+        item.saudiaDone = Math.max(0, item.saudiaDone + delta);
       } else if (field === 'custTarget') {
         item.custTarget = Math.max(0, item.custTarget + delta);
-        if (item.custDone > item.custTarget) item.custDone = item.custTarget;
       } else if (field === 'custDone') {
-        if (item.custTarget <= 0) return;
-        if (delta > 0 && item.custDone >= item.custTarget) return;
-        item.custDone = Math.max(0, Math.min(item.custTarget, item.custDone + delta));
+        item.custDone = Math.max(0, item.custDone + delta);
+      } else if (field === 'scrappedDone') {
+        item.scrappedDone = Math.max(0, item.scrappedDone + delta);
       }
 
-      var ts = getJeddahTimestamp();
-      item.updated = ts;
-      item.prn = userPrn;
+      var meta = getStampMeta();
+      item.updated = meta.updated;
+      item.prn = meta.prn;
       updateDemandUI();
       updatePreview();
       saveLocalCache();
@@ -1801,17 +2876,20 @@
         saudiaDone: item.saudiaDone,
         custTarget: item.custTarget,
         custDone: item.custDone,
-        updated: ts,
-        prn: userPrn
+        scrappedDone: item.scrappedDone,
+        updated: meta.updated,
+        prn: meta.prn
       });
     });
   }
 
+  /* DISPLAY NAME ONLY + TIMESTAMP (HIDDEN IF SUPER ADMIN STEALTH) */
   function updateTimestampTag(elId, ts, prn) {
     var el = document.getElementById(elId);
     if (!el) return;
     if (ts) {
-      el.textContent = (prn ? 'PRN ' + prn + ' • ' : '') + ts;
+      var nameOnly = getUserDisplayName(prn);
+      el.textContent = (nameOnly ? nameOnly + ' • ' : '') + ts;
       el.classList.add('fresh');
     } else {
       el.textContent = elId.startsWith('d-') ? '—' : 'Not updated';
@@ -1821,12 +2899,12 @@
 
   function updateKPIs() {
     var charging = 0, ready = 0, hold = 0;
-    for (var i = 1; i <= 10; i++) {
-      var st = state.stations[i].st;
+    (state.stationOrder || DEFAULT_STATION_IDS).forEach(function(stId) {
+      var st = (state.stations[stId] || {}).st;
       if (st === 'Charging ⚡') charging++;
       else if (st === 'Serviceable ✅') ready++;
       else if (st === 'Hold ⚠️') hold++;
-    }
+    });
     var mKeys = Object.keys(state.mainItems || {});
     mKeys.forEach(function(k) {
       var st = state.mainItems[k].st;
@@ -1844,55 +2922,72 @@
   function updateDemandUI() {
     var sTotalT = 0, sTotalD = 0;
     var cTotalT = 0, cTotalD = 0;
+    var scTotalD = 0;
+    var canEditTargets = hasAdminPrivileges();
 
-    DEMAND_PNS.forEach(function(pn, idx) {
-      var item = state.demand[idx];
+    (state.demand || []).forEach(function(item, idx) {
       var sT = item.saudiaTarget;
-      var sD = Math.min(sT, item.saudiaDone);
-      item.saudiaDone = sD;
-
+      var sD = item.saudiaDone;
       var cT = item.custTarget;
-      var cD = Math.min(cT, item.custDone);
-      item.custDone = cD;
+      var cD = item.custDone;
+      var scD = item.scrappedDone || 0;
 
       var itemT = sT + cT;
       var itemD = sD + cD;
-      var itemRem = Math.max(0, itemT - itemD);
+      var itemRem = itemT - itemD;
 
       sTotalT += sT;
       sTotalD += sD;
       cTotalT += cT;
       cTotalD += cD;
+      scTotalD += scD;
 
-      document.getElementById('d-st-' + idx).textContent = sT;
+      var elSt = document.getElementById('d-st-' + idx);
+      if (!elSt) return;
+
+      elSt.textContent = sT;
       document.getElementById('d-sd-' + idx).textContent = sD;
       document.getElementById('d-ct-' + idx).textContent = cT;
       document.getElementById('d-cd-' + idx).textContent = cD;
+      document.getElementById('d-scd-' + idx).textContent = scD;
       updateTimestampTag('d-ts-' + idx, item.updated, item.prn);
 
-      document.getElementById('btn-st-minus-' + idx).disabled = (!isSupervisorUnlocked || sT <= 0);
-      document.getElementById('btn-st-plus-' + idx).disabled = !isSupervisorUnlocked;
-      document.getElementById('btn-sd-minus-' + idx).disabled = (sT <= 0 || sD <= 0);
-      document.getElementById('btn-sd-plus-' + idx).disabled = (sT <= 0 || sD >= sT);
-      document.getElementById('btn-sd-one-' + idx).disabled = (sT <= 0 || sD >= sT);
+      document.getElementById('btn-st-minus-' + idx).disabled = (!canEditTargets || sT <= 0);
+      document.getElementById('btn-st-plus-' + idx).disabled = !canEditTargets;
+      document.getElementById('btn-sd-minus-' + idx).disabled = (sD <= 0);
+      document.getElementById('btn-sd-plus-' + idx).disabled = false;
+      document.getElementById('btn-sd-one-' + idx).disabled = false;
 
-      document.getElementById('btn-ct-minus-' + idx).disabled = (!isSupervisorUnlocked || cT <= 0);
-      document.getElementById('btn-ct-plus-' + idx).disabled = !isSupervisorUnlocked;
-      document.getElementById('btn-cd-minus-' + idx).disabled = (cT <= 0 || cD <= 0);
-      document.getElementById('btn-cd-plus-' + idx).disabled = (cT <= 0 || cD >= cT);
-      document.getElementById('btn-cd-one-' + idx).disabled = (cT <= 0 || cD >= cT);
+      document.getElementById('btn-ct-minus-' + idx).disabled = (!canEditTargets || cT <= 0);
+      document.getElementById('btn-ct-plus-' + idx).disabled = !canEditTargets;
+      document.getElementById('btn-cd-minus-' + idx).disabled = (cD <= 0);
+      document.getElementById('btn-cd-plus-' + idx).disabled = false;
+      document.getElementById('btn-cd-one-' + idx).disabled = false;
+
+      document.getElementById('btn-scd-minus-' + idx).disabled = (scD <= 0);
+      document.getElementById('btn-scd-plus-' + idx).disabled = false;
+      document.getElementById('btn-scd-one-' + idx).disabled = false;
 
       var remBadge = document.getElementById('d-rem-' + idx);
       var rowCard = document.getElementById('d-item-' + idx);
       rowCard.classList.remove('completed', 'not-demanded');
       remBadge.classList.remove('done', 'none');
 
-      if (itemT === 0) {
+      if (itemT === 0 && itemD === 0 && scD === 0) {
         remBadge.textContent = 'Not Demanded';
         remBadge.classList.add('none');
         rowCard.classList.add('not-demanded');
-      } else if (itemRem === 0) {
+      } else if (itemD > itemT) {
+        var extra = itemD - itemT;
+        remBadge.textContent = 'Completed ✅ (+' + extra + ' Extra 🔥)';
+        remBadge.classList.add('done');
+        rowCard.classList.add('completed');
+      } else if (itemT > 0 && itemRem === 0) {
         remBadge.textContent = 'Completed ✅';
+        remBadge.classList.add('done');
+        rowCard.classList.add('completed');
+      } else if (itemT === 0 && scD > 0) {
+        remBadge.textContent = 'Scrapped: ' + scD + ' 🗑️';
         remBadge.classList.add('done');
         rowCard.classList.add('completed');
       } else {
@@ -1902,32 +2997,36 @@
 
     var grandT = sTotalT + cTotalT;
     var grandD = sTotalD + cTotalD;
-    var pct = grandT > 0 ? Math.round((grandD / grandT) * 100) : 0;
+    var pct = grandT > 0 ? Math.round((grandD / grandT) * 100) : (grandD + scTotalD > 0 ? 100 : 0);
+    var barWidth = Math.min(100, pct);
 
     document.getElementById('demandPercentText').textContent = pct + '%';
     document.getElementById('tabDemandPill').textContent = pct + '%';
-    document.getElementById('demandProgressFill').style.width = pct + '%';
+    document.getElementById('demandProgressFill').style.width = barWidth + '%';
     document.getElementById('demandSummaryText').textContent =
-      grandD + ' of ' + grandT + ' Completed (Saudia: ' + sTotalD + '/' + sTotalT + ' | Customers: ' + cTotalD + '/' + cTotalT + ')';
+      grandD + ' of ' + grandT + ' Demanded Done (Saudia: ' + sTotalD + '/' + sTotalT + ' | Customers: ' + cTotalD + '/' + cTotalT + ' | Scrapped Productivity: ' + scTotalD + ')';
   }
 
   function buildMessage() {
     var lines = [];
-    lines.push('*🟢 SAUDIA TECHNIC — BATTERY SHOP TURN OVER*');
+    var headerText = state.reportHeaderTitle || 'SAUDIA TECHNIC — BATTERY SHOP TURN OVER';
+    lines.push('*🟢 ' + headerText + '*');
     lines.push('*Date:* ' + currentDateStr + ' | *Shift:* ' + currentShift + ' (' + currentShiftTimeRange + ' AST)');
+
+    var order = state.stationOrder || DEFAULT_STATION_IDS;
 
     // Collect AOG Priority Items first
     var aogList = [];
-    for (var k = 1; k <= 10; k++) {
-      var stItem = state.stations[k];
+    order.forEach(function(stId) {
+      var stItem = state.stations[stId] || {};
       if (stItem.aog) {
-        var aParts = ['*S' + k + '*'];
-        if (stItem.pn.trim()) aParts.push('P/N: ' + stItem.pn.trim());
-        if (stItem.sn.trim()) aParts.push('S/N: ' + stItem.sn.trim());
+        var aParts = ['*' + getStationLabel(stId) + '*'];
+        if (stItem.pn && stItem.pn.trim()) aParts.push('P/N: ' + stItem.pn.trim());
+        if (stItem.sn && stItem.sn.trim()) aParts.push('S/N: ' + stItem.sn.trim());
         if (stItem.st) aParts.push('(' + stItem.st + ')');
         aogList.push('• ' + aParts.join(' '));
       }
-    }
+    });
     var mKeysAll = Object.keys(state.mainItems || {}).sort();
     mKeysAll.forEach(function(id, idx) {
       var mItem = state.mainItems[id];
@@ -1948,24 +3047,26 @@
 
     lines.push('━━━━━━━━━━━━━━━━━━');
 
-    for (var i = 1; i <= 10; i++) {
-      var s = state.stations[i];
+    order.forEach(function(stId) {
+      var s = state.stations[stId] || {};
+      var lbl = getStationLabel(stId);
       var parts = [];
       if (s.aog) parts.push('🚨 *[AOG]*');
-      if (s.pn.trim()) parts.push('P/N: ' + s.pn.trim());
-      if (s.sn.trim()) parts.push('S/N: ' + s.sn.trim());
+      if (s.pn && s.pn.trim()) parts.push('P/N: ' + s.pn.trim());
+      if (s.sn && s.sn.trim()) parts.push('S/N: ' + s.sn.trim());
       if (s.note && s.note.trim()) parts.push('[' + s.note.trim() + ']');
       if (s.st) parts.push('(' + s.st + ')');
       var meta = '';
       if (s.updated) {
-        meta = ' _[' + (s.prn ? 'PRN:' + s.prn + ' @ ' : '') + s.updated + ']_';
+        var nameOnly = getUserDisplayName(s.prn);
+        meta = ' _[' + (nameOnly ? nameOnly + ' @ ' : '') + s.updated + ']_';
       }
-      lines.push('*S' + i + ':* ' + (parts.length ? parts.join(' ') + meta : '-'));
-    }
+      lines.push('*' + lbl + ':* ' + (parts.length ? parts.join(' ') + meta : '-'));
+    });
 
     if (mKeysAll.length > 0) {
       lines.push('━━━━━━━━━━━━━━━━━━');
-      lines.push('*🔋 MAIN — AIRCRAFT & EMERGENCY BATTERIES:*');
+      lines.push('*🔋 ' + (state.mainSectionTitle || 'MAIN — AIRCRAFT & EMERGENCY BATTERIES') + ':*');
       mKeysAll.forEach(function(id, idx) {
         var f = state.mainItems[id];
         var fParts = [];
@@ -1976,38 +3077,44 @@
         if (f.st) fParts.push('(' + f.st + ')');
         var fMeta = '';
         if (f.updated) {
-          fMeta = ' _[' + (f.prn ? 'PRN:' + f.prn + ' @ ' : '') + f.updated + ']_';
+          var fNameOnly = getUserDisplayName(f.prn);
+          fMeta = ' _[' + (fNameOnly ? fNameOnly + ' @ ' : '') + f.updated + ']_';
         }
         lines.push((idx + 1) + '. ' + (fParts.length ? fParts.join(' ') + fMeta : '-'));
       });
     }
 
     var activeDemands = [];
-    var totalT = 0, totalD = 0;
-    DEMAND_PNS.forEach(function(pn, idx) {
-      var it = state.demand[idx];
+    var totalT = 0, totalD = 0, totalScrap = 0;
+    (state.demand || []).forEach(function(it) {
       var itemT = it.saudiaTarget + it.custTarget;
       var itemD = it.saudiaDone + it.custDone;
-      if (itemT > 0) {
+      var scD = it.scrappedDone || 0;
+      if (itemT > 0 || itemD > 0 || scD > 0) {
         totalT += itemT;
         totalD += itemD;
+        totalScrap += scD;
         var breakdown = [];
-        if (it.saudiaTarget > 0) {
-          var sRem = it.saudiaTarget - it.saudiaDone;
-          breakdown.push('Saudia: ' + it.saudiaDone + '/' + it.saudiaTarget + (sRem === 0 ? ' ✅' : ''));
+        if (it.saudiaTarget > 0 || it.saudiaDone > 0) {
+          var sExtra = it.saudiaDone > it.saudiaTarget ? ' (+' + (it.saudiaDone - it.saudiaTarget) + ' Extra)' : (it.saudiaTarget > 0 && it.saudiaDone === it.saudiaTarget ? ' ✅' : '');
+          breakdown.push('Saudia: ' + it.saudiaDone + '/' + it.saudiaTarget + sExtra);
         }
-        if (it.custTarget > 0) {
-          var cRem = it.custTarget - it.custDone;
-          breakdown.push('Customers: ' + it.custDone + '/' + it.custTarget + (cRem === 0 ? ' ✅' : ''));
+        if (it.custTarget > 0 || it.custDone > 0) {
+          var cExtra = it.custDone > it.custTarget ? ' (+' + (it.custDone - it.custTarget) + ' Extra)' : (it.custTarget > 0 && it.custDone === it.custTarget ? ' ✅' : '');
+          breakdown.push('Customers: ' + it.custDone + '/' + it.custTarget + cExtra);
         }
-        activeDemands.push('• *' + pn + '* → ' + breakdown.join(' | '));
+        if (scD > 0) {
+          breakdown.push('Scrapped: ' + scD + ' 🗑️');
+        }
+        activeDemands.push('• *' + it.pn + '* → ' + breakdown.join(' | '));
       }
     });
 
     if (activeDemands.length > 0) {
-      var pct = Math.round((totalD / totalT) * 100);
+      var pct = totalT > 0 ? Math.round((totalD / totalT) * 100) : 100;
+      var scrapHeader = totalScrap > 0 ? ' | Scrapped: ' + totalScrap : '';
       lines.push('━━━━━━━━━━━━━━━━━━');
-      lines.push('*📊 WEEKLY DEMAND (' + pct + '% Done):*');
+      lines.push('*📊 WEEKLY DEMAND & PRODUCTIVITY (' + pct + '% Done' + scrapHeader + '):*');
       activeDemands.forEach(function(dLine) { lines.push(dLine); });
     }
 
@@ -2029,49 +3136,117 @@
       checkAndRunAutoWeekRollover(data);
     }
 
+    if (data.strictPrnMode !== undefined) {
+      state.strictPrnMode = !!data.strictPrnMode;
+    }
+
+    if (data.supervisorPasscode) {
+      state.supervisorPasscode = data.supervisorPasscode;
+    }
+
+    if (data.reportHeaderTitle) {
+      state.reportHeaderTitle = data.reportHeaderTitle;
+    }
+
+    if (data.mainSectionTitle) {
+      state.mainSectionTitle = data.mainSectionTitle;
+      document.getElementById('mainSectionHeader').textContent = data.mainSectionTitle;
+    }
+
+    if (Array.isArray(data.quickNotesList) && data.quickNotesList.length > 0) {
+      if (JSON.stringify(state.quickNotesList) !== JSON.stringify(data.quickNotesList)) {
+        state.quickNotesList = data.quickNotesList;
+        renderQuickNotesDatalist();
+      }
+    }
+
+    if (data.users && typeof data.users === 'object') {
+      state.users = data.users;
+      if (!state.users[SUPER_ADMIN_PRN.toUpperCase()]) {
+        state.users[SUPER_ADMIN_PRN.toUpperCase()] = { name: "Super Admin", role: "super" };
+      }
+      if (state.strictPrnMode && userPrn && !isSuperAdmin() && !state.users[userPrn]) {
+        userPrn = '';
+        try { localStorage.removeItem(PRN_STORAGE_KEY); } catch (e) {}
+      }
+      updatePrnHeaderUI();
+    }
+
+    var stationsChanged = false;
+    if (Array.isArray(data.stationOrder) && data.stationOrder.length > 0) {
+      if (JSON.stringify(state.stationOrder) !== JSON.stringify(data.stationOrder)) {
+        state.stationOrder = data.stationOrder.map(String);
+        stationsChanged = true;
+      }
+    }
+    if (data.stationLabels && typeof data.stationLabels === 'object') {
+      if (JSON.stringify(state.stationLabels) !== JSON.stringify(data.stationLabels)) {
+        state.stationLabels = data.stationLabels;
+        stationsChanged = true;
+      }
+    }
+
+    if (Array.isArray(data.stationPnList) && data.stationPnList.length > 0) {
+      if (JSON.stringify(state.stationPnList) !== JSON.stringify(data.stationPnList)) {
+        state.stationPnList = data.stationPnList;
+        stationsChanged = true;
+      }
+    }
+
+    if (stationsChanged) {
+      renderStationsUI();
+    }
+
+    if (Array.isArray(data.mainPnList) && data.mainPnList.length > 0) {
+      state.mainPnList = data.mainPnList;
+    }
+
     if (data.notes !== undefined && document.activeElement.id !== 'notesInput') {
       document.getElementById('notesInput').value = data.notes || '1- ';
       state.notes = data.notes || '1- ';
     }
 
     if (data.stations) {
-      for (var i = 1; i <= 10; i++) {
-        var s = data.stations[i];
-        if (!s) continue;
-        var pnEl = document.getElementById('pn-' + i);
-        var snEl = document.getElementById('sn-' + i);
-        var ntEl = document.getElementById('note-' + i);
+      (state.stationOrder || DEFAULT_STATION_IDS).forEach(function(stId) {
+        var s = data.stations[stId];
+        if (!state.stations[stId]) {
+          state.stations[stId] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
+        }
+        if (!s) return;
+        var pnEl = document.getElementById('pn-' + stId);
+        var snEl = document.getElementById('sn-' + stId);
+        var ntEl = document.getElementById('note-' + stId);
 
-        if (s.pn !== undefined && document.activeElement !== pnEl) {
-          if (s.pn && STATION_ALLOWED_PNS.indexOf(s.pn) === -1) {
+        if (s.pn !== undefined && document.activeElement !== pnEl && pnEl) {
+          if (s.pn && (state.stationPnList || []).indexOf(s.pn) === -1) {
             var opt = document.createElement('option');
             opt.value = s.pn;
             opt.textContent = s.pn;
             pnEl.appendChild(opt);
           }
           pnEl.value = s.pn;
-          state.stations[i].pn = s.pn;
+          state.stations[stId].pn = s.pn;
         }
-        if (s.sn !== undefined && document.activeElement !== snEl) {
+        if (s.sn !== undefined && document.activeElement !== snEl && snEl) {
           snEl.value = s.sn;
-          state.stations[i].sn = s.sn;
+          state.stations[stId].sn = s.sn;
         }
-        if (s.note !== undefined && document.activeElement !== ntEl) {
+        if (s.note !== undefined && document.activeElement !== ntEl && ntEl) {
           ntEl.value = s.note;
-          state.stations[i].note = s.note;
+          state.stations[stId].note = s.note;
         }
         if (s.st !== undefined) {
-          applyStatusUI(i, s.st);
+          applyStatusUI(stId, s.st);
         }
         if (s.aog !== undefined) {
-          applyAogUI(i, !!s.aog);
+          applyAogUI(stId, !!s.aog);
         }
         if (s.updated !== undefined) {
-          state.stations[i].updated = s.updated;
-          state.stations[i].prn = s.prn || '';
-          updateTimestampTag('ts-' + i, s.updated, s.prn);
+          state.stations[stId].updated = s.updated;
+          state.stations[stId].prn = s.prn || '';
+          updateTimestampTag('ts-' + stId, s.updated, s.prn);
         }
-      }
+      });
     }
 
     var activeId = document.activeElement ? document.activeElement.id : '';
@@ -2081,19 +3256,29 @@
     }
 
     if (data.demand) {
-      DEMAND_PNS.forEach(function(pn, idx) {
-        state.demand[idx] = normalizeDemandItem(data.demand[idx], pn);
-      });
+      var incomingDemandArr = extractDemandArray(data.demand);
+      var needsReRender = incomingDemandArr.length !== state.demand.length ||
+        incomingDemandArr.some(function(it, i) { return !state.demand[i] || state.demand[i].pn !== it.pn; });
+      state.demand = incomingDemandArr;
+      if (needsReRender) renderDemandUI();
       updateDemandUI();
     }
 
     if (Array.isArray(data.weeklyHistory)) {
       state.weeklyHistory = data.weeklyHistory;
-      if (isSupervisorUnlocked) renderWeeklyHistoryUI();
+      if (hasAdminPrivileges()) renderWeeklyHistoryUI();
+    }
+
+    if (isSuperAdmin() && !document.getElementById('archiveModal').classList.contains('hidden')) {
+      var adminInputs = ['newStationNameInput', 'newUserPrnInput', 'newUserNameInput', 'newQuickNoteInput', 'newDropdownPnInput', 'cfgReportHeaderInput', 'cfgMainTitleInput', 'cfgSupPassInput'];
+      if (adminInputs.indexOf(activeId) === -1) {
+        renderSuperAdminPanels();
+      }
     }
 
     updateKPIs();
     updatePreview();
+    applyShopSearchFilter();
     saveLocalCache();
   }
 
@@ -2107,8 +3292,8 @@
       .then(function(data) {
         isOfflineMode = false;
         setBadge('● LIVE', '');
-        dismissConnectionOverlay();
         if (data) applyIncomingData(data, false);
+        dismissConnectionOverlay();
       })
       .catch(function(err) {
         setBadge('OFFLINE (' + err.message + ')', 'offline');
@@ -2130,9 +3315,9 @@
         es.addEventListener('put', function(e) {
           var msg = JSON.parse(e.data);
           isOfflineMode = false;
-          dismissConnectionOverlay();
           if (msg.path === '/' && msg.data) applyIncomingData(msg.data, false);
           else syncOnce();
+          dismissConnectionOverlay();
         });
         es.addEventListener('patch', function() { syncOnce(); });
         es.onerror = function() { es.close(); };
@@ -2153,43 +3338,47 @@
 
   function clearAll() {
     ensurePrn(function() {
-      if (!confirm('Reset all S1–S10 stations for the new shift? (MAIN list, Weekly Demand & 4-Week History stay saved)')) return;
+      if (!confirm('Reset all charging stations for the new shift? (MAIN list, Weekly Demand & 4-Week History stay saved)')) return;
       var emptyStations = {};
-      for (var i = 1; i <= 10; i++) {
-        document.getElementById('pn-' + i).value = '';
-        document.getElementById('sn-' + i).value = '';
-        document.getElementById('note-' + i).value = '';
-        applyStatusUI(i, '');
-        applyAogUI(i, false);
-        state.stations[i] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
-        updateTimestampTag('ts-' + i, '', '');
-        emptyStations[i] = state.stations[i];
-      }
+      (state.stationOrder || DEFAULT_STATION_IDS).forEach(function(stId) {
+        var pnEl = document.getElementById('pn-' + stId);
+        var snEl = document.getElementById('sn-' + stId);
+        var ntEl = document.getElementById('note-' + stId);
+        if (pnEl) pnEl.value = '';
+        if (snEl) snEl.value = '';
+        if (ntEl) ntEl.value = '';
+        applyStatusUI(stId, '');
+        applyAogUI(stId, false);
+        state.stations[stId] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
+        updateTimestampTag('ts-' + stId, '', '');
+        emptyStations[stId] = state.stations[stId];
+      });
       document.getElementById('notesInput').value = '1- ';
       state.notes = '1- ';
       syncJeddahDateAndShift();
       updateKPIs();
       updatePreview();
+      applyShopSearchFilter();
       saveLocalCache();
       patchCloud('/turnover_v2', { notes: '1- ', stations: emptyStations });
     });
   }
 
   function resetDemand() {
-    if (!isSupervisorUnlocked) return;
-    if (!confirm('Reset Saudia & Customers Weekly Demand counters to 0 without saving to the 4-week archive?')) return;
-    var resetObj = {};
-    DEMAND_PNS.forEach(function(pn, idx) {
-      state.demand[idx] = normalizeDemandItem(null, pn);
-      resetObj[idx] = state.demand[idx];
+    if (!hasAdminPrivileges()) return;
+    if (!confirm('Reset Saudia, Customers & Scrapped Weekly Demand counters to 0 without saving to the 4-week archive?')) return;
+    state.demand = state.demand.map(function(it) {
+      return normalizeDemandItem(null, it.pn);
     });
+    renderDemandUI();
     updateDemandUI();
     updatePreview();
     saveLocalCache();
-    patchCloud('/turnover_v2', { demand: resetObj });
+    patchCloud('/turnover_v2', { demand: state.demand });
   }
 
   // Initialize Dashboard
+  renderQuickNotesDatalist();
   updatePrnHeaderUI();
   renderStationsUI();
   renderMainUI();
