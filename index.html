@@ -351,6 +351,8 @@
     .timestamp-tag { font-size: 10px; color: var(--text-secondary); background: var(--bg-card); border: 1px solid var(--border-main); padding: 3px 8px; border-radius: 6px; font-family: monospace; white-space: nowrap; }
     .timestamp-tag.fresh { color: #16a34a; border-color: rgba(22,163,74,0.45); }
     body:not(.light-theme) .timestamp-tag.fresh { color: #4ade80; border-color: rgba(74,222,128,0.35); }
+    .btn-quick-map-prn { background: rgba(245, 158, 11, 0.18); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.45); font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; cursor: pointer; }
+    body:not(.light-theme) .btn-quick-map-prn { color: #fbbf24; }
 
     /* 3-Column Input Grid: P/N Dropdown | S/N | Note */
     .inputs-grid-3 { display: grid; grid-template-columns: 1.05fr 0.95fr 1.1fr; gap: 6px; margin-bottom: 8px; }
@@ -768,8 +770,8 @@
       <div class="auth-box">
         <span class="auth-icon">👷‍♂️</span>
         <div class="auth-title">Welcome — Enter Your PRN</div>
-        <div class="auth-sub">Your PRN is saved on this device for <strong>7 days (1 week)</strong>. Only your registered <strong>Name</strong> is displayed publicly.</div>
-        <input type="text" id="prnInputField" class="auth-input" placeholder="e.g. 12345" onkeydown="if(event.key==='Enter') saveUserPrn()" />
+        <div class="auth-sub">Your PRN is saved on this device for <strong>7 days (1 week)</strong>. If linked to a name, your <strong>Name</strong> appears automatically across all updates.</div>
+        <input type="text" id="prnInputField" class="auth-input" placeholder="e.g. 11111" onkeydown="if(event.key==='Enter') saveUserPrn()" />
         <div id="prnAuthErr" class="auth-err">Please enter a valid PRN number.</div>
         <div>
           <button type="button" class="btn-unlock" onclick="saveUserPrn()">Start Shift</button>
@@ -829,19 +831,19 @@
             <div class="pn-tag-grid" id="superStationManageTags"></div>
           </div>
 
-          <!-- 2. Manage Technicians / PRNs & Names (Name-Only Display) -->
+          <!-- 2. Manage Technicians / PRNs & Names (Name-Only Display + Auto-Migration) -->
           <div class="admin-panel-box">
             <div class="admin-panel-title">
-              <span>👥 Users &amp; PRN Registry (Displays Name Only — No PRN Shown)</span>
+              <span>👥 Users &amp; PRN Registry (Auto-Converts PRN → Name Everywhere)</span>
               <label style="font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer;">
                 <input type="checkbox" id="strictPrnCheckbox" onchange="toggleStrictPrnMode(this.checked)" />
                 Restrict login to registered PRNs only
               </label>
             </div>
             <div class="admin-form-row">
-              <input type="text" id="newUserPrnInput" class="admin-mini-input" placeholder="PRN (e.g. 54321)" style="max-width:130px;text-transform:uppercase;" />
-              <input type="text" id="newUserNameInput" class="admin-mini-input" placeholder="Display Name (e.g. Hatim)" />
-              <button type="button" class="btn-mini-add" onclick="superAddOrUpdateUser()">+ Add User</button>
+              <input type="text" id="newUserPrnInput" class="admin-mini-input" placeholder="PRN (e.g. 11111)" style="max-width:130px;text-transform:uppercase;" />
+              <input type="text" id="newUserNameInput" class="admin-mini-input" placeholder="Display Name (e.g. أحمد / Ahmed)" />
+              <button type="button" class="btn-mini-add" onclick="superAddOrUpdateUser()">+ Link PRN to Name</button>
             </div>
             <div class="user-chip-list" id="registeredUsersList"></div>
           </div>
@@ -1089,7 +1091,7 @@
     return /^\d+$/.test(String(stId)) ? ('S' + stId) : String(stId);
   }
 
-  /* DISPLAY ONLY REGISTERED NAME (NEVER EXPOSE PRN PUBLICLY, STEALTH FOR SUPER ADMIN) */
+  /* DISPLAY REGISTERED NAME AUTOMATICALLY IF LINKED, OTHERWISE SHOW PRN (STEALTH FOR SUPER ADMIN) */
   function getUserDisplayName(prnCode) {
     var code = (prnCode || '').trim().toUpperCase();
     if (!code || code === SUPER_ADMIN_PRN.toUpperCase()) return '';
@@ -1097,6 +1099,44 @@
       return state.users[code].name.trim();
     }
     return code;
+  }
+
+  /* CHECK IF PRN IS ALREADY LINKED TO A CUSTOM NAME */
+  function isPrnMappedToName(prnCode) {
+    var code = (prnCode || '').trim().toUpperCase();
+    if (!code || code === SUPER_ADMIN_PRN.toUpperCase()) return true;
+    return !!(state.users && state.users[code] && state.users[code].name && state.users[code].name.trim().toUpperCase() !== code);
+  }
+
+  /* QUICK PROMPT TO LINK ANY PRN (e.g., 11111 -> أحمد) DIRECTLY FROM ANY CARD */
+  function quickLinkPrnToName(prnCode) {
+    if (!isSuperAdmin()) return;
+    var code = (prnCode || '').trim().toUpperCase();
+    if (!code || code === SUPER_ADMIN_PRN.toUpperCase()) return;
+
+    var currentName = (state.users && state.users[code] && state.users[code].name) ? state.users[code].name : '';
+    var newName = prompt('تغيير الرقم الوظيفي (' + code + ') إلى اسم الموظف:\nEnter Display Name for PRN ' + code + ':', currentName);
+    if (newName === null) return;
+    newName = newName.trim();
+    if (!newName) return;
+
+    if (!state.users) state.users = {};
+    state.users[code] = {
+      name: newName,
+      role: 'tech'
+    };
+
+    updatePrnHeaderUI();
+    renderStationsUI();
+    applyStationsValuesFromState();
+    renderMainUI();
+    updateDemandUI();
+    updatePreview();
+    if (!document.getElementById('archiveModal').classList.contains('hidden')) {
+      renderSuperAdminPanels();
+    }
+    saveLocalCache();
+    patchCloud('/turnover_v2/users/' + code, state.users[code]);
   }
 
   /* STEALTH METADATA GENERATOR: RETURNS EMPTY IF SUPER ADMIN IS EDITING */
@@ -1225,6 +1265,7 @@
     renderStationsUI();
     applyStationsValuesFromState();
     renderMainUI();
+    updateDemandUI();
     applyShopSearchFilter();
     var cb = pendingActionAfterPrn;
     closePrnModal();
@@ -2336,6 +2377,7 @@
       html += '    </div>';
       html += '    <div style="display:flex;align-items:center;gap:5px;">';
       html += '      <span class="timestamp-tag" id="ts-' + stId + '">Not updated</span>';
+      html += '      <button type="button" class="btn-quick-map-prn hidden" id="qmap-' + stId + '" title="Link PRN to Employee Name" onclick="quickLinkPrnByStation(\'' + stId + '\')">✏️ Name</button>';
       if (showClearBtn) {
         html += '      <button type="button" class="btn-clear" style="padding:3px 7px;font-size:10.5px;" title="Clear Station ' + escapeHtml(lbl) + '" onclick="clearSingleStation(\'' + stId + '\')">Clear</button>';
       }
@@ -2364,6 +2406,11 @@
     container.innerHTML = html;
   }
 
+  function quickLinkPrnByStation(stId) {
+    var s = state.stations[stId];
+    if (s && s.prn) quickLinkPrnToName(s.prn);
+  }
+
   function applyStationsValuesFromState() {
     (state.stationOrder || DEFAULT_STATION_IDS).forEach(function(stId) {
       var s = state.stations[stId] || {};
@@ -2383,7 +2430,7 @@
       if (ntEl) ntEl.value = s.note || '';
       applyStatusUI(stId, s.st || '');
       applyAogUI(stId, !!s.aog);
-      updateTimestampTag('ts-' + stId, s.updated || '', s.prn || '');
+      updateTimestampTag('ts-' + stId, s.updated || '', s.prn || '', 'qmap-' + stId);
     });
   }
 
@@ -2396,7 +2443,7 @@
     applyStatusUI(stId, '');
     applyAogUI(stId, false);
     state.stations[stId] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
-    updateTimestampTag('ts-' + stId, '', '');
+    updateTimestampTag('ts-' + stId, '', '', 'qmap-' + stId);
     updateKPIs();
     updatePreview();
     applyShopSearchFilter();
@@ -2420,7 +2467,7 @@
       applyAogUI(stId, next);
       state.stations[stId].updated = meta.updated;
       state.stations[stId].prn = meta.prn;
-      updateTimestampTag('ts-' + stId, meta.updated, meta.prn);
+      updateTimestampTag('ts-' + stId, meta.updated, meta.prn, 'qmap-' + stId);
       updatePreview();
       saveLocalCache();
       patchCloud('/turnover_v2/stations/' + stId, { aog: next, updated: meta.updated, prn: meta.prn });
@@ -2466,6 +2513,7 @@
       var isAog = !!item.aog;
       var stRowCls = getStatusRowClass(item.st);
       var tsText = formatMetaTag(item.updated, item.prn);
+      var showQuickMap = isSuperAdmin() && item.prn && item.prn.toUpperCase() !== SUPER_ADMIN_PRN.toUpperCase();
       html += '<div class="main-card' + (stRowCls ? ' ' + stRowCls : '') + (isAog ? ' is-aog' : '') + '" data-main-id="' + id + '">';
       html += '  <div class="main-card-top">';
       html += '    <div class="station-left-tags">';
@@ -2473,8 +2521,11 @@
       html += '      <button type="button" class="btn-aog' + (isAog ? ' active' : '') + '" onclick="toggleMainAog(\'' + id + '\')">🚨 AOG</button>';
       html += '      <button type="button" class="btn-move" title="Move battery to Charging Station" onclick="openMoveModal(\'main\',\'' + id + '\')">⇄ Move</button>';
       html += '    </div>';
-      html += '    <div style="display:flex;align-items:center;gap:6px;">';
+      html += '    <div style="display:flex;align-items:center;gap:5px;">';
       html += '      <span class="timestamp-tag ' + (item.updated ? 'fresh' : '') + '">' + tsText + '</span>';
+      if (showQuickMap) {
+        html += '      <button type="button" class="btn-quick-map-prn" title="Link PRN ' + escapeHtml(item.prn) + ' to Employee Name" onclick="quickLinkPrnToName(\'' + escapeHtml(item.prn) + '\')">✏️ Name</button>';
+      }
       html += '      <button type="button" class="btn-del-main" onclick="deleteMainEntry(\'' + id + '\')">✕</button>';
       html += '    </div>';
       html += '  </div>';
@@ -2676,8 +2727,9 @@
       html += '      <span class="demand-sq">' + (idx + 1) + '</span>';
       html += '      <span class="demand-pn">' + escapeHtml(pn) + '</span>';
       html += '    </div>';
-      html += '    <div style="display:flex;align-items:center;gap:6px;">';
+      html += '    <div style="display:flex;align-items:center;gap:5px;">';
       html += '      <span class="timestamp-tag" id="d-ts-' + idx + '">—</span>';
+      html += '      <button type="button" class="btn-quick-map-prn hidden" id="d-qmap-' + idx + '" title="Link PRN to Employee Name" onclick="quickLinkPrnByDemand(' + idx + ')">✏️ Name</button>';
       html += '      <span class="demand-rem-badge none" id="d-rem-' + idx + '">Not Demanded</span>';
       if (showDel) {
         html += '      <button type="button" class="btn-del-main" title="Delete ' + escapeHtml(pn) + '" onclick="superDeleteDemandPn(' + idx + ')">✕</button>';
@@ -2736,6 +2788,11 @@
       html += '</div>';
     });
     container.innerHTML = html;
+  }
+
+  function quickLinkPrnByDemand(idx) {
+    var item = state.demand[idx];
+    if (item && item.prn) quickLinkPrnToName(item.prn);
   }
 
   function applyStatusUI(stId, label) {
@@ -2806,7 +2863,7 @@
       applyStatusUI(stId, next);
       state.stations[stId].updated = meta.updated;
       state.stations[stId].prn = meta.prn;
-      updateTimestampTag('ts-' + stId, meta.updated, meta.prn);
+      updateTimestampTag('ts-' + stId, meta.updated, meta.prn, 'qmap-' + stId);
       updateKPIs();
       updatePreview();
       saveLocalCache();
@@ -2832,7 +2889,7 @@
     state.stations[stId].updated = meta.updated;
     state.stations[stId].prn = meta.prn;
 
-    updateTimestampTag('ts-' + stId, meta.updated, meta.prn);
+    updateTimestampTag('ts-' + stId, meta.updated, meta.prn, 'qmap-' + stId);
     updatePreview();
     saveLocalCache();
 
@@ -2883,17 +2940,24 @@
     });
   }
 
-  /* DISPLAY NAME ONLY + TIMESTAMP (HIDDEN IF SUPER ADMIN STEALTH) */
-  function updateTimestampTag(elId, ts, prn) {
+  /* DISPLAY NAME ONLY + TIMESTAMP + SUPER ADMIN QUICK LINK BUTTON */
+  function updateTimestampTag(elId, ts, prn, qmapBtnId) {
     var el = document.getElementById(elId);
     if (!el) return;
+    var qBtn = qmapBtnId ? document.getElementById(qmapBtnId) : null;
+
     if (ts) {
       var nameOnly = getUserDisplayName(prn);
       el.textContent = (nameOnly ? nameOnly + ' • ' : '') + ts;
       el.classList.add('fresh');
+      if (qBtn) {
+        var canMap = isSuperAdmin() && prn && prn.toUpperCase() !== SUPER_ADMIN_PRN.toUpperCase();
+        qBtn.classList.toggle('hidden', !canMap);
+      }
     } else {
       el.textContent = elId.startsWith('d-') ? '—' : 'Not updated';
       el.classList.remove('fresh');
+      if (qBtn) qBtn.classList.add('hidden');
     }
   }
 
@@ -2950,7 +3014,7 @@
       document.getElementById('d-ct-' + idx).textContent = cT;
       document.getElementById('d-cd-' + idx).textContent = cD;
       document.getElementById('d-scd-' + idx).textContent = scD;
-      updateTimestampTag('d-ts-' + idx, item.updated, item.prn);
+      updateTimestampTag('d-ts-' + idx, item.updated, item.prn, 'd-qmap-' + idx);
 
       document.getElementById('btn-st-minus-' + idx).disabled = (!canEditTargets || sT <= 0);
       document.getElementById('btn-st-plus-' + idx).disabled = !canEditTargets;
@@ -3244,7 +3308,7 @@
         if (s.updated !== undefined) {
           state.stations[stId].updated = s.updated;
           state.stations[stId].prn = s.prn || '';
-          updateTimestampTag('ts-' + stId, s.updated, s.prn);
+          updateTimestampTag('ts-' + stId, s.updated, s.prn, 'qmap-' + stId);
         }
       });
     }
@@ -3350,7 +3414,7 @@
         applyStatusUI(stId, '');
         applyAogUI(stId, false);
         state.stations[stId] = { pn: '', sn: '', note: '', st: '', aog: false, updated: '', prn: '' };
-        updateTimestampTag('ts-' + stId, '', '');
+        updateTimestampTag('ts-' + stId, '', '', 'qmap-' + stId);
         emptyStations[stId] = state.stations[stId];
       });
       document.getElementById('notesInput').value = '1- ';
